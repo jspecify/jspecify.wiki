@@ -28,7 +28,7 @@ The type of a:
 * **Parameter**, in a method or constructor, treating `...` as `[]`
 * **Method return type**
 * **Record component** (serving as all of the above at once)
-* **Thrown exception**
+* **Thrown exception** (i.e., after `throws`)
 * **Supertype** in a class declaration (implicitly `Object`)
 * **Upper bound** in a type parameter declaration (implicitly `Object`)
 * Receiver parameter (rare)
