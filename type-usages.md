@@ -67,7 +67,7 @@ Notice that even non-denotable types can have type usages, if they're implicit o
 
 ### Class usages
 
-Class usages, such as import statements, resemble type usages but are distinct. An easy way to tell the difference is if the usage would still make logical sense even with a non-instantiable class like `java.lang.System`; class usages do, but type usages don't (as the list above should make clear). Kinds of class usages are listed at ((JLS link)).
+Class usages, such as import statements, resemble type usages but are distinct. An easy way to tell the difference is if the usage would still make logical sense even with a non-instantiable class like `java.lang.System`; class usages do, but type usages don't (as the list above should make clear). Kinds of class usages are [listed here](https://docs.oracle.com/javase/specs/jls/se19/html/jls-6.html#jls-6.5.1).
 
 ### Allowed `TYPE_USE` targets
 
