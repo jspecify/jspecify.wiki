@@ -22,25 +22,29 @@ Most type usages sit directly in a type context. A type context has one of the f
 
 #### In signatures / APIs
 
-* A field type (for an enum constant, this is implicit)
-* A parameter type in a method or constructor, treating `...` as `[]`
-* A method return type
-* A record component type (serving as all of the above at once)
-* A thrown exception type
-* A receiver-parameter type (obscure)
-* A supertype in a class declaration (implicitly `Object`)
-* An upper bound type in a type parameter declaration (implicitly `Object`)
+The type of a:
+
+* **Field** (for an enum constant, this is implicit)
+* **Parameter**, in a method or constructor, treating `...` as `[]`
+* **Method return type**
+* **Record component** (serving as all of the above at once)
+* **Thrown exception**
+* **Supertype** in a class declaration (implicitly `Object`)
+* **Upper bound** in a type parameter declaration (implicitly `Object`)
+* Receiver parameter (rare)
 
 #### In implementation code (expressions and statements)
 
-* Variables
-    * A local variable type (in a statement or pattern)
-    * A caught exception type (exception parameter)
-    * A parameter type in a lambda expression (often implicit)
-* The type in a cast or `instanceof` expression
-* The type after `new` (class to be instantiated, supertype for an anonymous class, or array type; for an enum constant initializer, implicit) or before `::new`
-* A type argument supplied to a generic method or constructor (often implicit)
-* A type used in an *unbound* method reference (a reference to a static method has only a *class usage*)
+The type...
+
+* Of a variable
+    * A **local** variable (in a statement or pattern)
+    * A **caught exception** (exception parameter)
+    * A **lambda parameter** (often implicit)
+* In a **cast** or **`instanceof`** expression
+* After **`new`** or before `::new` (class to instantiate, supertype for an anonymous class, or array type)
+* Of a **type argument** supplied to a generic method or constructor (often implicit)
+* In an **unbound** method reference (a reference to a static method has only a *class usage*)
 
 ### As type components
 
@@ -56,11 +60,12 @@ A type usage may also be a *type component* within some other type (which itself
 The types that can serve as these static types include:
 
 * Predefined types, like `int` or the null type
-* Types defined by class declarations, like `String` or an anonymous class type
-* Type variables, defined by type parameter declarations, `java.util.List#E`
+* User-defined types
+    * By class declaration, like `String` or an anonymous class type
+    * By type parameter declaration, called a "type variable", like `E` *within* `java.util.List`
 * Composed types, assembled ad-hoc from other types, like `List<String[]>`
 
-Notice that even non-denotable types can have type usages, if they're implicit ones.
+Even non-denotable types can have type usages (implicit ones, of course).
 
 ## Not type usages
 
@@ -90,10 +95,10 @@ These kinds of type usages naturally exclude `null`, so nullness annotations are
 * The type after `new` or in similar member reference
 * A thrown or caught exception type (you simply can't `throw null;`)
 * The outer type of an inner type expression in any context
-* A receiver parameter type (these are rare)
 * A supertype in a class declaration
 * The type in `instanceof` (will never match `null`)
 * The type in a cast expression (yes, it casts null-to-null, but that's just standard behavior regardless of what type is given)
+* A receiver parameter type (rare)
 
 ## Links
 
