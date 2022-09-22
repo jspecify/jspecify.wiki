@@ -11,6 +11,6 @@ To make these changes, I simply think about where I do or don't want `null` to b
 * If a parameter is at least sometimes willing to accept `null`, I mark it nullable.
 * If a method will at least sometimes return `null`, I mark its return type nullable.
 * When using a generic class like `class List<T>`, if I want to treat *every* unannotated appearance of `T` in that class as nullable at once, I write `List<@Nullable Foo>`.
-* When *writing* a generic class like `class List<T>`, if I want to permit that `List<@Nullable Foo>` option to its users, I write the incomprehensible incantation `class List<T extends @Nullable Object>`.
+* When *writing* a generic class like `class List<T>`, if I want its *users* to have that `List<@Nullable Foo>` option available, I write the incomprehensible incantation `class List<T extends @Nullable Object>`.
 
-If I hit a case where the Basic Model falls short, or I just crave a deeper understanding of what's really going on, it's time to read the [type system model](type-system).
+If I hit a case where the Basic Model falls short, or I just crave a deeper understanding of what's really going on, it's time to read the [type system model](type-system)!
