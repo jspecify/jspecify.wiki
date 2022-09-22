@@ -8,9 +8,14 @@ It's now time to understand the Jspecify **type system**!
 
 A type system defines:
 
-* How to produce a set of types (based on user code).
-* A set of calculations over those types. Most importantly, *type conversions* answer the question "can type A be supplied where type B is expected?"
+* Types, which can be thought of as uniquely named sets of values. For example, `real` may denote the type that has as its value set all real numbers.
+* How to produce a set of types for a program context (based on user code). When this can be done without requiring the user to specify a type lexically (in program source) it's called *inference*.
+* A set of calculations over those types. Most importantly, *unification* determines when one type can be substituted for another to make two types equal; in other words, unification can answer the question "can type A be supplied where type B is expected?". 
 
-Of course, Java itself defines a type system, spelled out in detail in the JLS.
+Of course, Java itself defines a type system, spelled out in detail in [the Java Language Specification (JLS)](https://docs.oracle.com/javase/specs/jls/se19/html/jls-4.html).
+
+#### Subtyping
+
+TODO
 
 TODO
