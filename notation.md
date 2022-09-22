@@ -1,3 +1,5 @@
+# Notation for null-augmented types
+
 ## The problem
 
 In prose and in other non-code contexts, how can we **identify a specific [augmented type](glossary)**? We wish this scheme to be:
