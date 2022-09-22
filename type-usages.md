@@ -1,27 +1,24 @@
-From the length of this page, type usages will seem very complicated! And there are a lot of *kinds* of them to discuss, and many things that *seem* like type usages which we need to disclaim. But it's a simple concept at heart!
+The length of this page might make type usages seem complicated! And it's true that there is a lot to say -- but it is at heart a simple concept.
 
 ## Static types
 
-Wherever a program uses a *value* in some way, there is a "static type", known to the compiler, that controls which values are acceptable. No value that doesn't fit that static type will get through. Static types also crop up in a few other places, like a class's supertype, where they'll serve that same purpose but indirectly.
+Wherever a program uses a *value* in some way, there is a *static type*, which controls which values are acceptable. No value that doesn't conform to that static type will get through. Static types also crop up in a few other places, like a class's supertype, where they'll serve that same purpose but indirectly.
 
-This static type may be explicit in the source code, or it may be implicit (for example, wherever `var` is used), but it is always deterministic at compile-time.
+This static type might be explicit in the source code, or it might be implicit (for example, wherever `var` is used), but it is always deterministic at compile-time.
 
 Static types include:
 
-* A type for every non-void expression, which is *calculated* by the type system rather than explicit in the code
-* An *expected* type for every expression context (such as an argument to a method invocation expression), also calculated
-* Proper **type usages**, usually (but not always) explicit; *these* are what this page is about!
+* A type for every non-void expression (the type it will produce), which is *calculated* by the type system rather than explicit in the code
+* An *expected* type for every *expression context* (anything that *contains* an expression, consuming its value), also calculated
+* And the topic of this page: **type usages**; usually (but not always) explicit
+
+In essence we've just defined "type usages" as "all the appearances of a static type *except* expression types and expression-context types", which is admittedly a weaksauce definition. But the easiest way to understand what it is is to browse all the different kinds; it should become clear what unites them.
 
 ## Kinds of type usages
 
-A type usage appears either:
+### In type contexts (directly)
 
-* directly in a *type context* (next), or
-* as a *type component* within some other type (which itself sits, at some depth, in a type context)
-
-### Type contexts
-
-A type context has one of the following kinds.
+Most type usages sit directly in a type context. A type context has one of the following kinds.
 
 #### In signatures / APIs
 
@@ -45,7 +42,9 @@ A type context has one of the following kinds.
 * A type argument supplied to a generic method or constructor (often implicit)
 * A type used in an *unbound* method reference (a reference to a static method has only a *class usage*)
 
-### Type components
+### As type components
+
+A type usage may also be a *type component* within some other type (which itself sits, at some depth, in one of the type contexts above).
 
 * In a parameterized type: a type argument, or a bound of a wildcard type argument
 * In an array type: its component type
@@ -67,32 +66,32 @@ Notice that even non-denotable types can have type usages, if they're implicit o
 
 ### Class usages
 
-Class usages, such as import statements, resemble type usages but are distinct. An easy way to tell the difference is if the usage would still make logical sense even with a non-instantiable class like `java.lang.System`; class usages do, but type usages don't (as the list above should make clear). Kinds of class usages are [listed here](https://docs.oracle.com/javase/specs/jls/se19/html/jls-6.html#jls-6.5.1).
+An import statement is an example of a *class* usage, not a type usage. Many kinds are [listed here](https://docs.oracle.com/javase/specs/jls/se19/html/jls-6.html#jls-6.5.1).
 
-### Allowed `TYPE_USE` targets
+Don't try to memorize the list, though. An easy way to tell the difference is if the usage would still make logical sense even for a non-instantiable class like `java.lang.System`. For all the kinds of type usages above it would be quite surprising to see `System` there. But, as the link illustrates, class usages of `System` do still make sense.
 
-To let an annotation type apply to type usages we use the target type `ElementType.TYPE_USE`. Unfortunately, it automatically implies `ElementType.TYPE` (which means "class") and `ElementType.TYPE_PARAMETER`, and there's no way to tell it not to. These are not type usages.
+### Other allowed `TYPE_USE` targets
 
-Type-use annotations are also allowed on wildcards. A wildcard is also not a type usage (its *bounds*, if it has any, are).
+To let an annotation type apply to type usages we use the target type `ElementType.TYPE_USE`. Unfortunately, it automatically implies `ElementType.TYPE` (which means "class") and `ElementType.TYPE_PARAMETER` as well, and there's no way to tell it not to. But class declarations and type parameter declarations are not type usages.
 
-### "Denote the use of a type"?
+#### "Denote the use of a type"?
 
-The following three cases are also not type usages. JLS claims they "denote the use of a type", but never uses that phrase again, even to explain what it means. We've uncovered no purpose for this statement so far.
+JLS claims these cases "denote the use of a type", and allows type-use annotations to be used on them. But they are not type usages, and it is nonobvious what type-use annotations in these positions should mean.
 
-* An unbounded wildcard (covered above, along with other wildcards).
+* An unbounded wildcard. Actually, type-use annotations end up being allowed on *any* wildcard. But a wildcard is not a type usage (its *bounds*, if it has any, are).
 * A constructor declaration. There is a *class usage* here. But a constructor doesn't have a "return type" or its equivalent; that type is assembled using type arguments determined at the caller's side.
-* The `...` in a varargs parameter declaration. Instead, we say above that *`<type>`* `...` constitutes a type usage of *`<type>`* `[]`; *`<type>`* itself is then a type component of that type.
+* The `...` in a varargs parameter declaration. It does make sense for this to be annotatable, but we address it differently, by saying above that *`<type>`* `...` constitutes a type usage of *`<type>`* `[]`.
 
 ## Categorically non-null type usages
 
-Some type usages naturally exclude null:
+These kinds of type usages naturally exclude `null`, so nullness annotations are not relevant there:
 
 * Any usage of a value type (primitive type)
-* Type after `new` or in similar member reference
-* Thrown or caught exception type
-* Outer type of an inner type expression in any context
-* Receiver parameter type
-* Supertype in a class declaration
+* The type after `new` or in similar member reference
+* A thrown or caught exception type (you simply can't `throw null;`)
+* The outer type of an inner type expression in any context
+* A receiver parameter type (these are rare)
+* A supertype in a class declaration
 * The type in `instanceof` (will never match `null`)
 * The type in a cast expression (yes, it casts null-to-null, but that's just standard behavior regardless of what type is given)
 
