@@ -64,4 +64,4 @@ TODO: Basic unification/type checking.
 
 ## The JSpecify Nullness Type System
 
-TODO
+TODO: one way of pitching the main idea: the Null Type is no longer a subtype of reference type; in some ways it becomes proper kind function from types to types (the null kind function T+null)
