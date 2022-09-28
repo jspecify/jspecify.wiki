@@ -25,6 +25,8 @@ A case of null pollution *might eventually* cause a surprise `NullPointerExcepti
 
 But sometimes no blow-up will happen.
 
+Due to null pollution, methods accepting a reference are still advised to check that reference at runtime (`Objects.requireNonNull`, etc.), so that at least the blow-up happens sooner and more definitively.
+
 ## A complication
 
 A developer might suppress a finding (Cause 7) and justify it by inspecting the surrounding source code and seeing that they are safe from Effects 1 and 2. But they might forget to think about Effects 3 and 4 (or those could come along later). The result would be an "overzealous" NPE that tries to protect against a real-world problem that was never going to happen.
