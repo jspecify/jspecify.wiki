@@ -8,7 +8,7 @@ One way to look for bugs is to apply *whole program analysis* to an entire appli
 
 The idea makes sense, and you can feasibly achieve sound analysis this way: no false negatives, making you safe at runtime. But there are some serious flaws. Suppose a problem is found, and the chain of code connecting the `null` literal to the dereference is reported. That chain could be pretty long! *Someone* in that chain is the guilty party, who stuck `null` where it wasn't expected, but who's to say who that was?
 
-Plus we're highly vulnerable to false positives. It's very common to find a piece of code where `null` safely *won't* flow, yet it's infeasible to prove that it *can't* flow. Some could be remedied with `assert foo != null`, but suppose 99 implementations of an interface method did that for their return value, and one didn't!
+Plus we're highly vulnerable to false positives. It's very common to find a piece of code where `null` safely *won't* flow, yet it's infeasible to statically/mechanically prove that it *can't* flow. Some could be remedied with `assert foo != null`, but suppose 99 implementations of an interface method did that for their return value, and one didn't!
 
 It would be nice if that interface could declare "returning `null` is not allowed" (by truly remarkable coincidence, exactly what annotations like those in JSpecify enable!). For one thing, when a problem is found, that would help with narrowing down the "guilty party" in the chain. But also... maybe the owner of that 100th implementation could have been alerted to fix the problem already, by their *own* toolchain, *before* whole-program analysis had to find it?
 
