@@ -5,7 +5,7 @@ JSpecify-based findings come in two distinct forms:
 1. **Annotation validation:** here's where JSpecify annotations are being used wrong.
 2. **Primary analysis** (e.g., "nullness analysis"): given information gained from JSpecify annotations, here is a potential problem in the actual code.
 
-This is a bit analogous to the difference between [`EqualsTester`](https://www.javadoc.io/doc/com.google.guava/guava-testlib/latest/com/google/common/testing/EqualsTester.html), which checks whether an `equals` method is broken, and a plain assertion like `assertEquals(e, a)` (or [`Truth.assertThat(a).isEqualTo(e)`](https://truth.dev/api/latest/com/google/common/truth/Subject.html#isEqualTo%28java.lang.Object%29)), which finds *other* problems while *assuming* `equals` is correct.
+This is a bit analogous to the difference between [`EqualsTester`](https://www.javadoc.io/doc/com.google.guava/guava-testlib/latest/com/google/common/testing/EqualsTester.html), which checks whether an `equals` method is broken, and a plain assertion like `assertEquals(e, a)` (or [`assertThat(a).isEqualTo(e)`](https://truth.dev/api/latest/com/google/common/truth/Subject.html#isEqualTo%28java.lang.Object%29)), which finds *other* problems while *assuming* `equals` is correct.
 
 A Java compiler does catch *some* issues of Kind 1 already. But in a brand new language, we could make it responsible for finding *all* of them. Especially if all were reported as errors (not warnings), we would never have to worry about them again.
 
