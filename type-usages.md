@@ -27,11 +27,11 @@ Most type usages sit directly in a type context. A type context has one of the f
 The type of a:
 
 * **Field** (for an enum constant, this is implicit)
-* **Parameter**, in a method or constructor, treating `...` as `[]`
 * **Method return type**
+* **Parameter**, in a method or constructor, treating `...` as `[]`
 * **Record component** (serving as all of the above at once)
-* **Thrown exception** (i.e., after `throws`)
 * **Supertype** in a class declaration (implicitly `Object`)
+* **Thrown exception** (i.e., after `throws`)
 * **Upper bound** in a type parameter declaration (implicitly `Object`)
 * Receiver parameter (rare)
 
@@ -42,11 +42,11 @@ The type...
 * Of a variable
     * A **local** variable (in a statement or pattern)
     * A **caught exception** (exception parameter)
-    * A **lambda parameter** (often implicit)
+    * A **lambda parameter** (often but not always implicit)
 * In a **cast** or **`instanceof`** expression
 * After **`new`** or before `::new` (class to instantiate, supertype for an anonymous class, or array type)
 * Of a **type argument** supplied to a generic method or constructor (often implicit)
-* In an **unbound** method reference (a reference to a static method has only a *class usage*)
+* In an **unbound** method reference (e.g. using `String::toUpperCase` as a `Function<String, String>`)
 
 ### As type components
 
