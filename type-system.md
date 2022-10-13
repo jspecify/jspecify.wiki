@@ -1,5 +1,7 @@
 ## The type system model
 
+*(Unreviewed thoughts of @kevinb9n. Work in progress.)*
+
 Understanding the [basic model](basic-model) should be enough to handle most situations. But at some point it might fall short, or you might crave a deeper understanding of "how to think like an analyzer".
 
 It's now time to understand the Jspecify **type system**!
