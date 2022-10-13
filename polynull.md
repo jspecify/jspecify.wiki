@@ -1,3 +1,5 @@
+*(Unreviewed thoughts of @kevinb9n. Work in progress.)*
+
 A polynull method is typically one that can return `null` *only if* a particular argument expression is null.
 
 ## The problem (example)
