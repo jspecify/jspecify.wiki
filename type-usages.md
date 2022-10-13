@@ -1,3 +1,5 @@
+*(Unreviewed thoughts of @kevinb9n. Work in progress.)*
+
 The length of this page might make type usages seem complicated! And it's true that there is a lot to say -- but it is at heart a simple concept.
 
 ## Static types
