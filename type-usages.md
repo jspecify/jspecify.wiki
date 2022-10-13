@@ -27,7 +27,7 @@ Most type usages sit directly in a type context. A type context has one of the f
 The type of a:
 
 * **Field** (for an enum constant, this is implicit)
-* **Method return type**
+* **Method return type** (if it has one)
 * **Parameter**, in a method or constructor, treating `...` as `[]`
 * **Record component** (serving as all of the above at once)
 * **Supertype** in a class declaration (implicitly `Object`)
