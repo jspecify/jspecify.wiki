@@ -57,18 +57,6 @@ A type usage may also be a *type component* within some other type (which itself
 * In an inner type expression: its outer type; for example, `Foo<Bar>.Qux` has a type component `Foo<Bar>` (name-qualifying a *static* nested type, like `Map.Entry<Foo, Bar>`, is not an inner type expression)
 * In an intersection type: its constituent types (TODO: does this make sense?)
 
-## What can these types be?
-
-The types that can serve as these static types include:
-
-* Predefined types, like `int` or the null type
-* User-defined types
-    * By class declaration, like `String` or an anonymous class type
-    * By type parameter declaration, called a "type variable", like `E` *within* `java.util.List`
-* Composed types, assembled ad-hoc from other types, like `List<String[]>`
-
-Even non-denotable types can have type usages (implicit ones, of course).
-
 ## Not type usages
 
 ### Class usages
