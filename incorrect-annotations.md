@@ -1,4 +1,4 @@
-*(This page is a work in progress)*
+*(Unreviewed thoughts of @kevinb9n. Work in progress)*
 
 JSpecify-based findings come in two distinct forms:
 
