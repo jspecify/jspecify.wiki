@@ -1,6 +1,6 @@
-This page discussions whole-program analysis and local analysis. It does so in the context of *nullness* analysis, as that is JSpecify's first project, but the ideas should apply more generally.
+(Unreviewed thoughts of @kevinb9n. Work in progress.)
 
-Status: unreviewed draft
+This page discussions whole-program analysis and local analysis. It does so in the context of *nullness* analysis, as that is JSpecify's first project, but the ideas should apply more generally.
 
 ## Whole-program analysis
 
