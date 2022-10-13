@@ -73,7 +73,7 @@ Even non-denotable types can have type usages (implicit ones, of course).
 
 ### Class usages
 
-An import statement is an example of a *class* usage, not a type usage. Many kinds are [listed here](https://docs.oracle.com/javase/specs/jls/se19/html/jls-6.html#jls-6.5.1).
+An import statement is an example of a *class* usage, not a type usage. Many kinds are [listed here](https://docs.oracle.com/javase/specs/jls/se19/html/jls-6.html#jls-6.5.1) (confusingly under the description "TypeName"!).
 
 Don't try to memorize the list, though. An easy way to tell the difference is if the usage would still make logical sense even for a non-instantiable class like `java.lang.System`. For all the kinds of type usages above it would be quite surprising to see `System` there. But, as the link illustrates, class usages of `System` do still make sense.
 
