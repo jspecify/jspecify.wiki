@@ -1,10 +1,8 @@
 *(Unreviewed thoughts of @kevinb9n. Work in progress.)*
 
-The length of this page might make type usages seem complicated! And it's true that there is a lot to say -- but it is at heart a simple concept.
-
 ## Static types
 
-Wherever a program uses a *value* in some way, there is a *static type*, which controls which values are acceptable. No value that doesn't conform to that static type will get through. Static types also crop up in a few other places, like a class's supertype, where they'll serve that same purpose but indirectly.
+Wherever a program uses a *value* in some way, there is a know *static type*, which constrains which values are acceptable. No value that doesn't conform to that static type will get through. (Static types also crop up in a few other places, like a class's supertype, where they'll *indirectly* end up serving that same purpose.)
 
 This static type might be explicit in the source code, or it might be implicit (for example, wherever `var` is used), but it is always deterministic at compile-time.
 
