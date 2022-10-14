@@ -64,18 +64,14 @@ Declaring a class automatically defines a type, which can have type usages of th
 * the class name in a constructor declaration
 * after the `@` sign in an annotation
 
-Guidelines for distinguishing type usages from class usages:
+Distinguishing type usages from class usages:
 
-* If a compound type can be used, it's probably a type usage
-   * (`String[].class` is a weird case)
-* If a compound type can't be used, it's probably a class usage
-   * (a thrown or caught exception is a weird case)
-* If the usage makes no sense for a non-instantiable class like `System`, it's probably a type usage
-   * (a qualified `.this`/`.super` expression is a weird case)
+* If a compound type can be used, it's probably a type usage (but, `String[].class`?)
+* If a compound type can't be used, it's probably a class usage (but, thrown/caught exception?)
+* If a non-instantiable class like `System` would be unexpected here, it's probably a type usage (but, qualified `.this`/`.super`?)
 * If it still makes sense, it's probably a class usage
-   * (there must be a weird case)
-* If a primitive type could be used, it's probably a type usage
-   * (`int.class` is a weird case)
+* If a primitive type can be used, it's probably a type usage (but `int.class`?)
+* If the class's super/subclasses are irrelevant in this context, it's probably a class usage
 
 ### Other allowed `TYPE_USE` targets
 
