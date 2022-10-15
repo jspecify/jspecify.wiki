@@ -73,17 +73,18 @@ Distinguishing type usages from class usages:
 * If a primitive type can be used, it's probably a type usage (but `int.class`?)
 * If the class's super/subclasses are irrelevant in this context, it's probably a class usage
 
-### Other allowed `TYPE_USE` targets
+### Other permitted `TYPE_USE` annotation targets
 
-To let an annotation type apply to type usages, we use the target type `ElementType.TYPE_USE`. Unfortunately, doing so automatically implies `ElementType.TYPE` (which means "class") and `ElementType.TYPE_PARAMETER` as well, and there's no way to tell it not to. But class declarations and type parameter declarations are not type usages.
+If an annotation is marked with `@Target(TYPE_USE)`, Java permits attaching it to any kind of type usage listed above.
 
-#### "Denote the use of a type"?
+But it also lets it be used in several other locations that are *not* type usages:
 
-JLS claims these cases "denote the use of a type", and allows type-use annotations to be used on them. But they are not type usages, and it is nonobvious what type-use annotations in these positions should mean.
+* On a **class or type parameter** declaration. This declaration doesn't use a type; it *defines* one. Any annotation that wants to be usable there *should* list (the confusingly named) `TYPE` and/or `TYPE_PARAMETER` among its targets. If it does not, JSpecify considers it to be meaningless in such positions.
+* On a **wildcard**. Not a type usage (any *bounds* of the wildcard are).
+* On a **constructor** declaration. This is a *class usage* at best. But a constructor doesn't have a "return type"; that type gets assembled using type arguments determined at the caller's side (which, accordingly, *is* a type usage).
+* Before `var` in a **lambda expression parameter type**. In this case, it *is* a type usage, but a fully implicit one. There are *many* other examples of implicit type usages, and not one of them accepts a type-use annotation.
 
-* An "unbounded wildcard". Actually, type-use annotations ended up being allowed on *any* wildcard. But a wildcard is not a type usage (its *bounds*, if any, are).
-* A constructor declaration. There is a *class usage* here. But a constructor doesn't have a "return type" or its equivalent; that type is assembled using type arguments determined at the caller's side.
-* The `...` in a varargs parameter declaration. In this case, it *does* make sense for this to be annotatable, but we address it differently above, by saying above that *`<type>`* `...` constitutes a type usage of *`<type>`* `[]`.
+The JLS describes certain situations as "denoting the use of a type", but doesn't explain what that means or use the phrase again. These are: unbounded wildcards, constructor declarations, and the `...` in a varargs parameter declaration. The first two are excluded above, and we address the third case differently, by saying above that *`<type>`* `...` constitutes an implicit type usage of *`<type>`* `[]`.
 
 ## Categorically non-null type usages
 
