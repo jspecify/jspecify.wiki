@@ -82,7 +82,7 @@ But it also lets it be used in several other locations that are *not* type usage
 * On a **class or type parameter** declaration. This declaration doesn't use a type; it *defines* one. Any annotation that wants to be usable there *should* list (the confusingly named) `TYPE` and/or `TYPE_PARAMETER` among its targets. If it does not, JSpecify considers it to be meaningless in such positions.
 * On a **wildcard**. Not a type usage (any *bounds* of the wildcard are).
 * On a **constructor** declaration. This is a *class usage* at best. But a constructor doesn't have a "return type"; that type gets assembled using type arguments determined at the caller's side (which, accordingly, *is* a type usage).
-* Before `var` in a **lambda expression parameter type**. In this case, it *is* a type usage, but a fully implicit one. There are *many* other examples of implicit type usages, and not one of them accepts a type-use annotation.
+* Before `var` in a **lambda expression parameter type**. In this case, it *is* a type usage, but a fully implicit one. There are *many* other examples of implicit type usages, and not one of them accepts a type-use annotation. Of course, if a type *is* specified instead of `var` then this is fine.
 
 The JLS describes certain situations as "denoting the use of a type", but doesn't explain what that means or use the phrase again. These are: unbounded wildcards, constructor declarations, and the `...` in a varargs parameter declaration. The first two are excluded above, and we address the third case differently, by saying above that *`<type>`* `...` constitutes an implicit type usage of *`<type>`* `[]`.
 
