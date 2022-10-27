@@ -1,34 +1,52 @@
-*(Unreviewed thoughts of @kevinb9n. Work in progress.)*
+*(Unreviewed draft by @kevinb9n. Work in progress.)*
 
-This page describes type usages in the manner adopted by the JSpecify project. This information conforms to the definitions of the [Java Language Specification](https://docs.oracle.com/javase/specs/jls/se19/html/jls-4.html#jls-4.11). in spirit, but not always in detail. Discrepancies are generally intentional, as we seek a definition that has practical value for static analysis.
+This page describes type usages in the manner adopted by the JSpecify project. This information conforms to the definitions of the [Java Language Specification](https://docs.oracle.com/javase/specs/jls/se19/html/jls-4.html#jls-4.11) in spirit, but not always in exact detail. Discrepancies are likely intentional; sometimes the terminological needs of static analysis differ a bit from those of a language specification.
+
+Type usages are incredibly important to JSpecify, since they're exactly what can be nullable or non-null.
 
 ## Static types
 
-Wherever a program uses a *value* in some way, there is a known *static type*, which constrains which values are acceptable. This static type might either be visible explicitly in the code, or just determined by the compiler, but either way it is fully known at compile time.
+Wherever a program uses a *value* (like `42` or a reference to the object `"foo"`) in some way, there is always a known **static type**. This static type serves to *constrain* which values are acceptable. It might be visible explicitly in the source code, or just determined by the compiler, but either way it is fully known at compile time.
 
-No value will "get through" that point in the code unless it conforms to that static type. Sometimes the static type performs this role directly; in other cases like a class specifying its supertype, it supports this purpose more indirectly.
+No value will "get through" that point in the code unless it conforms to that static type. In most cases the static type performs this gatekeeping role directly; in other cases, like where a class specifies its supertypes, it's information captured to support the same purpose in a more indirect way.
 
 Static types come in three kinds:
 
-* The implicit type of each non-void expression (e.g., the type of `count == 0` is `boolean`)
-* The implicit expected type of each expression *context* (e.g., the header of an `if` statement expects the type `boolean`)
-* Type usages, *usually* explicit (e.g. the method declaration `String.isEmpty` uses `boolean` as its return type)
+* the implicit type of each non-void expression
+* the implicit expected type of each expression *context* (anything that *contains* an expression)
+* **type usages** (which are *usually* explicit)
 
-So, what is that last kind?
+In this example:
+
+```java
+boolean isEmpty() {
+  return size == 0;
+}
+```
+
+These three kinds (in order) are seen as:
+
+* the type of the expression `size == 0` (`boolean`)
+* the type expected by the `return` statement (`boolean` or `Boolean`)
+* the return type in the method declaration (`boolean`)
+
+But what is that third kind, type usages?
 
 ## Type usages
 
-A *dictionary definition* of "type usage" would be more confusing than helpful. Informally, they are "places where a type is used as a variable type, return types, type arguments, supertype in a class declaration, argument to `instanceof`, *and so forth*. That might be enough to get the right idea, or you can browse the full list below.
+Informally, they are "places where a type is used as a variable type, return types, type arguments, supertype in a class declaration, argument to `instanceof`... *and so forth*". *Roughly,* they are the appearances of static types that are either _explicit_ or at least _could have been_ explicit. For example, in `var s = "";` and `class Foo {}`, we have type usages of `String` and `Object`, despite that `String s` and `extends Object` weren't written explicitly.
 
-*Roughly,* type usages are the appearances of static types that are either _explicit_ or at least _could have been_ explicit. For example, in `var s = "";` and `class Foo`, there are type usages of `String` and `Object` (respectively) there, even though `String s` and `extends Object` weren't written explicitly.
+That should give the general idea, or you can browse the full list below. Alas, a *dictionary definition* of "type usage" would be more confusing than helpful.
+
+Type usages are easily confused with *class usages*, such as import statements; more on these at the bottom of this page.
 
 ### Kinds of type usages
 
-#### In type contexts, directly
+Every type usage appears either directly in a "type context" (like a method's return type), or as a type component of some other type which *itself* sits in a type context.
 
-A "type context" is simply a place where a type appears (like an "expression context" is a place where an expression appears).
+#### In a type context
 
-Anything that sits directly in a type context is a type usage. Most type usages sit directly in a type context. The (believed complete) list of type contexts follows.
+Just as an "expression context" is a place where an expression appears, a "type context" is a place where a type can appear. Anything that sits in a type context is a type usage. The kinds of type contexts are listed next.
 
 ##### In signatures / APIs
 
@@ -37,9 +55,9 @@ The type of a:
 * **Field** (for an enum constant, this is implicit)
 * **Method return type** (if it's not void)
 * **Parameter**, in a method or constructor (treating `...` as `[]`)
-* **Record component** (which serves as all of the above at once)
-* **Supertype** in a class declaration (implicitly `Object`)
-* **Thrown exception** (i.e., after `throws`)
+* **Record component** (since it serves as all of the above at once)
+* **Supertype** in a class declaration (if none given, is implicitly `Object`)
+* **Thrown exception** (i.e., after `throws` in the signature)
 * **Upper bound** in a type parameter declaration (implicitly `Object`)
 * Receiver parameter (rare)
 
@@ -47,19 +65,15 @@ The type of a:
 
 The type...
 
-* Of a variable
-    * A **local** variable (in a statement or pattern)
-    * An **exception parameter** (after `catch (`)
-    * A **lambda parameter** (often implicit)
-    * A **pattern variable**
+* Of a variable declaration (local variable, exception parameter, lambda parameter, or pattern variable)
 * In a **cast** or **`instanceof`** expression
-* After **`new`** or before `::new` (class to instantiate, supertype for an anonymous class, or array type)
-* Of a **type argument** supplied to a generic method invocation or class instance creation expression (often implicit)
+* After **`new`** or before `::new` (class to instantiate, supertype for an anonymous class, or array type
+* Of a **type argument** supplied to a generic method invocation or class instance creation expression (e.g., in `Lists.<String>of()`; but usually implicit)
 * In an **unbound** method reference (e.g. using `String::toUpperCase` in a context expecting `Function<String, String>`)
 
 #### As type components
 
-A type usage may also be a *type component* within some *compound type* (which itself sits, directly or indirectly, in a type context of one of the kinds above):
+A type usage may also be a *type component* within some *compound type*, which itself sits (directly or indirectly) in a type context.
 
 * In a parameterized type: a type argument, or a bound of a wildcard type argument
 * In an array type: its component type
@@ -68,7 +82,7 @@ A type usage may also be a *type component* within some *compound type* (which i
 
 Types therefore have a tree structure. We also consider any type to be a type component of itself. Types that are not compound types are called *simple types*, represented either as a single token or a *qualified* single token. They are, however, not that different from a compound type whose tree depth happens to be 1.
 
-Note that a type component is always a *complete* type unto itself: the components of `String[]` are not `String` and `[]`; they are `String` and `String[]`. Likewise the components of `Foo<Bar>.Qux` are `Bar`, `Foo<Bar>`, and `Foo<Bar>.Qux`; just `Qux` is not among them.
+A type component is a *complete* type: the components of `String[]` are not `String` and `[]`; they are `String` and `String[]`. Likewise the type components of `Foo<Bar>.Qux` are `Bar`, `Foo<Bar>`, and `Foo<Bar>.Qux`; `Qux` by itself is not among them.
 
 ## NOT type usages
 
@@ -103,21 +117,4 @@ But it also lets it be used on several other kinds of program elements that are 
 * On a **constructor** declaration. This is a *class usage* at best. But a constructor doesn't have a "return type"; that type gets assembled using type arguments determined at the caller's side (which, accordingly, *is* a type usage).
 * Before `var` in a **lambda expression parameter type**. In this case, it *is* a type usage, but a fully implicit one. There are *many* other examples of implicit type usages, and not one of them accepts a type-use annotation. Of course, if a type *is* specified instead of `var` then this is fine.
 
-The JLS describes certain situations as "denoting the use of a type", but doesn't explain what that means or use the phrase again. These are: unbounded wildcards, constructor declarations, and the `...` in a varargs parameter declaration. The first two are excluded above, and we address the third case differently, by saying above that *`<type>`* `...` constitutes an implicit type usage of *`<type>`* `[]`.
-
----
-
-## Appendix: categorically non-null type usages
-
-*(TODO: this belongs elsewhere)*
-
-These kinds of type usages *naturally* exclude `null`, so nullness annotations are not relevant there:
-
-* Any usage of a value type (today, only the 8 primitive types)
-* The type after `new` or before `::new`
-* A thrown or caught exception type
-* A supertype in a class declaration
-* The type in `instanceof` (will never match `null`)
-* The type in a cast expression (yes, it casts null-to-null, but that's just standard behavior, not dependent on the type's nullness)
-* A receiver parameter type (rare)
-* The outer type of an inner type expression in any context
+Footnote: [JLS](https://docs.oracle.com/javase/specs/jls/se19/html/jls-4.html#jls-4.11) describes certain constructs as "denoting the use of a type", but neither explains what the phrase means nor uses it again. These are: unbounded wildcards, constructor declarations, and the `...` in a varargs parameter declaration. The first two are excluded above, and we address the third case differently, by considering *`<type>`* `...` to be an implicit type usage of *`<type>`* `[]`.
