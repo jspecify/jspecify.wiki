@@ -118,6 +118,6 @@ These kinds of type usages *naturally* exclude `null`, so nullness annotations a
 * A thrown or caught exception type
 * A supertype in a class declaration
 * The type in `instanceof` (will never match `null`)
-* The type in a cast expression (yes, it casts null-to-null, but that's just standard behavior independent of the type)
+* The type in a cast expression (yes, it casts null-to-null, but that's just standard behavior, not dependent on the type's nullness)
 * A receiver parameter type (rare)
 * The outer type of an inner type expression in any context
