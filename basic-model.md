@@ -14,7 +14,9 @@ I can usually make these changes just by thinking through where I do or don't wa
 * I mark my classes/packages/modules with `@NullMarked`.
 * If a parameter is sometimes willing to accept `null`, I mark it nullable.
 * If a method might sometimes return `null`, I mark its return type nullable.
-* When using a generic class like `List<T>`, if I want to treat *every* unannotated appearance of `T` in that class as nullable at once, I write `List<@Nullable Foo>`.
-* When *writing* a generic class like `class List<T>`, if I want its *users* to have that `List<@Nullable Foo>` option (just described) available, I write `class List<T extends @Nullable Object>`.
+* When I *use* a generic class like `List<T>`, if I want to treat *every* unannotated `T` in that class as nullable all at once, I write `List<@Nullable Foo>`.
+* When I *write* a generic class like `class MyList<T>`, if I'd like its *users* to have that option just discussed, I write `class List<T extends @Nullable Object>`.
+
+(TODO: this might want to be filled out a *bit* more)
 
 If I hit a case where the Basic Model falls short, or I just crave a deeper understanding of those "various smart things" my tool is doing, it's time to read the [type system model](type-system).
