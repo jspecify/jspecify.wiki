@@ -4,7 +4,7 @@ This page describes type usages in the manner adopted by the JSpecify project. T
 
 Type usages are incredibly important to JSpecify, since they're exactly what can be nullable or non-null.
 
-## Static types
+## But first: static types
 
 Wherever a program uses a *value* (like `42`, or a reference to the object `"foo"`) in some way, there is always a known **static type**. This static type serves to *constrain* which values are acceptable. It might be visible explicitly in the source code, or just determined by the compiler, but either way it is fully known at compile time.
 
