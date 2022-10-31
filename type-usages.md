@@ -40,15 +40,15 @@ That serves to give you the general idea, and browsing the full list below may h
 
 Type usages are easily confused with *class usages*, such as import statements; more on these at the bottom of this page.
 
-### Kinds of type usages
+## Kinds of type usages
 
 Every type usage appears either directly in a *type context* (like a method's return type), or as a *type component* of some other type (which itself sits in a type context).
 
-#### In a type context
+### In a type context
 
 Just as an "expression context" is a place where an expression appears, a "type context" is a place where a type can appear. Anything that sits in a type context is a type usage. The kinds of type contexts are listed next.
 
-##### In signatures / APIs
+#### In signatures / APIs
 
 The type of a...
 
@@ -61,7 +61,7 @@ The type of a...
 * **upper bound** in a type parameter declaration (implicitly `Object`)
 * receiver parameter (rare)
 
-##### In implementation code (expressions and statements)
+#### In implementation code (expressions and statements)
 
 The type...
 
@@ -71,7 +71,7 @@ The type...
 * of a **type argument** supplied to a generic method invocation or class instance creation expression (e.g., in `Lists.<String>of()`; but usually implicit)
 * in an **unbound** method reference (e.g. using `String::toUpperCase` in a context expecting `Function<String, String>`)
 
-#### As type components
+### As type components
 
 A type usage may also be a *type component* within some *compound type*, which itself sits (directly or indirectly) in a type context.
 
@@ -83,7 +83,11 @@ A type usage may also be a *type component* within some *compound type*, which i
 
 Lastly, every type is a type component of itself.
 
-Every type has a built-in tree structure. A type that is not compound is a *simple type*, represented as a (possibly name-qualified) single token. But there's no meaningful difference between a simple type and a compound type; just whether its tree depth is one or greater than one.
+#### Type structure
+
+Every type, thereby, has a built-in tree structure. A type that is not compound is a *simple type*, represented as a (possibly name-qualified) single token. But there's no meaningful difference between a simple type and a compound type; just whether its tree depth is one or greater than one.
+
+We use the term **root type** to refer to an "entire" type that sits directly in a type *context*, and is *not* a type component of any type other than itself.
 
 A type component is always a *complete* type: the components of `String[]` are not `String` and `[]`; they are `String` and `String[]`. Likewise, the type components of the inner type `Foo<Bar>.Qux` are `Bar`, `Foo<Bar>`, and `Foo<Bar>.Qux`; `Qux` by itself is not among them.
 
@@ -106,14 +110,16 @@ Declaring a class automatically defines a type. That type can then have type usa
 
 #### Distinguishing type usages from class usages
 
-Yet another thing that is difficult to define precisely. We have guidelines:
+Again, tough to define precisely! We have guidelines:
 
-* If a compound type can be used, it's probably a type usage (but, `String[].class`?)
-* If a compound type can't be used, it's probably a class usage (but, thrown/caught exception?)
-* If a non-instantiable class like `System` would be unexpected here, it's probably a type usage (but, qualified `.this`/`.super`?)
-* If it still makes sense, it's probably a class usage
-* If a primitive type can be used, it's probably a type usage (but `int.class`?)
-* If the class's super/subclasses are irrelevant in this context, it's probably a class usage
+| If... | it's probably... | but what about... |
+| --- | --- | --- |
+| a compound type is allowed | a type usage | `String[].class`? |
+| a compound type is not allowed | a class usage | thrown/caught exception? |
+| a non-instantiable class is unexpected | a type usage | qualified `.this`/`.super`? |
+| a non-instantiable class is fine | a class usage | ? |
+| a primitive type is allowed | a type usage | `int.class`? |
+| super/subtypes seem irrelevant | a class usage | ? |
 
 ### Other `TYPE_USE` annotation targets
 
@@ -121,9 +127,34 @@ If an annotation is marked with `@Target(TYPE_USE)`, Java permits attaching it t
 
 But it also lets it be used on several other kinds of program elements that are *not* type usages:
 
-* On a **class or type parameter** declaration. This declaration doesn't use a type; it *defines* one. Any annotation that wants to be usable there *should* list (the confusingly named) `TYPE` and/or `TYPE_PARAMETER` among its targets. If it does not, JSpecify considers it to be meaningless in such positions.
+* On a **class or type parameter** declaration. But this declaration doesn't use a type; it *defines* one. Any annotation that wants to be usable there should list `TYPE_PARAMETER` and/or (the confusingly named) `TYPE` among its targets; otherwise JSpecify will consider it to be meaningless in such positions.
 * On a **wildcard**. Not a type usage (any *bounds* of the wildcard are).
 * On a **constructor** declaration. This is a *class usage* at best. But a constructor doesn't have a "return type"; that type gets assembled using type arguments determined at the caller's side (which, accordingly, *is* a type usage).
-* Before `var` in a **lambda expression parameter type**. In this case, it *is* a type usage, but a fully implicit one. There are *many* other examples of implicit type usages, and not one of them accepts a type-use annotation. Of course, if a type *is* specified instead of `var` then this is fine.
 
 Footnote: [JLS](https://docs.oracle.com/javase/specs/jls/se19/html/jls-4.html#jls-4.11) describes certain constructs as "denoting the use of a type", but neither explains what the phrase means nor uses it again. These are: unbounded wildcards, constructor declarations, and the `...` in a varargs parameter declaration. The first two are excluded above, and we address the third case differently, by considering *`<type>`* `...` to be an implicit type usage of *`<type>`* `[]`.
+
+Footnote: one more location where type-use annotations have been permitted is [considered a bug](https://bugs.openjdk.org/browse/JDK-8295807).
+
+## Type usages and JSpecify nullness
+
+Not all type usages are considered applicable to nullness annotation. The following are all excluded.
+
+### Intrinsically non-null type contexts
+
+* a supertype in a class declaration
+* an `enum` constant declaration
+* an exception type (named after `throws` or `catch`, or the expression after `throw`)
+* the type after `new` or before `::new`
+* the type in `instanceof` or a cast expression
+
+### Intrinsically non-null type components
+
+* any usage of a value type (today, only the 8 primitive types)
+* the outer type of an inner type
+
+Footnote: yes, a cast expression does accept and produce nullable expressions at runtime. But that's just its universal behavior; it doesn't depend on the *type* expressing that nullability.
+
+### Inapplicable for other reasons
+
+* The root type (entire type) of a **local variable**
+* Any component of a "receiver parameter" type (rare)
