@@ -156,5 +156,5 @@ Footnote: yes, a cast expression does accept and produce nullable expressions at
 
 ### Inapplicable for other reasons
 
-* The root type (entire type) of a **local variable**
-* Any component of a "receiver parameter" type (rare)
+* the root type (entire type) of a **local variable**
+* *any* type component of a "receiver parameter" type (rare)
