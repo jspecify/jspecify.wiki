@@ -1,4 +1,8 @@
-We hope that a very basic understanding of JSpecify nullness will be enough for *most* users to handle *most* situations. That "Basic Model" goes like this:
+This page gives the most basic understanding of JSpecify nullness annotations. You should start here.
+
+We are hopeful that it will be enough for *most* users to understand how to handle *most* situations.
+
+### The basic model
 
 * **What Java does**
    * Wherever references can flow through a program, there's a type there, restricting which references are allowed through. Unfortunately, it always allows `null`!
@@ -9,7 +13,9 @@ We hope that a very basic understanding of JSpecify nullness will be enough for 
 * **What I do**
    * I might have to correct the annotations wherever that reference came from, or where it's going. Or I might fix the code itself to *handle* the null case in some way (such as using `requireNonNull()`), or if it really seems safe I might just add `@SuppressWarnings`.
 
-I can usually make these changes just by thinking through where I do or don't want `null` to be allowed to flow in my program, then following some basic recipes:
+### Basic process
+
+To do my part of that, I just think through where I do or don't want `null` to be allowed to flow in my program, then following some basic recipes:
 
 * I mark my classes/packages/modules with `@NullMarked`.
 * If a parameter is sometimes willing to accept `null`, I mark it nullable.
@@ -19,4 +25,6 @@ I can usually make these changes just by thinking through where I do or don't wa
 
 (TODO: this might want to be filled out a *bit* more)
 
-If I hit a case where the Basic Model falls short, or I just crave a deeper understanding of those "various smart things" my tool is doing, it's time to read the [type system model](type-system).
+### Model, ya basic
+
+If I hit a case where the Basic Model falls short, or I just crave a deeper understanding of those "various smart things" my tool is doing, it's time to read the [type system model](type-system)!
