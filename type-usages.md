@@ -10,9 +10,9 @@ No value will "get through" that point in the code unless it conforms to that st
 
 Static types come in three kinds:
 
-* the implicit type of each non-void expression
-* the implicit expected type of each expression *context* (anything that *contains* an expression)
-* **type usages** (which are *usually* explicit)
+1. the *implicit* type of each non-void expression
+2. the *implicit* expected-type of each expression *context* (anything that *contains* an expression)
+3. **type usages** (*usually* explicit)
 
 In this example:
 
@@ -22,19 +22,19 @@ boolean isEmpty() { return size == 0; }
 
 All three kinds are present (respectively):
 
-* the type of the expression `size == 0` (`boolean`)
-* the type expected by the `return` statement (`boolean` or `Boolean`)
-* the return type in the method declaration (`boolean`)
+1. the type of the expression `size == 0` (`boolean`)
+2. the type expected by the `return` statement (`boolean` or `Boolean`)
+3. the return type in the method declaration (`boolean`)
 
-Now, what is this third kind?
+So... what is kind 3?
 
 ## Type usages
 
-Informally, type usages are "the places where a type is used as a variable type, return types, type argument, argument to `instanceof`... *and so forth*".
+Informally, type usages are "the places where a type is used as a variable type, return types, type argument, argument to `instanceof`... *andthingslikethat*".
 
-*Roughly,* they are the appearances of static types that are _explicit_... or at least _could have_ been explicit. For example, in `var s = "";` and `class Foo {}`, we have type usages of `String` and `Object`, despite that `String s` and `extends Object` weren't written explicitly... because they could've been.
+Still speaking *roughly,* they are the appearances of static types that are _explicit_... or at least _could have_ been explicit. For example, in `var s = "";` and `class Foo {}`, we have type usages of `String` and `Object`, despite that `String s` and `extends Object` weren't written explicitly... because they could've been.
 
-That serves to give you the general idea, and browsing the full list below may help. Unfortunately, a *dictionary definition* of the term is hard to give, and would be more confusing than helpful.
+That plus browsing the full list below should give you the right idea. Unfortunately, a *dictionary definition* of the term is hard to give, and would be more confusing than helpful.
 
 Type usages are easily confused with *class usages*, such as import statements; discussed later.
 
