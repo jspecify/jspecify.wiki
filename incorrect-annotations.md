@@ -8,7 +8,7 @@ The code that an analyzer or compiler is looking for findings *in* is called the
 
 JSpecify exists to support "primary analysis", with the first example being "nullness analysis". Primary analysis looks for actual bugs that may have already existed in your code.
 
-In order to do that, we define a set of annotations to be added to your code. Since those annotations could themselves be misused, we now have a few more bugs to look for: misuses of the annotations themselves! We might perhaps call this "secondary analysis", but we'll more plainly call it "annotation validation". This analysis finds problems that didn't even exist before you adopting JSpecify; its purpose is to help you to provide information correctly to the primary analysis.
+In order to do that, we define a set of annotations to be added to your code. Since those annotations could themselves be misused, we now have a few more bugs to look for: misuses of the annotations themselves! We might perhaps call this "secondary analysis", but we'll more plainly call it "annotation validation". This analysis finds problems that didn't even exist before you adopted JSpecify; its purpose is to help you to provide information correctly to the primary analysis.
 
 It's often useful to differentiate these two kinds of behavior, even if in practice a single tool might perform both.
 
