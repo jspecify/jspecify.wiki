@@ -52,3 +52,23 @@ One resolution would be: officially, this Kind 1 analyzer or library should take
 Another option would be to say that the Kind 1 analyzer or library is entitled to *trust* that annotations were used correctly, so it would have "garbage in, garbage out" behavior if they were not.
 
 Note that in either case, there is a well-defined answer for what the actual *meaning* of the annotations is (they conflict, therefore carry *no* meaning). It is only that in the second option, failing to validate one's own annotations could result in analyzers of your _dependents_ making erroneous conclusions.
+
+### A three-party scenario
+
+Suppose these three snippets appear in three different artifacts, each dependent on the ones before it:
+
+```java
+// In A.jar (dependency)
+@interface One {
+  String somethingRequired();
+}
+
+// In B.jar (dependency)
+@Implies(One.class)
+@interface Two {}
+
+// In C.java (CUA)
+@Two void three();
+```
+
+(TODO) 
