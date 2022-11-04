@@ -2,6 +2,8 @@
 
 A polynull method is typically one that can return `null` *only if* a particular argument expression is null.
 
+This page will explain the need and then break the news that JSpecify doesn't support it... yet.
+
 ## The problem (example)
 
 A typical example is `Class.cast`. Its argument might be null, and its return value might be null, so the standard way to annotate it is like this (simplified depiction):
