@@ -1,0 +1,93 @@
+# JSpecify Project FAQ
+
+### Should I adopt these annotations now?
+
+They are still subject to arbitrary change until we release 1.0, potentially
+including changes of names and package locations. These changes probably won't
+be hard to roll with for your *internal* codebases, or open-source *binaries*,
+but we would strongly recommend against using the annotations yet in any
+publicly-released *library*.
+
+### Why are you creating Yet Another jar of static analysis annotations?
+
+This is the first one being created by consensus of tool and library owners.
+(You might have heard of JSR 305, but that project was abandoned without ever
+being released.)
+
+For the first time, a group of tool and library owners are doing the hard work
+to agree on a very precisely defined set of semantics for Java nullness
+annotations, explained in our
+[javadoc](https://jspecify.dev/docs/api/org/jspecify/nullness/package-summary.html).
+As long as tool support keeps improving, we think our artifact will be easy
+enough to recognize as the clear right choice for the annotations it includes.
+This effort is also a key step on the journey toward an eventual Java language
+feature for use-site nullness.
+
+### Why do you think your annotations are better?
+
+Your code gets to depend on something tool-independent − and that *actually
+released*, unlike `javax.annotation`.
+
+You might also compare the documentation of these annotations and see what you
+think.
+
+* [javax.annotation.Nullable](https://www.javadoc.io/doc/com.google.code.findbugs/jsr305/latest/javax/annotation/Nullable.html)
+* [edu.umd.cs.findbugs.annotations.Nullable](https://javadoc.io/static/com.github.spotbugs/spotbugs-annotations/3.1.1/edu/umd/cs/findbugs/annotations/Nullable.html)
+* [org.jetbrains.annotations.Nullable](https://javadoc.io/doc/org.jetbrains/annotations/latest/org/jetbrains/annotations/Nullable.html)
+* [org.eclipse.jdt.annotation.Nullable](https://javadoc.io/static/org.eclipse.jdt/org.eclipse.jdt.annotation/2.0.0/org/eclipse/jdt/annotation/Nullable.html)
+* [androidx.annotation.Nullable](https://developer.android.com/reference/androidx/annotation/Nullable)
+* [lombok.NonNull](https://javadoc.io/doc/org.projectlombok/lombok/latest/lombok/NonNull.html)
+* [org.jspecify.FIXTHIS.Nullable](https://jspecify.dev/docs/api/org/jspecify/nullness/Nullable.html)
+
+### Still, all that will happen is that yours goes onto the long list each tool recognizes.
+
+We feel pretty confident that over time most *code* will prefer to depend on our
+annotations. Again, they will be the only tool-neutral option released.
+
+We do expect many tools to react *at first* by simply adding our package path to
+their list. That tool might not be running our conformance tests yet, let alone
+passing them. At least we have had the owners of several high-profile nullness
+analysis tools involved since early on, so we know that they are working on
+getting there at some point.
+
+But also, as more code starts using our annotations, it at least creates
+incentives that point in the right direction. For example, a library user will
+file an issue to a library about how some API in that library is annotated. When
+in doubt, they and the library owner can refer to the JSpecify documentation
+(including the javadoc immediately on the annotation in question) to settle what
+to do. If either party says "but that makes my tool do something bad", then in
+some cases they'll take the logical step of filing a bug against that tool. The
+recipient of that bug would might sooner or later recognize that they have more
+interest in adhering to a standard than in regularly fighting this fight. If
+they don't like what they're having to do they will file bugs at *us*. Etc.
+
+None of this is proof that everything will go quickly and smoothly! But there
+will be a natural path toward getting there, that doesn't seem counter to
+anyone's innate interest. Sounds like a good start.
+
+### Why do your annotations all have runtime retention?
+
+They can be useful for some runtime use cases, and we have no interest in
+preventing that.
+
+We are aware that some toolchains have trouble of various kinds with
+runtime-retention annotations. But we don't think it makes sense to completely
+remove support for other use cases to placate these tools.
+
+Perhaps these tools can be improved. Or perhaps the toolchain can alter our jar
+to downgrade the retention, or alter jars built against it.
+
+At the very worst, we could in theory provide an alternative artifact with
+class-retention equivalents (which would have to live in a different Java
+package).  We don't expect to need to do this, but we would sooner do it than
+remove runtime retention from the main artifact.
+
+### Is all this just about `null`?
+
+We have plans to go further; we just picked the hardest thing to do first. The next
+project we see coming is annotations for non-void methods to distinguish "caller
+must use the returned value" from "caller may ignore the returned value", which
+we have discovered can prevent a shocking number of bugs.
+
+Another candidate is annotations for declaration-site variance (or the closest 
+approximation to that we can get in Java).
