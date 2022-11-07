@@ -91,3 +91,7 @@ we have discovered can prevent a shocking number of bugs.
 
 Another candidate is annotations for declaration-site variance (or the closest 
 approximation to that we can get in Java).
+
+### I have more questions about the nullness features
+
+[Nullness design FAQ](https://docs.google.com/document/d/1H3TdqjRZQiGEP7ZePLpTnbYxj9s5hJAn9sp6eOiuj_c/preview)
