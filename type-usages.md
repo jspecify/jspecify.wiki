@@ -2,6 +2,12 @@
 
 This page describes type usages in the manner adopted by the JSpecify project. This material conforms to the definitions of the [Java Language Specification](https://docs.oracle.com/javase/specs/jls/se19/html/jls-4.html#jls-4.11) in spirit, but not always in exact detail. Discrepancies are likely intentional; sometimes the terminological needs of static analysis differ a bit from those of a language specification.
 
+## The short answer
+
+Informally, a **type usage** is the appearance of a Java type as a variable type, return type, type argument, supertype after `extends`, the type in an `instanceof` or cast expression... *etc.*
+
+The "etc." makes this an informal definition, but it's hard to do much better. A more thorough list is below.
+
 ## But first: static types
 
 Wherever a program uses a **value** (like `42`, or a reference to the object `"foo"`) in some way, there is always a known **static type**. This static type serves to *constrain* which values are acceptable. It might be visible explicitly in the source code, or just **implicit** and determined by the compiler, but either way it is fully known at compile time.
@@ -30,9 +36,7 @@ So... what is kind 3?
 
 ## Type usages
 
-Informally, type usages are "the places where a type is used as a variable type, return types, type argument, argument to `instanceof`... *andthingslikethat*".
-
-Still speaking *roughly,* they are the appearances of static types that are _explicit_... or at least _could have_ been explicit. For example, in `var s = "";` and `class Foo {}`, we have type usages of `String` and `Object`, despite that `String s` and `extends Object` weren't written explicitly... because they could've been.
+Speaking *roughly,* type usages are the appearances of static types that are _explicit_... or at least _could have_ been explicit. For example, in `var s = "";` and `class Foo {}`, we have type usages of `String` and `Object`, despite that `String s` and `extends Object` weren't written explicitly... because they could've been.
 
 That plus browsing the full list below should give you the right idea. Unfortunately, a *dictionary definition* of the term is hard to give, and would be more confusing than helpful.
 
