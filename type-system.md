@@ -23,17 +23,6 @@ Java‘s type system ignores our annotations! When you write `@Nullable String`,
 
 Part of the special function of a **nullness analyzer** is to interpret `String` and `@Nullable String` (for example) as *though* they are properly distinct types. We call a base type together with its nullness indicator (usually, "nullable" or "non-null") an **augmented type**.
 
-### Notation
-
-Augmented types are indicated in prose using a shorthand, combining a base type with a symbol representing a nullness indicator. ([Why?](https://bit.ly/3ppb8ZC))
-
-* `String!` represents the non-null form of the base type `String`: a reference to an actual string object. This might be expressed in Java code as `@NonNull String`, or, within null-marked code, as just `String`.
-* `String?` represents the nullable form of the base type `String`: a "string-or-null". This is usually expressed in Java code as `@Nullable String`.
-* `String*` represents the unspecified form, as we would find in fully unannotated code. This is included here to round out the set; a proper explanation of unspecified nullness is in the [User Guide](http://jspecify.org/docs/user-guide).
-* A type variable with no suffix, like `T`, has [parametric nullness](https://jspecify.dev/docs/api/org/jspecify/nullness/NullMarked.html#special-cases). Any suffix above would indicate a projection of the type variable (see below).
-
-For a parameterized type, the suffix appears immediately after the class name (`Foo!<Bar?>`) rather than after the entire type (`Foo<Bar?>!`). For a more complex example: the type of a nullable array containing non-null arrays, in turn containing strings of unspecified nullness, would be written `String*[]![]?`. 
-
 ### JSpecify simulates a null-aware type system
 
 Recall that Java defines that `null` is automatically a member of every reference type. This is a bit like a "union type", but unlike most union types, it's treated leniently:
