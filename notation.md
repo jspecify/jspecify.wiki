@@ -6,9 +6,9 @@
 
 In prose and in other non-code contexts, how can we **identify a specific [augmented type](glossary)**? We wish this scheme to be:
 
-* Unambiguous: it is always known precisely which augmented type is meant.
-* Unique: we'd rather there weren't two valid ways to refer to the same type.
-* Informative: we'd like the nullness each type [component](glossary) to be readily apparent from looking at it.
+* **Unambiguous:** it is always known precisely which augmented type is meant.
+* **Unique:** we'd rather there weren't two valid ways to refer to the same type.
+* **Informative:** we'd like the nullness of each type [component](glossary) to be readily apparent from looking at it.
 
 ## Non-goals
 
