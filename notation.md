@@ -23,7 +23,7 @@ With Java [base types](glossary), accomplishing this is trivial: we just write t
 But trying to do the same for augmented types hits a few problems:
 
 * Which augmented type we mean might depend on whether we are in null-marked code.
-* In null-marked context, or for a "categorically non-null type usage", `Foo` and `@NonNull Foo` appear to be distinct types, but are not.
+* In null-marked context, or for an "intrinsically non-null type usage", `Foo` and `@NonNull Foo` appear to be distinct types, but are not.
 * The nullness of an unprojected type variable is not depicted (its bound must be consulted to see whether it is non-null or [parametric](glossary)).
 
 (Each fails one of our three goals, respectively.)
