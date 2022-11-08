@@ -10,13 +10,13 @@ In prose and in other non-code contexts, how can we **identify a specific [augme
 * **Unique:** we'd rather there weren't two valid ways to refer to the same type.
 * **Informative:** we'd like the nullness of each type [component](glossary) to be readily apparent from looking at it.
 
-## Non-goals
+### Non-goals
 
 * We'll assume that names are fully-qualified whenever necessary; that takes care of name ambiguity.
 * We'll assume that unqualified type variable names like `T` are used only when the intended type parameter declaration is clear from context.
 * We'll set aside questions of how to identify [non-denotable](glossary) types.
 
-## The simple approach
+## The simple way doesn't work
 
 With Java [base types](glossary), accomplishing this is trivial: we just write the same string of characters we would write in Java code: `Map<? extends Number, mypkg.List<T>>`. What could be easier?
 
@@ -28,7 +28,9 @@ But trying to do the same for augmented types hits a few problems:
 
 (Each fails one of our three goals, respectively.)
 
-## Notation 1: longhand
+## Notation
+
+### Longhand notation
 
 A simple fix to continue using literal Java code is to follow two rules:
 
@@ -37,11 +39,9 @@ A simple fix to continue using literal Java code is to follow two rules:
 
 This will serve. But, given that non-null types are extremely common, it can be highly unpleasant: `@NonNull Map<@NonNull Key, @NonNull int @NonNull []>`. Yuck!
 
-## Notation 2: shorthand
+### Shorthand notation
 
-### Notation
-
-Augmented types can be indicated in prose using a shorthand, combining a base type with a symbol representing a nullness indicator.
+Augmented types can instead be indicated in prose using a shorthand, combining a base type with a symbol representing a nullness indicator.
 
 * `String!` represents the non-null form of the base type `String`: a reference to an actual string object. This might be expressed in Java code as `@NonNull String`, or, within null-marked code, as just `String`.
 * `String?` represents the nullable form of the base type `String`: a "string-or-null". This is usually expressed in Java code as `@Nullable String`.
