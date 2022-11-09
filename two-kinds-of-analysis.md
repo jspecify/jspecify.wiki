@@ -17,7 +17,7 @@ It's often useful to differentiate these two kinds of behavior -- even if in pra
 * **KIND 2: Annotation validation:** look for where these annotations are being used incorrectly.
    * Example: a return type is annotated `@Nullable @NonNull`
 
-(It might seem we've labeled Kinds 1 and 2 backwards ("chronologically", so to speak). But it would also be confusing if something called "primary" were not "Kind 1".)
+(In a way we've labeled Kinds 1 and 2 backwards, out of "chronological" order. But it would also be confusing if something called "primary" were not "Kind 1".)
 
 Outside the realm of static analysis, there's an analogous distinction between the (Kind 2) [`EqualsTester`](https://www.javadoc.io/doc/com.google.guava/guava-testlib/latest/com/google/common/testing/EqualsTester.html) utility, which checks whether an `equals` method itself is broken, and (Kind 1) an assertion, like `assertEquals(e, a)` (or [`assertThat(a).isEqualTo(e)`](https://truth.dev/api/latest/com/google/common/truth/Subject.html#isEqualTo%28java.lang.Object%29)), which *assumes* `equals` is correct and uses it to find other problems.
 
@@ -42,6 +42,28 @@ In your code:
 The annotations on the `bar()` signature are, of course, a logical contradiction, and JSpecify does not define a precedence rule to settle the issue either. Kind 2 analysis of `dep` *should* have caught that.
 
 But now we're doing primary analysis of *your* code, where the `bar()` method is not part of the CUA, only a dependency. Officially, the annotations are both classified as "unrecognized" or "irrelevant", and the meaning is as if neither was present.
+
+### A perhaps interesting example
+
+Consider this code in null-marked context:
+
+```java
+interface StringValidator {
+  /**
+   * Returns true if {@code s} is considered valid; always returns
+   * {@code false} for {@code null}.
+   */
+  boolean m(@Nullable String s);
+}
+
+class NonemptyValidator implements StringValidator {
+  @Override public boolean isValid(String s) {
+    return !s.isEmpty();
+  }
+}
+```
+
+Notice that there is a Kind 1 problem here: the subtype is contractually required to accept `null` but does not. But also notice that the annotations are the most correct expression of how the code is actually behaving, so there is no Kind 2 problem to report. In fact the annotations are successfully *revealing* the existence of the Kind 1 problem.
 
 ### An open question
 
