@@ -1,4 +1,4 @@
-# JSpecify Nullness Glossary
+These are ordered conceptually rather than lexically.
 
 [null]: #null
 <a name="null">
