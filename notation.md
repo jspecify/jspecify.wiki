@@ -38,9 +38,11 @@ A simple fix to continue using literal Java code is to follow two rules:
 
 * Assume null-UNmarked context.
 * Always include a literal `@NonNull` on every non-null type usage, even when redundant.
-* Just forget about array making any sense.
+* Just forget about arrays making any sense.
 
-This will serve. But, given that non-null types are extremely common, it can be highly unpleasant: `@NonNull Map<@NonNull Key, @NonNull int @NonNull []>`. Yuck!
+This will serve, and you might see it in some contexts.
+
+Since non-null types are common, it can be highly unpleasant: `@NonNull Map<@NonNull Key, @NonNull int @NonNull []>`. Yuck!
 
 <a name="shorthand">
 
