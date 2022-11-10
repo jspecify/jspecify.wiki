@@ -1,5 +1,3 @@
-(Unreviewed thoughts of @kevinb9n. Work in progress.)
-
 This page discussions whole-program analysis and local analysis. It does so in the context of *nullness* analysis, as that is JSpecify's first project, but the ideas should apply more generally.
 
 ## Whole-program analysis
@@ -32,3 +30,6 @@ It would be nice if our annotations are helpful to whole-program analysis, but w
 When analyzing a source file, a tool will never know whether the file's dependencies were analyzed in the same way, different way, or not at all. If the dependency annotations being used are coming from overlay files, it's especially unlikely this actual verification happened. Or, even if a dependency class is well-validated, but it's not a *final* class, it still might have unanalyzed subtypes and the same risks might exist. 
 
 When you depend on other code, its implementation might always fail to meet the promises of its specification (including its annotations). But this isn't actually the worst problem in the world! Because when it does fail, it's generally possible to pinpoint blame. There is some mismatch either between an implementation and its own contract, or between a contract and a supercontract, or between a contract expressed in overlay files and the code it's trying to describe. Put simply, when you discover an implementation clashing with its specification, you're halfway to a remedy already: bring them into line.
+
+
+*Page content endorsed by: @kevinb9n (author),*
