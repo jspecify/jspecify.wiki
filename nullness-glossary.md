@@ -60,26 +60,26 @@ These are ordered conceptually rather than lexically.
   nullness. **Warning:** not to be confused with parametric type (which is a
   necessary but not sufficient condition for parametric nullness).
 
-Behavior:
+  Behavior:
 
-| **nullness**     | as a [from-type], includes `null`?<br>(if no, dereferencing is safe) | as a [to-type], includes `null`<br>(if yes, assigning `null` is safe) |
-| :--------------: | :------------------------: | :-------------------------: |
-|    non-null      |    no                      |    no                       |
-|    unspecified*  |    no                      |    yes                      |
-|    parametric    |    yes                     |    no                       |
-|    nullable      |    yes                     |    yes                      |
+  | **nullness**     | as a [from-type], includes `null`?<br>(if no, dereferencing is safe) | as a [to-type], includes `null`<br>(if yes, assigning `null` is safe) |
+  | :--------------: | :------------------------: | :-------------------------: |
+  |    non-null      |    no                      |    no                       |
+  |    unspecified*  |    no                      |    yes                      |
+  |    parametric    |    yes                     |    no                       |
+  |    nullable      |    yes                     |    yes                      |
 
-\* assuming lenient interpretation, as should be common
+  \* assuming lenient interpretation, as should be common
 
 [non-null expression]: #non-null-expression
 <a name="non-null-expression">
 
-a **non-null** expression: an expression whose static type, as determined by a
-JSpecify-conformant analyzer, is non-null. In theory, this would equate to "an
-expression that cannot evaluate to `null`". In practice, being a "non-null
-expression" is neither necessary (because some cases of non-nullness can't be
-statically recognized) nor sufficient (because [null pollution] happens) for
-that condition.
+  a **non-null** expression: an expression whose static type, as determined by a
+  JSpecify-conformant analyzer, is non-null. In theory, this would equate to "an
+  expression that cannot evaluate to `null`". In practice, being a "non-null
+  expression" is neither necessary (because some cases of non-nullness can't be
+  statically recognized) nor sufficient (because [null pollution] happens) for
+  that condition.
 
 [more nullable]: #more-nullable
 [less nullable]: #less-nullable
@@ -121,36 +121,36 @@ that condition.
 [intrinsically]: #intrinsically
 <a name="intrinsically">
 
-an **intrinsically non-null** type usage: a [type usage] for which a null value
-is linguistically impossible; [null pollution] cannot happen. In this position,
-a nullness annotation cannot communicate usable information. These are listed
-here (TODO). Antonym: a **potentially-nullable** type usage.
+  an **intrinsically non-null** type usage: a [type usage] for which a null value
+  is linguistically impossible; [null pollution] cannot happen. In this position,
+  a nullness annotation cannot communicate usable information. [Listed here](type-usages#jspecify).
+  Antonym: a **potentially-nullable** type usage.
 
 [applicable]: #applicable
 [applicability]: #applicable
 [nullness-applicable]: #applicable
 <a name="applicable">
 
-a **nullness-applicable** [type usage]: as defined by
-[`@Nullable`](http://https://jspecify.dev/docs/api/org/jspecify/nullness/Nullable.html#applicability)
+  a **nullness-applicable** [type usage]: as defined by
+  [`@Nullable`](http://https://jspecify.dev/docs/api/org/jspecify/nullness/Nullable.html#applicability)
 
 [base type]: #base-type
 [base types]: #base-type
 <a name="base type">
 
-a **base type**: a compile-time type as seen by the Java compiler, without any
-additional metadata provided by type-use annotations or otherwise tracked by a
-[nullness analyzer]. Warning: not to be confused with [root type].
+  a **base type**: a compile-time type as seen by the Java compiler, without any
+  additional metadata provided by type-use annotations or otherwise tracked by a
+  [nullness analyzer]. Warning: not to be confused with [root type].
 
 [augmented type]: #augmented
 [augmented]: #augmented
 <a name="augmented">
 
-an **augmented type**: a [base type] plus a [nullness] corresponding to each of
-its [type components] including itself. Every [type usage] and non-void
-[expression] has a well-defined augmented type. A core function of a
-JSpecify-conformant [nullness analyzer] is to treat augmented types _as though_
-they were _bona fide_ types.
+  an **augmented type**: a [base type] plus a [nullness] corresponding to each of
+  its [type components] including itself. Every [type usage] and non-void
+  [expression] has a well-defined augmented type. A core function of a
+  JSpecify-conformant [nullness analyzer] is to treat augmented types _as though_
+  they were _bona fide_ types.
 
 [type projection]: #projection
 [projected type]: #projection
@@ -158,23 +158,23 @@ they were _bona fide_ types.
 [unprojected]: #projection
 <a name="projection">
 
-a **type projection** or **projected type**: either a nullable projection or
-non-null projection, explained below. In both cases, projection is idempotent:
-it does not matter whether the [type argument] to `T` _already_ included `null`.
-(Currently, these have no precedent in the realm of [base types], because base
-types are opaque. However, Project Valhalla will likely introduce the concept of
-a "reference projection".)
+  a **type projection** or **projected type**: either a nullable projection or
+  non-null projection, explained below. In both cases, projection is idempotent:
+  it does not matter whether the [type argument] to `T` _already_ included `null`.
+  (Currently, these have no precedent in the realm of [base types], because base
+  types are opaque. However, Project Valhalla will likely introduce the concept of
+  a "reference projection".)
 
-the **nullable projection** of a [type variable] `T`: a type including all the
-values of `T` *and* the special value `null` ("T union null"). (For consistency
-we _can_ equally well view `@Nullable String` as the nullable projection of
-`String`; it's just less often necessary to think of it as such.)
+  the **nullable projection** of a [type variable] `T`: a type including all the
+  values of `T` *and* the special value `null` ("T union null"). (For consistency
+  we _can_ equally well view `@Nullable String` as the nullable projection of
+  `String`; it's just less often necessary to think of it as such.)
 
-**Non-null projection** of a [type variable] `T`: a type including all the values
-of type `T` _except_ `null` ("T minus null").
+  **Non-null projection** of a [type variable] `T`: a type including all the values
+  of type `T` _except_ `null` ("T minus null").
 
-**Null-marked context**: as defined by
-[`@NullMarked`](http://https://jspecify.dev/docs/api/org/jspecify/nullness/NullMarked.html)
+  **Null-marked context**: as defined by
+  [`@NullMarked`](http://https://jspecify.dev/docs/api/org/jspecify/nullness/NullMarked.html)
 
 *Page content endorsed by: @kevinb9n (author),*
 
