@@ -1,7 +1,5 @@
 # Notation for null-augmented types
 
-(Unreviewed thoughts of @kevinb9n. Work in progress.)
-
 ## The problem
 
 In prose and in other non-code contexts, how can we **identify a specific [augmented type](glossary)**? We wish this scheme to be:
@@ -49,3 +47,6 @@ Augmented types can instead be indicated in prose using a shorthand, combining a
 * A type variable with no suffix, like `T`, has [parametric nullness](https://jspecify.dev/docs/api/org/jspecify/nullness/NullMarked.html#special-cases). Any suffix above would indicate a projection of the type variable (see below).
 
 For a parameterized type, the suffix appears immediately after the class name (`Foo!<Bar?>`) rather than after the entire type (`Foo<Bar?>!`). For a more complex example: the type of a nullable array containing non-null arrays, in turn containing strings of unspecified nullness, would be written `String*[]![]?`. 
+
+
+*Page content endorsed by: @kevinb9n (author),*
