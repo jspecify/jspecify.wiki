@@ -1,5 +1,3 @@
-*(Unreviewed thoughts of @kevinb9n. Work in progress.)*
-
 A polynull method is typically one that can return `null` *only if* a particular argument expression is null.
 
 This page will explain the need and then break the news that JSpecify doesn't support it... yet.
@@ -64,3 +62,6 @@ It declares that nullness is conserved between inputs and outputs, or in laypers
 
 * Just mark the types nullable, and give this promise in your documentation instead. This tells callers they are safe to assign the result to a non-nullable type and suppress the consequent nullness finding.
 * Use a tool-specific `@PolyNull` annotation -- but make sure that annotation interface is itself annotated with `@Implies(Nullable.class)`. Otherwise, other JSpecify-compliant tools would see these types as *non-null*, which is quite wrong. If the tool's `@PolyNull` is not annotated that way, you will have to use `@PolyNull @Nullable` in your signatures (yuck!).
+
+
+*Page content endorsed by: @kevinb9n (author),*
