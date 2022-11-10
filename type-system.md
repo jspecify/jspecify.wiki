@@ -41,6 +41,11 @@ This is where the magic happens.
 
 ### Subtyping
 
+(Note: see [notation] for a simple overview of the shorthand type notation used here.)
+
 Because `String?` is a union type between `String!` and the null type (which remains, itself, non-denotable), this also means that `String!` is a *subtype* of `String?`. In general, for any scenario where the Java Language Specification checks for subtyping, this extended definition applies. For example, array covariance respects it: `Foo![]` is a subtype of `Foo?[]`. Generics are still invariant, so `List!<Foo!>` is not a subtype of `List!<Foo?>`, but it is a subtype of `List!<? extends Foo?>`. (It is unfortunate that the `?` symbol is used in two different ways in that last example type, but it should be easy to tell them apart.)
 
 This makes `Object?` the new "top type" of the hierarchy: the common supertype of every reference type. One consequence is that `List<? extends Object>` no longer means "any list": it now excludes lists with null elements, whereas `List<?>` includes them.
+
+
+*Page content endorsed by: @kevinb9n (author),*
