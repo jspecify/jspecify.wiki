@@ -150,6 +150,8 @@ Footnote: [JLS](https://docs.oracle.com/javase/specs/jls/se19/html/jls-4.html#jl
 
 Footnote: one more location where type-use annotations have been permitted is [considered a bug](https://bugs.openjdk.org/browse/JDK-8295807).
 
+<a name="jspecify">
+
 ## Type usages and JSpecify nullness
 
 Not all type usages are considered applicable to nullness annotation. The following are all excluded.
