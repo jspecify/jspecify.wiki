@@ -16,15 +16,17 @@ In prose and in other non-code contexts, how can we **identify a specific [augme
 
 ## The simple way doesn't work
 
-With Java [base types](glossary), accomplishing this is trivial: we just write the same string of characters we would write in Java code: `Map<? extends Number, mypkg.List<T>>`. What could be easier?
+Why not just *write the code*?
 
-But trying to do the same for augmented types hits a few problems:
+With Java [base types](glossary), this works: we can just write the same string of characters we would write in Java code, like `Map<? extends Number, mypkg.List<T>>`.
 
-* Which augmented type we mean might depend on whether we are in null-marked code.
-* In null-marked context, or for an "intrinsically non-null type usage", `Foo` and `@NonNull Foo` appear to be distinct types, but are not.
-* The nullness of an unprojected type variable is not depicted (its bound must be consulted to see whether it is non-null or [parametric](glossary)).
+But trying to do the same for our augmented types hits a few problems:
 
-(Each fails one of our three goals, respectively.)
+* Which augmented type is meant depends on whether we are within null-marked code.
+* In null-marked code (or for an "intrinsically non-null type usage"), `Foo` and `@NonNull Foo` appear to be distinct types, but are not.
+* The nullness of an unprojected type variable is not shown (to see whether it is non-null or [parametric](glossary), we have to go look up its bounds).
+
+Each of these flaws fails one of our three goals, respectively.
 
 ## Notation
 
