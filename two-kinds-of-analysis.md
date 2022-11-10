@@ -1,5 +1,3 @@
-*(Unreviewed thoughts of @kevinb9n. Work in progress)*
-
 ## Background terminology
 
 The code that an analyzer or compiler is looking for findings *in* is called the "code under analysis" ("CUA"). Any other code that is not being analyzed itself, but from which information might be drawn to *aid* in processing the CUA, is called "dependency code".
@@ -94,3 +92,6 @@ Suppose these three snippets appear in three different artifacts, each dependent
 ```
 
 (TODO) 
+
+
+*Page content endorsed by: @kevinb9n (author),*
