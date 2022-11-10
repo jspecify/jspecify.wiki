@@ -37,6 +37,8 @@ A simple fix to continue using literal Java code is to follow two rules:
 
 This will serve. But, given that non-null types are extremely common, it can be highly unpleasant: `@NonNull Map<@NonNull Key, @NonNull int @NonNull []>`. Yuck!
 
+<a name="shorthand">
+
 ### Shorthand notation
 
 Augmented types can instead be indicated in prose using a shorthand, combining a base type with a symbol representing a nullness indicator.
