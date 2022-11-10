@@ -95,3 +95,6 @@ approximation to that we can get in Java).
 ### I have more questions about the nullness features
 
 [Nullness design FAQ](https://docs.google.com/document/d/1H3TdqjRZQiGEP7ZePLpTnbYxj9s5hJAn9sp6eOiuj_c/preview)
+
+
+*Page content endorsed by: @kevinb9n (author),*
