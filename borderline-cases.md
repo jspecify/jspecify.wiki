@@ -102,3 +102,6 @@ Should you make this accepted type:
 * "over-general in practice"? (nullable)
     * General consequence: well-behaved clients may *accidentally* send `null`, which we can only hope is rebuffed at runtime.
     * Consequence to Kotlin client: same
+
+
+*Page content endorsed by: @kevinb9n (author),*
