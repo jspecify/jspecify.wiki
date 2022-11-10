@@ -8,6 +8,8 @@ Informally, a **type usage** is the appearance of a Java type as a variable type
 
 The "etc." makes this an informal definition, but it's hard to do much better. A more thorough list is below.
 
+<a name="static-type">
+
 ## But first: static types
 
 Wherever a program uses a **value** (like `42`, or a reference to the object `"foo"`) in some way, there is always a known **static type**. This static type serves to *constrain* which values are acceptable. It might be visible explicitly in the source code, or just **implicit** and determined by the compiler, but either way it is fully known at compile time.
@@ -46,6 +48,8 @@ Type usages are easily confused with *class usages*, such as import statements; 
 
 Every type usage appears either directly in a *type context* (like a method's return type), or as a *type component* (like an array component type) of some other type, which itself sits in a type context.
 
+<a name="type-context">
+
 ### In a type context
 
 Just as an "expression context" is a place where an expression appears, a **type context** is a place where a type can appear. Anything that sits in a type context is a type usage. We'll now list all the kinds of type contexts.
@@ -77,6 +81,7 @@ The type...
 
 Footnote: note that the parameter list of a lambda expression is not considered a "signature" or "API" as above.
 
+<a name="type-component">
 ### As type components
 
 A type usage may also be a **type component** within some **compound type**, which itself sits (directly or indirectly) in a type context.
