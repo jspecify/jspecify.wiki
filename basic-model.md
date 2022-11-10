@@ -28,3 +28,6 @@ To do my part of that, I just think through where I do or don't want `null` to b
 ### Model, ya basic
 
 If I hit a case where the Basic Model falls short, or I just crave a deeper understanding of those "various smart things" my tool is doing, it's time to read the [type system model](type-system)!
+
+
+*Page content endorsed by: @kevinb9n (author),*
