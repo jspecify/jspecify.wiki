@@ -1,5 +1,3 @@
-*(Unreviewed draft by @kevinb9n. Work in progress.)*
-
 This page describes type usages in the manner adopted by the JSpecify project. This material conforms to the definitions of the [Java Language Specification](https://docs.oracle.com/javase/specs/jls/se19/html/jls-4.html#jls-4.11) in spirit, but not always in exact detail. Discrepancies are likely intentional; sometimes the terminological needs of static analysis differ a bit from those of a language specification.
 
 ## The short answer
@@ -175,3 +173,6 @@ Footnote: yes, a cast expression does accept and produce nullable expressions at
 
 * the root type (entire type) of a **local variable**
 * *any* type component of a "receiver parameter" type (rare)
+
+
+*Page content endorsed by: @kevinb9n (author),*
