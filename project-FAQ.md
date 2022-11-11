@@ -1,5 +1,7 @@
 # JSpecify Project FAQ
 
+<a name="adopt-yet">
+
 ### Should I adopt these annotations now?
 
 They are still subject to arbitrary change until we release 1.0, potentially
@@ -7,6 +9,8 @@ including changes of names and package locations. These changes probably won't
 be hard to roll with for your *internal* codebases, or open-source *binaries*,
 but we would strongly recommend against using the annotations yet in any
 publicly-released *library*.
+
+<a name="yet-another">
 
 ### Why are you creating Yet Another jar of static analysis annotations?
 
@@ -23,6 +27,8 @@ enough to recognize as the clear right choice for the annotations it includes.
 This effort is also a key step on the journey toward an eventual Java language
 feature for use-site nullness.
 
+<a name="why-better">
+
 ### Why do you think your annotations are better?
 
 Your code gets to depend on something tool-independent − and that *actually
@@ -38,6 +44,8 @@ think.
 * [androidx.annotation.Nullable](https://developer.android.com/reference/androidx/annotation/Nullable)
 * [lombok.NonNull](https://javadoc.io/doc/org.projectlombok/lombok/latest/lombok/NonNull.html)
 * [org.jspecify.FIXTHIS.Nullable](https://jspecify.dev/docs/api/org/jspecify/nullness/Nullable.html)
+
+<a name="still-yet-another">
 
 ### Still, all that will happen is that yours goes onto the long list each tool recognizes.
 
@@ -65,6 +73,8 @@ None of this is proof that everything will go quickly and smoothly! But there
 will be a natural path toward getting there, that doesn't seem counter to
 anyone's innate interest. Sounds like a good start.
 
+<a name="retention">
+
 ### Why do your annotations all have runtime retention?
 
 They can be useful for some runtime use cases, and we have no interest in
@@ -82,6 +92,8 @@ class-retention equivalents (which would have to live in a different Java
 package).  We don't expect to need to do this, but we would sooner do it than
 remove runtime retention from the main artifact.
 
+<a name="just-nullness">
+
 ### Is all this just about `null`?
 
 We have plans to go further; we just picked the hardest thing to do first. The next
@@ -91,6 +103,8 @@ we have discovered can prevent a shocking number of bugs.
 
 Another candidate is annotations for declaration-site variance (or the closest 
 approximation to that we can get in Java).
+
+<a name="nullness">
 
 ### I have more questions about the nullness features
 
