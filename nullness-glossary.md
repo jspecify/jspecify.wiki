@@ -89,12 +89,14 @@ These are ordered conceptually rather than lexically.
 <a name="most-nullable">
 <a name="least-nullable">
 
-  **more/less nullable nullable**: the four [nullnesses] _can_ be ordered
-  in a useful way: the order shown in the table above. These phrases refer to that
-  order. (Note that there is no order that would make _both_ columns above
+  **more/less nullable nullable**: the most useful way to order the four
+  [nullnesses] is the order shown in the table above. These phrases refer to
+  that order. (Note that there is no order that would make _both_ columns above
   monotonic, so to get this ordering we treat the [from-type] behavior as a
-  higher-order bit.)
+  higher-order bit. This makes the ordering useful for defining the [nullness
+  of a type variable].)
 
+[nullness of a type variable]: #nullness-of-tv
 [non-null-bounded]: #non-null-bounded
 [unspecified-bounded]: #unspecified-bounded
 [parametric-bounded]: #parametric-bounded
