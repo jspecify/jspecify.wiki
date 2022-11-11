@@ -1,8 +1,12 @@
 Here we have notes about how to handle situations where it is tough to tell which of `@Nullable` or `@NonNull` applies.
 
+---
+
 ## The "poly-null" case
 
 See [PolyNull](polynull).
+
+---
 
 ## The `findViewById` case
 
@@ -10,23 +14,32 @@ Sometimes called the `Map.get` case.
 
 TODO; for now see [issue 71](../issues/71).
 
+---
+
 ## The `parseInt` case
 
-This is a method that definitely throws upon `null` input, but throws the same kind of exception as for other invalid inputs. A well-known example is `Integer.parseInt(String)`, which throws `NumberFormatException` whether the input is `"foo"` or `null`.
+This is a method that:
 
-Certainly this method has no desire to welcome `null` in, and the meaning of `@Nullable` has nothing whatsoever to do with exception types. So by all logic, the parameter type is clearly *non-null*.
+* definitely throws upon `null` input
+* but throws the same kind of exception as for other invalid inputs
 
-But annotating "correctly" does not *always* produce the best outcomes for users!
+`Integer.parseInt(String)` is a good example: it throws `NumberFormatException` whether the input is `null` or `"xyz"`.
 
-When calling a parsing method, you either have trusted input, or untrusted input. "Trusted" means you are sufficiently confident it will parse correctly; of course that must implicitly mean you are also confident it will be non-null!
+Now, JSpecify specifications have nothing to do with exception types. Since this method has no desire to receive `null`, the "correct" nullness for this parameter is *non-null*.
 
-Processing untrusted input looks like this:
+But annotating "correctly" doesn't *always* produce the best outcomes for users. It helps to look at the real-world consequences on users. This generally means balancing the overall harm from false positives against the overall harm from false negatives.
+
+### Two kinds of callers
+
+A *parsing* method has callers of two kinds: those with *trusted* input, and those with *untrusted* input. "Trusted" means the caller is sufficiently confident it will parse correctly. Logically that includes trusting it to be non-null. (Yes, the trust could be misplaced, and the code could propagate an unexpected unchecked exception, but this is no different from other cases of "programmer error".)
+
+Setting aside nullness annotations/analysis, processing untrusted input looks like this:
 
 ```java
 try {
   return Integer.parseInt(input);
 } catch (NumberFormatException e) {
-  return "ERR"; // or some other handling
+  return -1; // or whatever other handling (that isn't just rethrowing `e`)
 }
 ```
 
@@ -36,17 +49,21 @@ try {
 return Integer.parseInt(input);
 ```
 
-To use the "trusted" pattern falsely (when the data isn't so trustworthy) is considered "programmer error".
+### Nullness analysis
 
-The first thing to notice is that there's really nothing wrong with either code; there's no bug here.
+Now what about nullness analysis? Assume that the parsing method is now `@NullMarked`. On the caller side, assume the analyzer considers the `input` expression to be nullable (because if non-null, the code above will both compile and run just fine). 
 
-Let's look at what happens if `parseInt`'s parameter is non-nullable, but `input` is some *nullable* expression. To pass nullness analysis, in *either* case the line `return Integer.parseInt(input)` must change to either
+Now we have two choices:
+
+#### Make `parseInt` parameter non-null
+
+In *both* the trusted and untrusted cases above, the line `return Integer.parseInt(input)` must change to either
 
 ```java
 Integer.parseInt(requireNonNull(input));
 ```
 
-... or, to preserve the former behavior and avoid an unnecessary check:
+... or, to preserve the former behavior more precisely and avoid an unnecessary check:
 
 ```java
 @SuppressWarnings("nullness")
@@ -54,11 +71,17 @@ int result = Integer.parseInt(input);
 return result;
 ```
 
-Neither of which is pleasant. But there was already nothing wrong with the code. Neither change really helps anyone or anything, so the finding was a false positive.
+Neither of which even changes anything appreciably at runtime, so the finding was a false positive.
 
-What if the `parseInt` parameter is instead marked nullable? Then the code we showed first can continue to be used just as it was. There is no finding and no false positive. What about false negatives? Well, the untrusted case will be handled just fine at runtime. But since `input` is a nullable expression, there's a good chance it does have some risk of being null, and we missed out on giving a signal to the "trusting" programmer that they might be a little too trusting in this case.
+#### Make `parseInt` parameter nullable
+
+Both original code snippets can continue to be used as-is. There is no finding and no false positive. What about false negatives? Well, the untrusted case will be handled just fine at runtime. But since `input` is a nullable expression, there's a good chance it does have some risk of being null, and we missed out on giving a signal to the "trusting" programmer that they might be a little too trusting in this case.
+
+### Conclusion
 
 Considering the incidence and severity of all the false positives from the non-null parameter, and the incidence and severity of the false negatives from the nullable parameter, which seems more damaging overall? Answering that question should be a useful guide to which way you should annotate the method.
+
+---
 
 ## The "something has already gone wrong" case
 
