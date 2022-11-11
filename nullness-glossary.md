@@ -42,7 +42,7 @@ These are ordered conceptually rather than lexically.
 
   the **nullness** of a [static type]: which one of the following buckets it
   falls into, typically derived from the presence/absence of annotations in the
-  source code. The buckets classify based on two key aspects how a lenient
+  source code. The buckets classify based on two key aspects of how a lenient
   interpreter of the type would behave.
 
   1. a **non-null** type: one that [excludes] `null` (though, in practice,
