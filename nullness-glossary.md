@@ -118,6 +118,10 @@ These are ordered conceptually rather than lexically.
   upper bounds: if that bound is [non-null], then the type variable is
   [non-null-bounded], and so forth.
 
+  (TODO: problem: a captured wildcard is a type variable too, and the lower bound matters:
+  Compare `Predicate<? super Object>` and `Predicate<? super @Nullable Object>`. Think
+  more on this.)
+
 [intrinsically]: #intrinsically
 <a name="intrinsically">
 
