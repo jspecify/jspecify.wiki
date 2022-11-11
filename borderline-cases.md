@@ -2,6 +2,16 @@ Here we have notes about how to handle situations where it is tough to tell whic
 
 ---
 
+## The `Method.invoke` case
+
+A `java.lang.reflect.Method` instance might represent a static method or an instance method. Only in the first case is `null` an acceptable argument! Yet we have to annotate the method one way for all.
+
+Interestingly, though, the `invoke` method never *has* to accept `null`. In the static case, it promises to *ignore* the argument, and so it became conventional to pass `null`. But code can just as easily pass a dummy value like `"(ignored)"`. Given that, we can catch more bugs by leaving the parameter non-nullable.
+
+(TODO: a better example of the general issue, that doesn't have this get-out-of-jail card.)
+
+---
+
 ## The "poly-null" case
 
 See [PolyNull](polynull).
