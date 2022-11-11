@@ -40,9 +40,10 @@ These are ordered conceptually rather than lexically.
 <a name="unspecified">
 <a name="parametric">
 
-  the **nullness** of a [static type]: which exactly-one of the following four
-  classifications applies to it, typically derived from the presence/absence of
-  annotations in the source code:
+  the **nullness** of a [static type]: which one of the following buckets it
+  falls into, typically derived from the presence/absence of annotations in the
+  source code. The buckets classify based on two key aspects how a lenient
+  interpreter of the type would behave.
 
   1. a **non-null** type: one that [excludes] `null` (though, in practice,
   [null pollution] might have occurred).
@@ -68,8 +69,6 @@ These are ordered conceptually rather than lexically.
   |    unspecified*  |    no                      |    yes                      |
   |    parametric    |    yes                     |    no                       |
   |    nullable      |    yes                     |    yes                      |
-
-  \* assuming lenient interpretation, as should be common
 
 [non-null expression]: #non-null-expression
 <a name="non-null-expression">
