@@ -4,7 +4,7 @@
 
 ## The problem
 
-In prose and in other non-code contexts, how can we **identify a specific [augmented type](glossary)**? We wish this scheme to be:
+In prose and in other non-code contexts, how can we **identify a specific [augmented type](nullness-glossary#augmented)**? We wish this scheme to be:
 
 * **Unambiguous:** it is always known precisely which augmented type is meant.
 * **Unique:** we'd rather there weren't two valid ways to refer to the same type.
