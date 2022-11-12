@@ -1,6 +1,10 @@
-Here we have notes about how to handle situations where it is tough to tell which of `@Nullable` or `@NonNull` applies.
+In base Java, especially before generic types, the trade-offs of choosing one type over another were quite stark. If your method needs to accept values up to `2^31 - 1`, it can accept `int`, but if it needs to accept `2^31` as well, you're stuck using `long`. Java erased types are absolutely strict.
 
----
+With generic types, it gets a bit more fuzzy. We can make judgment calls, and suppress warnings when the compiler isn't sure we're safe. For example, to implement `Collections.<T>emptySet()`, it can return the same `Set<Object>` instance every time, even though the types aren't actually assignable.
+
+In our case, *most* of the time it will be easy to decide what nullness a [type usage](type-usages) should have, just by considering whether it's good or bad for `null` to "pass through" that point. But there are many kinds of "borderline" cases where the answer isn't clear. If the tools were as strict as Java is with erased types, we'd have no choice: we'd simply _have_ to choose nullable for every borderline case. But instead, we have the same flexibility we just described for generic types, so we're empowered to make the decision that *works out best for users*.
+
+Here we have notes about how to handle situations where it is tough to tell which of `@Nullable` or `@NonNull` applies.
 
 ## The `Method.invoke` case
 
@@ -10,21 +14,15 @@ Interestingly, though, the `invoke` method never *has* to accept `null`. In the 
 
 (TODO: a better example of the general issue, that doesn't have this get-out-of-jail card.)
 
----
-
 ## The "poly-null" case
 
 See [PolyNull](polynull).
-
----
 
 ## The `findViewById` case
 
 Sometimes called the `Map.get` case.
 
 TODO; for now see [issue 71](../issues/71).
-
----
 
 ## The `parseInt` case
 
@@ -91,8 +89,6 @@ Both original code snippets can continue to be used as-is. There is no finding a
 
 Considering the incidence and severity of all the false positives from the non-null parameter, and the incidence and severity of the false negatives from the nullable parameter, which seems more damaging overall? Answering that question should be a useful guide to which way you should annotate the method.
 
----
-
 ## The "something has already gone wrong" case
 
 You own a library API. A particular type usage in that API's member signatures includes null only in *exceptional* scenarios, that your clients *should* never find themselves in according to the API's broader contract. (Whether that contract is enforced or even enforceable.)
@@ -136,5 +132,10 @@ Should you make this accepted type:
     * General consequence: well-behaved clients may *accidentally* send `null`, which we can only hope is rebuffed at runtime.
     * Consequence to Kotlin client: same
 
+### Conclusion
+
+Again, we can't pronounce one answer as always better than the other. But hopefully understanding these consequences will help you make your decision.
+
+## TODO: the "everything is projected" case
 
 *Page content endorsed by: @kevinb9n (author),*
