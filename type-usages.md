@@ -26,17 +26,17 @@ In this example:
 boolean isEmpty() { return size == 0; }
 ```
 
-All three kinds are present (respectively):
+All three kinds can be seen (respectively):
 
 1. the type of the expression `size == 0` (`boolean`)
-2. the type expected by the `return` statement (`boolean` or `Boolean`)
+2. the type the `return` statement expects for its argument (`boolean` or `Boolean`)
 3. the return type in the method declaration (`boolean`)
 
 So... what is kind 3?
 
 ## Type usages
 
-Speaking *roughly,* type usages are the appearances of static types that are _explicit_... or at least _could have_ been explicit. For example, in `var s = "";` and `class Foo {}`, we have type usages of `String` and `Object`, despite that `String s` and `extends Object` weren't written explicitly... because they could've been.
+Still speaking roughly, a type usage is any _explicit_ static type... or, at least one that _could have_ been explicit. For example, in `var s = "";` and `class Foo {}`, we have type usages of `String` and `Object`, despite that `String s` and `extends Object` weren't written explicitly... because they could've been. (Of course, being implicit, they are not *annotatable*, but they're still there.)
 
 That plus browsing the full list below should give you the right idea. Unfortunately, a *dictionary definition* of the term is hard to give, and would be more confusing than helpful.
 
@@ -44,13 +44,13 @@ Type usages are easily confused with *class usages*, such as import statements; 
 
 ## Kinds of type usages
 
-Every type usage appears either directly in a *type context* (like a method's return type), or as a *type component* (like an array component type) of some other type, which itself sits in a type context.
+Every type usage appears either directly in a *type context* (like a particular method's return type), or as a *type component* of some other type (itself sitting somewhere within a type context).
 
 <a name="type-context">
 
 ### In a type context
 
-Just as an "expression context" is a place where an expression appears, a **type context** is a place where a type can appear. Anything that sits in a type context is a type usage. We'll now list all the kinds of type contexts.
+Just as an "expression context" is a "slot" where an expression does, a **type context** is a place where a type can appear. Anything that sits in a type context is a type usage. We'll now list all the kinds of type contexts.
 
 #### In signatures / APIs
 
@@ -60,22 +60,22 @@ The type of a...
 * **method return type** (if the method isn't void)
 * **parameter**, in a method or constructor (treating `...` as `[]`)
 * **record component** (since it serves as all of the above at once)
-* **supertype** in a class declaration (if none given, implicitly `Object`)
+* **supertype** in a class declaration (by default, `Object`)
 * **thrown exception** (i.e., after `throws` in the signature)
-* **upper bound** in a type parameter declaration (if just `<T>`, this is implicitly `Object`)
-* receiver parameter (rare)
+* **upper bound** in a type parameter declaration (by default, `Object`)
+* "receiver parameter" (very rare)
 
 #### In implementation code (statements and expressions)
 
-Statements and expressions are **implementation code**. The units of implementation code are: the body of a method, constructor, or initializer. Any local classes are excluded, except the parts that themselves meet this definition.
+(**Implementation code** is made up of statements and expressions. The units of implementation code are: a method body, constructor body, or initializer (static, instance, or field). Local classes are excluded, except the parts that themselves meet this definition.)
 
 The type...
 
 * of a **variable** declaration (local variable, exception parameter, lambda parameter, or pattern variable)
 * in a **cast** or **`instanceof`** expression
-* after **`new`** or before `::new` (class to instantiate, supertype for an anonymous class, or array type
-* of a **type argument** supplied to a generic method invocation or class instance creation expression (e.g., in `Lists.<String>of()`; but usually implicit)
-* in an **unbound** method reference (e.g. using `String::toUpperCase` in a context expecting `Function<String, String>`)
+* after **`new`** or before `::new` (class to instantiate, supertype for an anonymous class, or array type)
+* of a **type argument** supplied to a generic method invocation or class instance creation expression (e.g., in `Lists.<String>of()`, but usually implicit)
+* in an **unbound** method reference to an instance method (e.g. `String::toUpperCase` used as a `Function<String, String>`)
 
 Footnote: note that the parameter list of a lambda expression is not considered a "signature" or "API" as above.
 
@@ -92,21 +92,21 @@ A type usage may also be a **type component** within some **compound type**, whi
 
 Lastly, every type is a type component of itself.
 
-Footnote: we're glossing over intersection types, which are non-denotable anyway.
+Footnote: we're glossing over intersection types, which are complicated and confusing (and non-denotable anyway).
+
+Footnote: The kinds of compound types listed are not disjoint: a type can have type parameters and be an inner type at the same time.
 
 #### Type structure
 
 Every type, thereby, has a built-in tree structure.
 
-A type that is not compound is a **simple type**. Aside from possible name-qualification, it is always represented as a single token. But there's no meaningful difference between a simple type and a compound type; just whether its tree depth is one or greater than one.
-
-We use the term **root type** to refer to an "entire" type that sits directly in a type *context*, and is *not* being used a type component of any type other than itself.
-
 A type component is always a *complete* type: the components of `String[]` are not `String` and `[]`; they are `String` and `String[]`. Likewise, the type components of the inner type `Foo<Bar>.Qux` are `Bar`, `Foo<Bar>`, and `Foo<Bar>.Qux`; `Qux` by itself is not among them.
 
-Footnote: The kinds of compound types are not disjoint: a type can be both a parameterized type and an inner type at the same time.
+We use the term **root type** to refer to an "entire" type that sits directly in a type *context*, and is *not* being used a type component of any type other than itself. For example, in `public List<String[]> foo();`, type usages of `String` and `String[]` are present, but only `List<String[]>` itself is the root type.
 
-Footnote: Because `Entry` is a *static* nested class, not an "inner class", it's fitting to treat `Map.Entry<Foo, Bar>` as a case of simple name-qualification rather than an inner type. Alas, it must be annotated like an inner type expression nonetheless: `Map.@Nullable Entry<Foo, Bar>`, not `@Nullable Map.Entry<Foo, Bar>`.
+A type that is not compound is a **simple type**. It's represented as a single token (possibly name-qualified). But there's no meaningful difference between a simple type and a compound type; just whether its tree depth is one, or greater than one.
+
+Footnote: Because `Map.Entry` is a *static* nested class, not an "inner class", `Map.Entry<Foo, Bar>` is not really an inner type either. The `Map.` is just a name qualifier. However, for various reasons, it must be annotated like an inner type nonetheless: `Map.@Nullable Entry<Foo, Bar>`, not `@Nullable Map.Entry<Foo, Bar>`. To escape this awkward syntax, you might import `Entry` directly.
 
 ## NOT type usages
 
