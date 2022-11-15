@@ -27,14 +27,33 @@ enough to recognize as the clear right choice for the annotations it includes.
 This effort is also a key step on the journey toward an eventual Java language
 feature for use-site nullness.
 
+<a name="checker-framework">
+
+### Doesn't checker framework already have the clearly most thorough solution for this problem?
+
+Checker Framework is an amazing tool. You should check it out.
+
+It design goal is to provide *sound* analysis: to guarantee that no `NullPointerException` can
+"possibly" happen at runtime. The cost of such a splendid guarantee is paid in some combination of
+(a) complexity, (b) migration difficulty, and (c) false positive rate.
+
+Which is all fine! But we're trying to create lowest-common-denominator semantics that can be shared
+by all tools, all libraries, all applications, all developers. It would be hard for all of these
+to converge on the CF approach. Most (not all!) users would rather use a tool that risks *some*
+false negatives in order to provide a smoother experience.
+
+EISOP is a fork of checker framework that will support both JSpecify semantics and, by adding
+in CF-specific annotations, the full checker framework feature set as well. Our goal is to make sure
+the two layers can work together in harmony.
+
 <a name="why-better">
 
-### Why do you think your annotations are better?
+### Why do you think your annotations are better in general?
 
-Your code gets to depend on something tool-independent − and that *actually
-released*, unlike `javax.annotation`.
+We think it matters that your code will get to depend on something tool-independent − and that is
+*actually released*, unlike `javax.annotation`.
 
-Here's a javadoc comparison, for what that is worth to you.
+We're also working very hard to fully specify and document the behavior. Here's a javadoc comparison, for what that is worth to you.
 
 * [javax.annotation.Nullable](https://www.javadoc.io/doc/com.google.code.findbugs/jsr305/latest/javax/annotation/Nullable.html)
 * [edu.umd.cs.findbugs.annotations.Nullable](https://javadoc.io/static/com.github.spotbugs/spotbugs-annotations/3.1.1/edu/umd/cs/findbugs/annotations/Nullable.html)
