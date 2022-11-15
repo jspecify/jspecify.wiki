@@ -34,8 +34,7 @@ feature for use-site nullness.
 Your code gets to depend on something tool-independent − and that *actually
 released*, unlike `javax.annotation`.
 
-You might also compare the documentation of these annotations and see what you
-think.
+Here's a javadoc comparison, for what that is worth to you.
 
 * [javax.annotation.Nullable](https://www.javadoc.io/doc/com.google.code.findbugs/jsr305/latest/javax/annotation/Nullable.html)
 * [edu.umd.cs.findbugs.annotations.Nullable](https://javadoc.io/static/com.github.spotbugs/spotbugs-annotations/3.1.1/edu/umd/cs/findbugs/annotations/Nullable.html)
@@ -73,6 +72,19 @@ None of this is proof that everything will go quickly and smoothly! But there
 will be a natural path toward getting there, that doesn't seem counter to
 anyone's innate interest. Sounds like a good start.
 
+<a name="google">
+
+### Why is Google driving this effort?
+
+Because we care. We use static analysis *very* aggressively in our internal
+projects. And we've been hatching a scheme to get nullness analysis rolled out to
+as much of our (very large) internal codebase as possible, which means we need
+various tools (and Kotlin) to all agree on the same semantics. 
+
+We have been leading the project, but we serve at the pleasure of the other
+members. If they were to lose confidence in our leadership, they could agree to
+put the project under new governance.
+
 <a name="retention">
 
 ### Why do your annotations all have runtime retention?
@@ -96,13 +108,8 @@ remove runtime retention from the main artifact.
 
 ### Is all this just about `null`?
 
-We have plans to go further; we just picked the hardest thing to do first. The next
-project we see coming is annotations for non-void methods to distinguish "caller
-must use the returned value" from "caller may ignore the returned value", which
-we have discovered can prevent a shocking number of bugs.
-
-Another candidate is annotations for declaration-site variance (or the closest 
-approximation to that we can get in Java).
+We have plans to go further; we just picked the hardest thing to do first. See
+[long term roadmap](long-term-roadmap).
 
 <a name="nullness">
 
