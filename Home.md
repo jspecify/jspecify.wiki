@@ -19,6 +19,6 @@ You might notice these are drafts, but they're arguably more presentable than th
 
 ## Then what's this wiki?
 
-This wiki contains a miscellaneous hodgepodge of various things we're writing. We write it now and then figure out where the content *really* belongs later. And yeah, it's "draft" too. It's all draft.
+This wiki contains a miscellaneous hodgepodge of various other things we're writing. We write it now and then figure out where the content *really* belongs later. And yeah, it's "draft" too. It's all draft.
 
 The pages are listed in the **sidebar --->**
