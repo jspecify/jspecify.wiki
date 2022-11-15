@@ -1,4 +1,4 @@
-If you're good at collaborating and interested in the future of static analysis for Java and related languages, we'd love to have you get involved in our project!
+If you're good at collaborating, and interested in the future of static analysis for Java and related languages, we'd love to have you get involved in our project!
 
 ## Too late?
 
