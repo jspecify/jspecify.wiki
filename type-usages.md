@@ -106,7 +106,7 @@ We use the term **root type** to refer to an "entire" type that sits directly in
 
 A type that is not compound is a **simple type**. It's represented as a single token (possibly name-qualified). But there's no meaningful difference between a simple type and a compound type; just whether its tree depth is one, or greater than one.
 
-Footnote: Because `Map.Entry` is a *static* nested class, not an "inner class", `Map.Entry<Foo, Bar>` is not really an inner type either. The `Map.` is just a name qualifier. However, for various reasons, it must be annotated like an inner type nonetheless: `Map.@Nullable Entry<Foo, Bar>`, not `@Nullable Map.Entry<Foo, Bar>`. To escape this awkward syntax, you might import `Entry` directly.
+Footnote: Because `Map.Entry` is a *static* nested class, not an "inner class", the `Map` in `Map.Entry<Foo, Bar>` is not a type component; it's covered in the next section on class usages.
 
 ## NOT type usages
 
