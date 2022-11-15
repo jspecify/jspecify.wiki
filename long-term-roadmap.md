@@ -2,7 +2,7 @@ Quick notes:
 
 ### Nullness support
 
-Most of our attention is going toward trying to help our new nullness annotations succeed.
+Most of our attention is going toward trying to help our new nullness annotations succeed. It will also need ongoing improvements for a while.
 
 ### Other annotation domains
 
