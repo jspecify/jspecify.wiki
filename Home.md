@@ -2,13 +2,14 @@
 
 Welcome to the JSpecify wiki!
 
+One good place to start is the [Project FAQ](project-faq).
+
 But first:
 
-## What else there is to read
+## What *else* there is to read
 
 You might notice these are drafts, but they're arguably more presentable than the wiki right now:
 
-* [The Draft Project FAQ](project-faq)
 * [The Draft User Guide](http://jspecify.org/docs/user-guide)
 * [The Draft Javadoc](https://jspecify.dev/docs/api/org/jspecify/nullness/package-summary.html)
 * [The Draft Specification](http://jspecify.org/docs/spec) (gnarly)
