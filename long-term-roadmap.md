@@ -1,4 +1,4 @@
-Quick notes:
+This page describes various future projects we might take on. It's too soon to know which of them we will tackle.
 
 ### Nullness support
 
