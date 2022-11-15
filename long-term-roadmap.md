@@ -26,4 +26,8 @@ Our goal is to take the brakes off of static analysis technology. We believe we 
 
 ### Upstream
 
+In some cases our work might serve to "incubate" features that eventually end up part of the Java platform.
+
 1. Add use-site nullable types to the Java language.
+2. Null-annotate the JDK class libraries.
+3. Promote our overlay file mechanism to somewhere.
