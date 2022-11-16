@@ -67,16 +67,14 @@ We're also working very hard to fully specify and document the behavior. Here's 
 
 ### Still, all that will happen is that yours goes onto the long list each tool recognizes.
 
-We feel pretty confident that over time most *code* will prefer to depend on our
-annotations. Again, they will be the only tool-neutral option released.
+We're looking at the long arc. Again, our annotations will be the only tool-neutral, library-neutral, everything-neutral set that's been released. And we're putting a lot of working into them and their documentation. We don't think it will be long before most *code* prefers to depend on our annotations -- which can't do them any harm, since at worst they'll just be on every tool's list as the question implies.
 
-We do expect many tools to react *at first* by simply adding our package path to
-their list. That tool might not be running our conformance tests yet, let alone
-passing them. At least we have had the owners of several high-profile nullness
+That tool might not be running our conformance tests yet, let alone
+passing them. But at least we have had the owners of several high-profile nullness
 analysis tools involved since early on, so we know that they are working on
-getting there at some point.
+getting there at some point. (If that doesn't include your tool, we'd love to hear from you.)
 
-But also, as more code starts using our annotations, it at least creates
+As more code starts using our annotations, it at least creates
 incentives that point in the right direction. For example, a library user will
 file an issue to a library about how some API in that library is annotated. When
 in doubt, they and the library owner can refer to the JSpecify documentation
