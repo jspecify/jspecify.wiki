@@ -102,6 +102,8 @@ Every type, thereby, has a built-in tree structure.
 
 A type component is always a *complete* type: the components of `String[]` are not `String` and `[]`; they are `String` and `String[]`. Likewise, the type components of the inner type `Foo<Bar>.Qux` are `Bar`, `Foo<Bar>`, and `Foo<Bar>.Qux`; `Qux` by itself is not among them.
 
+<a name="root-type">
+
 We use the term **root type** to refer to an "entire" type that sits directly in a type *context*, and is *not* being used a type component of any type other than itself. For example, in `public List<String[]> foo();`, type usages of `String` and `String[]` are present, but only `List<String[]>` itself is the root type.
 
 A type that is not compound is a **simple type**. It's represented as a single token (possibly name-qualified). But there's no meaningful difference between a simple type and a compound type; just whether its tree depth is one, or greater than one.
