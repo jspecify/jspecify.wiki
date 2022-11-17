@@ -1,4 +1,6 @@
-# JSpecify Project FAQ
+# JSpecify Overall FAQ
+
+Read the [Start Here](http://jspecify.org/start-here) page first.
 
 <a name="adopt-yet">
 
