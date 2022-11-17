@@ -21,7 +21,7 @@ being released.)
 For the first time, a group of tool and library owners are doing the hard work
 to agree on a very precisely defined set of semantics for Java nullness
 annotations, explained in our
-[javadoc](https://jspecify.dev/docs/api/org/jspecify/nullness/package-summary.html).
+[javadoc](http://jspecify.org/docs/api/org/jspecify/annotations/package-summary.html).
 As long as tool support keeps improving, we think our artifact will be easy
 enough to recognize as the clear right choice for the annotations it includes.
 This effort is also a key step on the journey toward an eventual Java language
@@ -61,7 +61,7 @@ We're also working very hard to fully specify and document the behavior. Here's 
 * [org.eclipse.jdt.annotation.Nullable](https://javadoc.io/static/org.eclipse.jdt/org.eclipse.jdt.annotation/2.0.0/org/eclipse/jdt/annotation/Nullable.html)
 * [androidx.annotation.Nullable](https://developer.android.com/reference/androidx/annotation/Nullable)
 * [lombok.NonNull](https://javadoc.io/doc/org.projectlombok/lombok/latest/lombok/NonNull.html)
-* [org.jspecify.annotations.Nullable](https://jspecify.dev/docs/api/org/jspecify/annotations/Nullable.html)
+* [org.jspecify.annotations.Nullable](https://jspecify.org/docs/api/org/jspecify/annotations/Nullable.html)
 
 <a name="still-yet-another">
 

@@ -137,7 +137,7 @@ These are ordered conceptually rather than lexically.
 <a name="applicable">
 
   a **nullness-applicable** [type usage]: as defined by
-  [`@Nullable`](http://https://jspecify.dev/docs/api/org/jspecify/nullness/Nullable.html#applicability)
+  [`@Nullable`](http://jspecify.org/docs/api/org/jspecify/annotations/Nullable.html#applicability)
 
 [base type]: #base-type
 [base types]: #base-type
@@ -179,7 +179,7 @@ These are ordered conceptually rather than lexically.
   of type `T` _except_ `null` ("T minus null").
 
   **Null-marked context**: as defined by
-  [`@NullMarked`](http://https://jspecify.dev/docs/api/org/jspecify/nullness/NullMarked.html)
+  [`@NullMarked`](http://jspecify.org/docs/api/org/jspecify/annotations/NullMarked.html)
 
 *Page content endorsed by: @kevinb9n (author),*
 

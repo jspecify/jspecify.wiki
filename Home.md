@@ -11,9 +11,9 @@ But first:
 You might notice these are drafts, but they're arguably more presentable than the wiki right now:
 
 * [The Draft User Guide](http://jspecify.org/docs/user-guide)
-* [The Draft Javadoc](https://jspecify.dev/docs/api/org/jspecify/nullness/package-summary.html)
+* [The Draft Javadoc](http://jspecify.org/docs/api/org/jspecify/annotations/package-summary.html)
 * [The Draft Specification](http://jspecify.org/docs/spec) (gnarly)
-* [The Draft Design FAQ](https://docs.google.com/document/d/1H3TdqjRZQiGEP7ZePLpTnbYxj9s5hJAn9sp6eOiuj_c/preview)
+* [The Draft Design FAQ](http://docs.google.com/document/d/1H3TdqjRZQiGEP7ZePLpTnbYxj9s5hJAn9sp6eOiuj_c/preview)
 * [The Draft About-Page](http://jspecify.org/about)
 * [The Draft Web Site](http://jspecify.org/)
 

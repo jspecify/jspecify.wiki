@@ -55,7 +55,7 @@ Augmented types can instead be indicated in prose using a shorthand, combining a
 * `String!` represents the non-null form of the base type `String`: a reference to an actual string object. This might be expressed in Java code as `@NonNull String`, or, within null-marked code, as just `String`.
 * `String?` represents the nullable form of the base type `String`: a "string-or-null". This is usually expressed in Java code as `@Nullable String`.
 * `String*` represents the unspecified form, as we would find in fully unannotated code. This is included here to round out the set; a proper explanation of unspecified nullness is in the [User Guide](http://jspecify.org/docs/user-guide).
-* `T%` (used only for type variables) has [parametric nullness](https://jspecify.dev/docs/api/org/jspecify/nullness/NullMarked.html#special-cases).
+* `T%` (used only for type variables) has [parametric nullness](http://jspecify.org/docs/api/org/jspecify/annotations/NullMarked.html#special-cases).
 
 For a parameterized type, the suffix appears immediately after the class name (`Foo!<Bar?>`) rather than after the entire type (`Foo<Bar?>!`). (This improves readability, and makes more sense the more you think about it.)
 
