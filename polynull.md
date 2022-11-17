@@ -4,11 +4,11 @@ This page will explain the need and then break the news that JSpecify doesn't su
 
 ## The problem (example)
 
-A typical example is `Class.cast`. Its argument might be null, and its return value might be null, so the standard way to annotate it is like this (simplified depiction):
+Canonical examples are `Class.cast` and `Optional.orElse`. The argument might be null, and the return value might be null, so the standard way to annotate it is like this (simplified depiction):
 
 ```java
 @NullMarked
-class Class<T> {
+class Class</*non-null*/ T> {
   @Nullable T cast(@Nullable Object obj) { ... }
 }
 ```
@@ -30,7 +30,7 @@ What we really wish we could do is this:
 
 ```java
 @NullMarked
-class Class<T> {
+class Class</*non-null*/ T> {
   // this method as before
   @Nullable T cast(@Nullable Object obj) { ... }
 
@@ -47,7 +47,7 @@ A `@PolyNull` annotation could address this case:
 
 ```java
 @NullMarked
-class Class<T> {
+class Class</*non-null*/ T> {
   @PolyNull T cast(@PolyNull Object obj) { ... }
 }
 ```
