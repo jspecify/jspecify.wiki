@@ -61,7 +61,7 @@ It declares that nullness is conserved between inputs and outputs, or in laypers
 **JSpecify does not currently include `@PolyNull`.** It [might](../issues/79) in the future; possibly even before 1.0. In the meantime you have two options:
 
 * Just mark the types nullable, and give this promise in your documentation instead. This tells callers they are safe to assign the result to a non-nullable type and suppress the consequent nullness finding.
-* Use a tool-specific `@PolyNull` annotation -- but make sure that annotation interface is itself annotated with `@Implies(Nullable.class)`. Otherwise, other JSpecify-compliant tools would see these types as *non-null*, which is quite wrong. If the tool's `@PolyNull` is not annotated that way, you will have to use `@PolyNull @Nullable` in your signatures (yuck!).
+* Use a tool-specific `@PolyNull` annotation... *and* `@Nullable`. Yes, this is sad. It could be resolved by our supporting `@Implies(Nullable.class)` in the future.
 
 
 *Page content endorsed by: @kevinb9n (author),*
