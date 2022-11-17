@@ -55,16 +55,6 @@ the two layers can work together in harmony.
 We think it matters that your code will get to depend on something tool-independent − and that is
 *actually released*, unlike `javax.annotation`.
 
-We're also working very hard to fully specify and document the behavior. Here's a javadoc comparison, for what that is worth to you.
-
-* [javax.annotation.Nullable](https://www.javadoc.io/doc/com.google.code.findbugs/jsr305/latest/javax/annotation/Nullable.html)
-* [edu.umd.cs.findbugs.annotations.Nullable](https://javadoc.io/static/com.github.spotbugs/spotbugs-annotations/3.1.1/edu/umd/cs/findbugs/annotations/Nullable.html)
-* [org.jetbrains.annotations.Nullable](https://javadoc.io/doc/org.jetbrains/annotations/latest/org/jetbrains/annotations/Nullable.html)
-* [org.eclipse.jdt.annotation.Nullable](https://javadoc.io/static/org.eclipse.jdt/org.eclipse.jdt.annotation/2.0.0/org/eclipse/jdt/annotation/Nullable.html)
-* [androidx.annotation.Nullable](https://developer.android.com/reference/androidx/annotation/Nullable)
-* [lombok.NonNull](https://javadoc.io/doc/org.projectlombok/lombok/latest/lombok/NonNull.html)
-* [org.jspecify.annotations.Nullable](https://jspecify.org/docs/api/org/jspecify/annotations/Nullable.html)
-
 <a name="still-yet-another">
 
 ### Still, all that will happen is that yours goes onto the long list each tool recognizes.
