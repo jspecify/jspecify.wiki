@@ -130,6 +130,14 @@ remove runtime retention from the main artifact.
 We have plans to go further; we just picked the hardest thing to do first. See
 [long term roadmap](long-term-roadmap).
 
+### Why isn't Eclipse IDE/JDT a member?
+
+They're [invited](https://github.com/eclipse-jdt/eclipse.jdt.core/issues/390)! If you know someone who might want the job, please point them to that.
+
+### Why isn't Xyz a member?
+
+Please ask us by [email](mailto:jspecify-dev@googlegroups.com); we might need to reach out to them, or reach out again.
+
 <a name="nullness">
 
 ### I have more questions about the nullness features
