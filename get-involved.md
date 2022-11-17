@@ -29,3 +29,7 @@ After updating .java files, one way to update the static hosted generated files:
 ```
 
 Of course, watch for warnings from the javadoc build.
+
+## Editing docs / web site content
+
+See [docs/README](../blob/main/docs/README.md).
