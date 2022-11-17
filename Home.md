@@ -2,23 +2,8 @@
 
 Welcome to the JSpecify wiki!
 
-One good place to start is the [Project FAQ](project-faq).
+If you haven't come here from the [Start Here](http://jspecify.org/start-here) page, you should... start there.
 
-But first:
-
-## What *else* there is to read
-
-You might notice these are drafts, but they're arguably more presentable than the wiki right now:
-
-* [The Draft User Guide](http://jspecify.org/docs/user-guide)
-* [The Draft Javadoc](http://jspecify.org/docs/api/org/jspecify/annotations/package-summary.html)
-* [The Draft Specification](http://jspecify.org/docs/spec) (gnarly)
-* [The Draft Design FAQ](http://docs.google.com/document/d/1H3TdqjRZQiGEP7ZePLpTnbYxj9s5hJAn9sp6eOiuj_c/preview)
-* [The Draft About-Page](http://jspecify.org/about)
-* [The Draft Web Site](http://jspecify.org/)
-
-## Then what's this wiki?
-
-This wiki contains a miscellaneous hodgepodge of various other things we're writing. We write it now and then figure out where the content *really* belongs later. And yeah, it's "draft" too. It's all draft.
+This wiki contains a miscellaneous hodgepodge of various other **drafts** we're in some process of writing. We write it now and then figure out where the content *really* belongs later. This content is not expected to be polished, but we will do our best to keep it current.
 
 ### The pages are listed in the **sidebar --->**
