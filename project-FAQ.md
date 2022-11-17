@@ -61,7 +61,7 @@ We're also working very hard to fully specify and document the behavior. Here's 
 * [org.eclipse.jdt.annotation.Nullable](https://javadoc.io/static/org.eclipse.jdt/org.eclipse.jdt.annotation/2.0.0/org/eclipse/jdt/annotation/Nullable.html)
 * [androidx.annotation.Nullable](https://developer.android.com/reference/androidx/annotation/Nullable)
 * [lombok.NonNull](https://javadoc.io/doc/org.projectlombok/lombok/latest/lombok/NonNull.html)
-* [org.jspecify.FIXTHIS.Nullable](https://jspecify.dev/docs/api/org/jspecify/nullness/Nullable.html)
+* [org.jspecify.annotations.Nullable](https://jspecify.dev/docs/api/org/jspecify/annotations/Nullable.html)
 
 <a name="still-yet-another">
 
