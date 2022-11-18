@@ -67,7 +67,7 @@ The type of a...
 * **supertype** in a class declaration (by default, `Object`)
 * **thrown exception** (i.e., after `throws` in the signature)
 * **upper bound** in a type parameter declaration (by default, `Object`)
-* ["receiver parameter"] (very rare)
+* **["receiver parameter"]** (very rare)
 
 #### In implementation code (statements and expressions)
 
