@@ -88,6 +88,7 @@ The type...
 Footnote: note that the parameter list of a lambda expression is not considered a "signature" or "API" as above.
 
 <a name="type-component">
+
 ### As type components
 
 A type usage may also be a **type component** within some **compound type**, which itself sits (directly or indirectly) in a type context.
