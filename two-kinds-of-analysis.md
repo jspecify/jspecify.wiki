@@ -73,6 +73,8 @@ Another option would be to say that the Kind 1 analyzer or library is entitled t
 
 Note that in either case, there is a well-defined answer for what the actual *meaning* of the annotations is (they conflict, therefore carry *no* meaning). It is only that in the second option, failing to validate one's own annotations could result in analyzers of your _dependents_ making erroneous conclusions.
 
+(As much as possible, we don't want tool authors to have to worry about this—or even about the subtleties of _correct_ code. To that end, we plan to provide [libraries for tool authors](https://github.com/jspecify/jspecify/issues/220).)
+
 ### A three-party scenario
 
 Suppose these three snippets appear in three different artifacts, each dependent on the ones before it:
