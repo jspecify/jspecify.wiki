@@ -83,6 +83,8 @@ The type...
 
 <!-- TODO(cpovirk): The method of "`Function<String, String>`" threw me a little here: In our terms, it's a "static type" but not a "type usage," right? So the type usage is "`String`," which might of course also be a more complex type like `Supplier<String>`—or plain `Supplier`, in which case `Supplier<String>` is inferred (which might be worth a mention, since we mention inferred types elsewhere?). Anyway, that's why we're talking only about unbound references to instance methods. -->
 
+<!-- TODO(cpovirk): And what about type arguments to method references, like in `foo::<String>get`, including constructor references? -->
+
 Footnote: note that the parameter list of a lambda expression is not considered a "signature" or "API" as above.
 
 <a name="type-component">
