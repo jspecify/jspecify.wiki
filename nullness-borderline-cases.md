@@ -95,6 +95,8 @@ You own a library API. A particular type usage in that API's member signatures i
 
 In these cases, “something has already gone wrong” (it might not be this client’s fault, but it doesn’t matter). Notice this is *not* the “[Map.get case](71)”.
 
+<!-- TODO(cpovirk): The next paragraph could be clearer about the fact that you're picking a *base* type. And then we talk about the root and non-root cases of that, comparing the nullness situation to the latter. I started to work on a rewrite of this, but I came to the conclusion that we'll still need to talk more about "exceptional scenarios": In a true "should never happen" case, I would think that we'd be happy picking a *base* type that forbids the "should never happen" value. -->
+
 Now if this were an analogous question of choosing a *root type*, there is no freedom; javac forces us to use the more general type. But our case is much more like parameterized types; we as well can suppress warnings, so we do have the flexibility to decide between the lesser of two evils:
 
 * The type can be **technically over-specific** (non-null).
