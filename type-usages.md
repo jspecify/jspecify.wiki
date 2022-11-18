@@ -27,14 +27,14 @@ Static types come in three kinds:
 In this example:
 
 ```java
-boolean isEmpty() { return size == 0; }
+@Override Boolean test(Collection<?> c) { return c.size() == 0; }
 ```
 
 All three kinds can be seen (respectively):
 
-1. the type of the expression `size == 0` (`boolean`)
-2. the type the `return` statement expects for its argument (`boolean` or `Boolean`)
-3. the return type in the method declaration (`boolean`)
+1. the type of the expression `c.size() == 0` (`boolean`)
+2. the type the `return` statement expects for its argument (`Boolean`)
+3. the return type in the method declaration (`Boolean`)
 
 So... what is kind 3?
 
