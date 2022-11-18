@@ -91,7 +91,9 @@ Footnote: note that the parameter list of a lambda expression is not considered 
 
 ### As type components
 
-A type usage may also be a **type component** within some **compound type**, which itself sits (directly or indirectly) in a type context.
+A type usage may also be a **type component**. Type components can appear within some **compound type**, which itself sits (directly or indirectly) in a type context.
+
+<!-- TODO(cpovirk): Hmm, "A type usage may also be a type component" suggests that some are not. But I think _all_ are, in which case the point is only that some do not sit directly in type contexts. I can try to make an edit but want to see if I'm resolving this apparent conflict in the right direction. -->
 
 | Kind of compound type | Example | Has these direct type components | Example |
 | --- | --- | --- | --- |
