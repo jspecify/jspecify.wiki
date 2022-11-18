@@ -14,6 +14,8 @@ Wherever a program uses a **value** (like `42`, or a reference to the object `"f
 
 No value will "get through" that point in the code unless it conforms to that static type. In most cases the static type performs this gatekeeping role directly. In other cases, like where a class specifies its supertypes, this supports that same purpose but more indirectly.
 
+<!-- TODO(cpovirk): Should we mention erasure as a way for wrongly typed values to "get through?" For example, an `Optional<String>` could have a `value` field that actually contains an Integer at runtime. -->
+
 Static types come in three kinds:
 
 1. the *implicit* type of each non-void expression
