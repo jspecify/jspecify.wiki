@@ -75,7 +75,7 @@ The type of a...
 
 The type...
 
-* of a **variable** declaration (local variable, exception parameter, lambda parameter, or pattern variable)
+* of a **variable** declaration (local variable (including pattern variable and resource variable), exception parameter, or lambda parameter)
 * in a **cast** or **`instanceof`** expression
 * after **`new`** or before `::new` (class to instantiate, supertype for an anonymous class, or array type)
 * of a **type argument** supplied to a generic method invocation or class instance creation expression (e.g., in `Lists.<String>of()`, but usually implicit)
