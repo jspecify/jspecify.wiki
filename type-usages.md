@@ -119,6 +119,8 @@ We use the term **root type** to refer to an "entire" type that sits directly in
 
 A type that is not compound is a **simple type**. It's represented as a single token (possibly name-qualified). But there's no meaningful difference between a simple type and a compound type; just whether its tree depth is one, or greater than one.
 
+<!-- TODO(cpovirk): Is `Foo<?>` a simple type? I would think so, but it's not what I'd think of as a "single token" (not that we've defined "token" AFAIK). -->
+
 Footnote: Because `Map.Entry` is a *static* nested class, not an "inner class", the `Map` in `Map.Entry<Foo, Bar>` is not a type component; it's covered in the next section on class usages.
 
 ## NOT type usages
