@@ -159,7 +159,7 @@ But it also lets it be used on several other kinds of program elements that are 
 
 * On a **class or type parameter** declaration. But this declaration doesn't use a type; it *defines* one. When JSpecify defines an annotation to be used in one of those locations, it will list `TYPE_PARAMETER` and/or (the confusingly named) `TYPE` among its targets. (And JSpecify probably will define separate annotations for those locations than the ones it uses for type usages.)
 * On a **wildcard**. Not a type usage (any *bounds* of the wildcard are).
-* On a **constructor** declaration. This is a *class usage* at best. But a constructor doesn't have a "return type"; that type gets assembled using type arguments determined at the caller's side (which, accordingly, *does* constitute a type usage).
+* On a **constructor** declaration. This is a *class usage*. It is not a type usage, since a constructor doesn't have a "return type"; that type gets assembled using type arguments determined at the caller's side (which, accordingly, *does* constitute a type usage).
 
 Footnote: [JLS](https://docs.oracle.com/javase/specs/jls/se19/html/jls-4.html#jls-4.11) describes certain constructs as "denoting the use of a type", but neither explains what the phrase means nor uses it again. These are: unbounded wildcards, constructor declarations, and the `...` in a varargs parameter declaration. The first two are excluded above, and we address the third case differently, by considering *`<type>`* `...` to be an implicit type usage of *`<type>`* `[]`.
 
