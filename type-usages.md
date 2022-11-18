@@ -67,7 +67,7 @@ The type of a...
 * **supertype** in a class declaration (by default, `Object`)
 * **thrown exception** (i.e., after `throws` in the signature)
 * **upper bound** in a type parameter declaration (by default, `Object`)
-* "receiver parameter" (very rare)
+* ["receiver parameter"] (very rare)
 
 #### In implementation code (statements and expressions)
 
@@ -178,7 +178,9 @@ Footnote: yes, a cast expression does accept and produce nullable expressions at
 ### Inapplicable for other reasons
 
 * the root type (entire type) of a **local variable**
-* *any* type component of a "receiver parameter" type (rare)
+* *any* type component of a ["receiver parameter"] type (rare)
 
 
 *Page content endorsed by: @kevinb9n (author),*
+
+["receiver parameter"]: https://docs.oracle.com/javase/specs/jls/se19/html/jls-8.html#jls-ReceiverParameter
