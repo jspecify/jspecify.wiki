@@ -81,6 +81,8 @@ The type...
 * of a **type argument** supplied to a generic method invocation or class instance creation expression (e.g., in `Lists.<String>of()`, but usually implicit)
 * in an **unbound** method reference to an instance method (e.g. `String::toUpperCase` used as a `Function<String, String>`)
 
+<!-- TODO(cpovirk): The method of "`Function<String, String>`" threw me a little here: In our terms, it's a "static type" but not a "type usage," right? So the type usage is "`String`," which might of course also be a more complex type like `Supplier<String>`—or plain `Supplier`, in which case `Supplier<String>` is inferred (which might be worth a mention, since we mention inferred types elsewhere?). Anyway, that's why we're talking only about unbound references to instance methods. -->
+
 Footnote: note that the parameter list of a lambda expression is not considered a "signature" or "API" as above.
 
 <a name="type-component">
