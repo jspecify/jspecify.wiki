@@ -20,6 +20,8 @@ Static types come in three kinds:
 2. the *implicit* expected-type of each expression *context* (anything that *contains* an expression)
 3. **type usages** (*usually* explicit)
 
+<!-- TODO(cpovirk): How about cases like checking an override (which is covered by "type usages") against the static type of "the supermethod's type adapted to the type arguments?" For example, we could have `class StringList implements List<String> { @Override public NotAString get(int i) { ... } }`. In that, there would seem to be "a static type" `String` that the compiler compares to the type usage `NotAString`. And maybe there are other non-type usage, non-expression static types like this? -->
+
 In this example:
 
 ```java
