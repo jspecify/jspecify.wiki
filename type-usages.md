@@ -146,7 +146,7 @@ If an annotation is marked with `@Target(TYPE_USE)`, Java permits attaching it t
 
 But it also lets it be used on several other kinds of program elements that are *not* type usages:
 
-* On a **class or type parameter** declaration. But this declaration doesn't use a type; it *defines* one. Any annotation that wants to be usable there should list `TYPE_PARAMETER` and/or (the confusingly named) `TYPE` among its targets; otherwise JSpecify will consider it to be meaningless in such positions.
+* On a **class or type parameter** declaration. But this declaration doesn't use a type; it *defines* one. When JSpecify defines an annotation to be used in one of those locations, it will list `TYPE_PARAMETER` and/or (the confusingly named) `TYPE` among its targets. (And JSpecify probably will define separate annotations for those locations than the ones it uses for type usages.)
 * On a **wildcard**. Not a type usage (any *bounds* of the wildcard are).
 * On a **constructor** declaration. This is a *class usage* at best. But a constructor doesn't have a "return type"; that type gets assembled using type arguments determined at the caller's side (which, accordingly, *does* constitute a type usage).
 
