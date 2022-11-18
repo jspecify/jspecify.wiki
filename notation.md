@@ -21,7 +21,7 @@ In prose and in other non-code contexts, how can we **identify a specific [augme
 
 Why not just *write the code*?
 
-With Java [base types](glossary), this works: we can just write the same string of characters we would write in Java code, like `Map<? extends Number, mypkg.List<T>>`.
+With Java [base types](glossary), this works: we can just write the same string of characters we would write in Java code, like `Map<? extends Number, List<T>>`.
 
 But trying to do the same for our augmented types hits a few problems:
 
