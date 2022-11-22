@@ -6,12 +6,14 @@ When an expression JSpecify defines to have a non-nullable type evaluates to nul
 
 Null pollution is a fact of life! It can happen for quite a variety of reasons:
 
+<!-- TODO(cpovirk): Say something explicit about using *unannotated* code? It's already implicitly covered by #1 and #3. -->
+
 1. Some code in the application was never null-analyzed.
 2. The analyzer wasn't JSpecify-compliant.
 3. The analyzer didn't implement *sound* analysis (which JSpecify doesn’t mandate).
 4. The analyzer had a bug.
 5. A finding was ignored.
-6. Reflection!
+6. Reflection! `native` code!
 7. The developer suppressed a warning, believing this to be a special case that should be harmless or impossible in practice. For example, they write `null` to a non-nullable field they know is never again read.
 
 ## Effects

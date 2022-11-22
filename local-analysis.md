@@ -2,7 +2,7 @@ This page discussions whole-program analysis and local analysis. It does so in t
 
 ## Whole-program analysis
 
-One way to look for bugs is to apply *whole program analysis* to an entire application at once. We always have the entire bytecode available, do we not? And every null value had to start out as an `aconst_null` instruction somewhere (mumble mumble native code), did it not? It would seem, then, to be a matter of tracing everywhere that value could flow until something tries to dereference it (`invokevirtual`, `getfield`, etc.).
+One way to look for bugs is to apply *whole program analysis* to an entire application at once. We always have the entire bytecode available, do we not? And every null value had to start out as an `aconst_null` instruction somewhere (mumble mumble native code, uninitialized fields/arrays), did it not? It would seem, then, to be a matter of tracing everywhere that value could flow until something tries to dereference it (`invokevirtual`, `getfield`, etc.).
 
 The idea makes sense, and you can feasibly achieve sound analysis this way: no false negatives, making you safe at runtime. But there are some serious flaws. Suppose a problem is found, and the chain of code connecting the `null` literal to the dereference is reported. That chain could be pretty long! *Someone* in that chain is the guilty party, who stuck `null` where it wasn't expected, but who's to say who that was?
 

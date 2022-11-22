@@ -18,6 +18,48 @@ Interestingly, though, the `invoke` method never *has* to accept `null`. In the 
 
 See [PolyNull](polynull).
 
+## The `AtomicReference` case
+
+A simplified look at `AtomicReference`'s API:
+
+```java
+class AtomicReference<V extends @Nullable Object> {
+  AtomicReference(V initialValue) {...}
+
+  V get() {...}
+  void set(V newValue) {...}
+}
+```
+
+This says that we can:
+
+* Create an `AtomicReference<String>`, where we'll have to pass a non-null string, and can only set non-null strings thereafter, and therefore values returned by `get` will be non-null too
+* Create an `AtomicReference<@Nullable String>`, where we can pass null, and set null, but of course values returned by `get` will be nullable too
+
+So far... this sounds perfect! Both ways of using the class make perfect sense.
+
+Unfortunately, there's a second constructor, for creating an *uninitialized* atomic reference:
+
+```java
+class AtomicReference<V extends @Nullable Object> {
+  AtomicReference(V initialValue) {...}
+  AtomicReference() {...} // the value remains `null`!
+
+  V get() {...}
+  void set(V newValue) {...}
+}
+```
+
+Ideally we'd like this no-arg `AtomicReference` constructor to refuse to create atomic references with a non-null type argument: `new AtomicReference<@Nullable String>()` should work, but `new AtomicReference<String>()` should not. But Java generics don't work this way, and JSpecify takes after Java generics.
+
+That means that even for an `AtomicReference<String>`, `get` could still return `null`. Just avoiding the no-arg constructor makes you technically safe, but how would the analyzer know that? It seems we're forced to have `get` return `@Nullable V`. But then that erases most of the benefits of using an `AtomicReference</*non-null*/ String>` in the first place.
+
+By including this constructor, `AtomicReference` has made itself vulnerable to the very same **create-initialize gap** that plagues object fields and array components. Like those cases, a bug results if, before the value is initialized, either the value is read or the instance escapes the context where it was created.
+
+The logical way to avoid bugs here is to use initialization analysis -- whatever catches this bug for fields and arrays should be equally able to include this case as well. It doesn't make sense to saddle the nullness analysis with the responsibility for catching such bugs, because, as just discussed, it is incapable of doing so well.
+
+Therefore, the original code should be considered acceptable as it was. Of course, using initialization analysis (that recognizes this case) is recommended!
+
 ## The `findViewById` case
 
 Sometimes called the `Map.get` case.
