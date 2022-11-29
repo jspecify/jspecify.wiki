@@ -10,6 +10,8 @@ But a core element of the JSpecify design is that nullness is not binary, but ra
 
 "Unspecified nullness" is what all the types in your Java code have now, if you are not yet using any nullness annotations at all.
 
+(Footnote: there is a fourth kind; type variables can also have "parametric nullness", because they are "standing in for" a type with one of the three basic nullnesses above. But we can set that aside for this discussion.)
+
 ## But in Java all types are nullable... right?
 
 Commonly heard: "Java already has nullable types, and now just needs non-nullable types to go with them."
