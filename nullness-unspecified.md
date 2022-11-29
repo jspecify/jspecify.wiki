@@ -44,11 +44,21 @@ Importantly, we see this category as existing *only* to support legacy, unmigrat
 
 Most code that's full of unspecified-nullness types is *probably* not being run through nullness analysis anyway. But often enough it gets used as a *dependency* of other code that is. Your code might be fully annotated, but when it calls a library that isn't, then the analyzer doesn't know which of the parameter types or return type is meant to include null.
 
+## Behavior may vary
+
+Wherever unspecified nullness is involved, tools' ability to recognize problems accurately is limited, but not nonexistent, and they have a lot of freedom to do as they see fit.
+
+* In some situations, the analyzer would have reported the same finding no matter how the unspecified usages had been annotated. In such event it would likely report it, as it never really depended on the missing information at all.
+* A tool might also try to *infer* the nullness for certain type usages where it was unspecified, and report more likely-issues that way.
+* In the extreme, it might even report any finding it would recognize under *any* possible way of annotating the unspecified usages! (This approach is extremely vulnerable to false positives.)
+
 ## How to think about unspecified nullness
+
+(TODO: restates much of previous section)
 
 Sometimes the situations that arise from the boundaries between specified and unspecified code can get hairy and confusing. But it all boils down to a very simple principle.
 
-Remember that unspecified-nullness type usages (which I'll call "unspec type usages" for now) are viewed as possessing a "true" nullness, that we simply don't have knowledge of. So, a nullness analyzer must account for any possible way that code might get annotated in the future.
+Remember that unspecified-nullness type usages (which I'll call "unspec type usages" for now) are viewed as possessing a "true" nullness, that we simply don't have knowledge of. So, a nullness analyzer should account for any possible way that code might get annotated in the future.
 
 In short, it should certainly report a finding whenever it can conclude that it would report that same finding under *any* possible way of annotating these unspec type usages.
 
