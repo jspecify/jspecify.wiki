@@ -166,7 +166,8 @@ Not all type usages are considered applicable to nullness annotation. The follow
 
 * a supertype in a class declaration
 * an `enum` constant declaration
-* after `throws` or in `catch (...)`
+* an exception type listed after `throws`
+* an exception parameter type in `catch (...)` (technically not, but we treat it as such)
 * after `new` or before `::new`
 * in `instanceof` or a cast expression
 
@@ -181,7 +182,6 @@ Footnote: yes, a cast expression does accept and produce nullable expressions at
 
 * the root type (entire type) of a **local variable**
 * *any* type component of a ["receiver parameter"] type (rare)
-
 
 *Page content endorsed by: @kevinb9n (author),*
 
