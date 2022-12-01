@@ -15,6 +15,8 @@ Your workarounds:
 * IF the linked bug is ever fixed, upgrade to a new enough `javac` patch release. You still won't be able to use the `-Werror` option.
 * Continue to build with JDK 8 but switching to use the JDK 8-compatible javac9 codebase, as explained here TODO. (and TODO: does the `-Werror problem still apply?)
 
+TODO: Note that JDK 8 is more likely to have problems with type-use annotations in general ([example](https://github.com/google/auto/blob/91d5f32c6a749fde31085b99387028726321c2ee/value/src/test/java/com/google/auto/value/processor/AutoValueCompilationTest.java#L1458))
+
 ## Android-specific issues
 
 TODO
