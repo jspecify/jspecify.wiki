@@ -61,7 +61,16 @@ These are ordered conceptually rather than lexically.
   nullness. **Warning:** not to be confused with parametric type (which is a
   necessary but not sufficient condition for parametric nullness).
 
-  Behavior:
+[null-producing]: #null-producing
+[null-consuming]: #null-consuming
+<a name="null-producing">
+<a name="null-consuming">
+
+  a **null-producing** augmented type: a type that is treated as including `null` when used as a [from-type]: its nullness is either [parametric] or [nullable][nullable-type]. Antonym: **non-null-producing**.
+
+  a **null-consuming** augmented type: a type that is treated as including `null` *when* used as a [to-type]: its nullness is either [nullable][nullable-type] or [unspecified]. Antonym: **non-null-consuming** (in the sense of "not null-consuming", not "consumes non-null").
+
+  Summary:
 
   | **nullness**     | null-producing? | null-consuming? |
   | :--------------: | :-------------: | :-------------: |
@@ -69,16 +78,6 @@ These are ordered conceptually rather than lexically.
   |    unspecified*  |    no           |    yes          |
   |    parametric    |    yes          |    no           |
   |    nullable      |    yes          |    yes          |
-
-[null-producing]: #null-producing
-<a name="null-producing">
-
-  a **null-producing** augmented type: a type that is treated as including `null` when used as a [from-type]. Antonym: **non-null-producing**.
-
-[null-consuming]: #null-consuming
-<a name="null-consuming">
-
-  a **null-consuming** augmented type: a type that is treated as including `null` *when* used as a [to-type]. Antonym: **non-null-consuming** (in the sense of "not null-consuming", not "consumes non-null").
 
 [non-null expression]: #nullable-expression
 [nullable expression]: #nullable-expression
