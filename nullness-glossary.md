@@ -63,22 +63,30 @@ These are ordered conceptually rather than lexically.
 
   Behavior:
 
-  | **nullness**     | as a [from-type], includes `null`?<br>(if no, dereferencing is safe) | as a [to-type], includes `null`<br>(if yes, assigning `null` is safe) |
-  | :--------------: | :------------------------: | :-------------------------: |
-  |    non-null      |    no                      |    no                       |
-  |    unspecified*  |    no                      |    yes                      |
-  |    parametric    |    yes                     |    no                       |
-  |    nullable      |    yes                     |    yes                      |
+  | **nullness**     | null-producing? | null-consuming? |
+  | :--------------: | :-------------: | :-------------: |
+  |    non-null      |    no           |    no           |
+  |    unspecified*  |    no           |    yes          |
+  |    parametric    |    yes          |    no           |
+  |    nullable      |    yes          |    yes          |
 
-[non-null expression]: #non-null-expression
-<a name="non-null-expression">
+[null-producing]: #null-producing
+<a name="null-producing">
 
-  a **non-null** expression: an expression whose static type, as determined by a
-  JSpecify-conformant analyzer, is non-null. In theory, this would equate to "an
-  expression that cannot evaluate to `null`". In practice, being a "non-null
-  expression" is neither necessary (because some cases of non-nullness can't be
-  statically recognized) nor sufficient (because [null pollution] happens) for
-  that condition.
+  a **null-producing** augmented type: a type that is treated as including `null` when used as a [from-type]. Antonym: **non-null-producing**.
+
+[null-consuming]: #null-consuming
+<a name="null-consuming">
+
+  a **null-consuming** augmented type: a type that is treated as including `null` *when* used as a [to-type]. Antonym: **non-null-consuming** (in the sense of "not null-consuming", not "consumes non-null").
+
+[non-null expression]: #nullable-expression
+[nullable expression]: #nullable-expression
+<a name="nullable-expression">
+
+  a **nullable** expression: an expression whose static type is [null-producing]. A nullable expression is unsafe to dereference. In theory, *not* being nullable would *precisely* mean that it cannot evaluate to `null` under any circumstances. In practice, it's neither necessary (because some cases of non-nullness can't be statically recognized) nor sufficient (because [null pollution] happens) for that condition. Antonym: **non-null** expression.
+
+  a **nullable** expression context: an [expression context] whose expected type is [null-consuming]. Only a nullable expression context can safely hold a nullable expression. Antonym: **non-null** expression context.
 
 [more nullable]: #more-nullable
 [less nullable]: #less-nullable
@@ -192,6 +200,7 @@ These are ordered conceptually rather than lexically.
 [type components]: type-usages#type-component
 
 [expression]: java-glossary#expression
+[expression context]: java-glossary#expression-context
 [from-type]: java-glossary#from-type
 [to-type]: java-glossary#to-type
 [type parameter]: java-glossary#type-parameter
