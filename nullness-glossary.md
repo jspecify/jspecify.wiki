@@ -1,74 +1,50 @@
-These are ordered conceptually rather than lexically.
+These are ordered (roughly) conceptually rather than lexically.
 
 [null]: #null
 <a name="null">
 
-  **`null`**: _(noun)_ the special [value] represented by the `null` literal.
-  Typically called "the null reference", even though it really represents the
-  *lack* of a [reference]. Used as a noun, it should conventionally appear in code
-  font.
+  **`null`**: _(noun)_ the special [value] represented by the `null` literal. Typically called "the null reference", even though it really represents the *lack* of a [reference]. When used as a noun, it conventionally appears in code font.
 
-  a **null** expression: _(adj.)_ one that evaluates to `null`. For this usage,
-  code font is not required (but not wrong). An example containing both forms of
-  the word: "A method that doesn't accept null arguments typically throws an
-  exception if you pass `null` anyway."
+  a **null** expression: _(adj.)_ one that evaluates to `null`. For this usage, code font is unnecessary. An example containing both forms: "A method that doesn't accept null arguments typically throws an exception if you pass `null` anyway."
 
 [nullness analyzer]: #nullness-analyzer
 [analyzer]: #nullness-analyzer
 <a name="nullness-analyzer">
 
-  a **nullness analyzer**: an analysis program that tries to prevent [null]
-  values from being dereferenced at runtime.
-
-  **nullness**: (discouraged: nullability, nullity) The broad _topic_ concerning
-  which expressions in a program might evaluate to `null`. "Nullity" is another
-  fine word, just not the one we use. "Nullability" would be a little too
-  suggestive of being a binary condition, which it isn't (for us), as we'll show
-  next.
+  a **nullness analyzer**: an analysis program that tries to prevent [null] values from being dereferenced at runtime.
 
 [nullness]: #nullness
+<a name="nullness">
+
+  **nullness**: (discouraged: nullability, nullity) The broad _topic_ concerning which expressions in a program might evaluate to `null`. "Nullity" is another fine word, just not the one we use. "Nullability" is long, and suggests a *binary* condition, which (as we're about to see) it's not.
+
 [nullnesses]: #nullness
 [non-null]: #non-null
-[nullable]: #nullable
+[nullable]: #nullable-type
 [unspecified]: #unspecified
 [unspecified nullness]: #unspecified
 [parametric]: #parametric
 [parametric nullness]: #parametric
-<a name="nullness">
 <a name="non-null-type">
 <a name="nullable-type">
 <a name="unspecified">
 <a name="parametric">
 
-  the **nullness** of a [static type]: which one of the following buckets it
-  falls into, typically derived from the presence/absence of annotations in the
-  source code. The buckets classify based on two key aspects of how a lenient
-  interpreter of the type would behave.
+  the **nullness** of a [static type]: which one of the following buckets it falls into, typically derived from the presence/absence of annotations in the source code.
 
-  1. a **non-null** type: one that [excludes] `null` (though, in practice,
-  [null pollution] might have occurred).
-  1. a **nullable** type: one that [includes] null (though, in practice, it might
-  never actually happen).
-  1. a type with **unspecified nullness**: one for which nullness information is
-  unavailable. One of the other three nullnesses can always be assigned to this
-  usage; it just _hasn't been_ yet, and we don't know which it will be. This is
-  the default nullness for [nullness-applicable] [type usages] in unannotated code.
-  (Why such usages aren't considered nullable is discussed in the [design FAQ].)
-  1. a type with **parametric nullness**: a [type variable] that *might* ultimately
-  be substituted with a nullable [type argument]. This is any [unprojected] usage
-  of a type variable that is _not_ [non-null-bounded]. For example, in `Set<E
-  extends @Nullable Object>`, the `E` in `boolean add(E e)` has parametric
-  nullness. **Warning:** not to be confused with parametric type (which is a
-  necessary but not sufficient condition for parametric nullness).
+  1. a **non-null** type: one that excludes `null` as a value (in practice, [null pollution] might have occurred).
+  1. a **nullable** type: one that includes `null` as a value (in practice, it might never actually happen).
+  1. a type with **unspecified nullness**: one for which nullness information is unavailable. One of the other three nullnesses can always be assigned, but we don't know which one. The default nullness for [nullness-applicable] [type usages] in unannotated code. ([Why aren't they just nullable?"][design FAQ])
+  1. a type with **parametric nullness**: a [type variable] that *might* be substituted with a nullable [type argument]. This is any [unprojected] usage of a type variable that _isn't_ [non-null-bounded]. For example, in `Set<E extends @Nullable Object>`, the `E` in `boolean add(E e)` has parametric nullness. **Warning:** not to be confused with *parametric type* (a necessary but not sufficient condition for parametric nullness).
 
 [null-producing]: #null-producing
 [null-consuming]: #null-consuming
 <a name="null-producing">
 <a name="null-consuming">
 
-  a **null-producing** augmented type: a type that is treated as including `null` when used as a [from-type]: its nullness is either [parametric] or [nullable][nullable-type]. Antonym: **non-null-producing**.
+  a **null-producing** augmented type: a type that is treated as including `null` when used as a [from-type]: its nullness is either [parametric] or [nullable](#nullable-type). Antonym: **non-null-producing**.
 
-  a **null-consuming** augmented type: a type that is treated as including `null` *when* used as a [to-type]: its nullness is either [nullable][nullable-type] or [unspecified]. Antonym: **non-null-consuming** (in the sense of "not null-consuming", not "consumes non-null").
+  a **null-consuming** augmented type: a type that is treated as including `null` *when* used as a [to-type]: its nullness is either [nullable](#nullable-type) or [unspecified]. Antonym: **non-null-consuming** (in the sense of "not null-consuming", not "consumes non-null").
 
   Summary:
 
@@ -79,11 +55,15 @@ These are ordered conceptually rather than lexically.
   |    parametric    |    yes          |    no           |
   |    nullable      |    yes          |    yes          |
 
-[non-null expression]: #nullable-expression
 [nullable expression]: #nullable-expression
+[non-null expression]: #nullable-expression
 <a name="nullable-expression">
 
   a **nullable** expression: an expression whose static type is [null-producing]. A nullable expression is unsafe to dereference. In theory, *not* being nullable would *precisely* mean that it cannot evaluate to `null` under any circumstances. In practice, it's neither necessary (because some cases of non-nullness can't be statically recognized) nor sufficient (because [null pollution] happens) for that condition. Antonym: **non-null** expression.
+
+[nullable expression context]: #nullable-expression-context
+[non-null expression context]: #nullable-expression-context
+<a name="nullable-expression-context">
 
   a **nullable** expression context: an [expression context] whose expected type is [null-consuming]. Only a nullable expression context can safely hold a nullable expression. Antonym: **non-null** expression context.
 
@@ -96,12 +76,7 @@ These are ordered conceptually rather than lexically.
 <a name="most-nullable">
 <a name="least-nullable">
 
-  **more/less nullable nullable**: the most useful way to order the four
-  [nullnesses] is the order shown in the table above. These phrases refer to
-  that order. (Note that there is no order that would make _both_ columns above
-  monotonic, so to get this ordering we treat the [from-type] behavior as a
-  higher-order bit. This makes the ordering useful for defining the [nullness
-  of a type variable].)
+  **more/less nullable**: the most useful way to order the four [nullnesses] is the order shown in the table above. These phrases refer to that order. (Note that there is no order that would make _both_ columns above monotonic, so to get this ordering we treat null-producingness as the higher-order bit. This makes the ordering useful for defining the [nullness of a type variable].)
 
 [nullness of a type variable]: #nullness-of-tv
 [non-null-bounded]: #non-null-bounded
@@ -114,45 +89,35 @@ These are ordered conceptually rather than lexically.
 <a name="parametric-bounded">
 <a name="nullable-bounded">
 
-  The **nullness** of a [type variable]: which exactly-one of the following four
-  classifications applies to the type variable:
+  The **nullness** of a [type variable]: which exactly-one of the following four classifications applies to the type variable:
 
   1. **non-null-bounded**
   1. **unspecified-bounded**
   1. **parametric-bounded**
   1. **nullable-bounded**
 
-  This classification depends only on the [least nullable] of the type variable's
-  upper bounds: if that bound is [non-null], then the type variable is
-  [non-null-bounded], and so forth.
+  This classification depends only on the [least nullable] of the type variable's upper bounds: if that bound is [non-null], then the type variable is [non-null-bounded], and so forth.
 
-  (TODO: problem: a captured wildcard is a type variable too, and the lower bound matters:
-  Compare `Predicate<? super Object>` and `Predicate<? super @Nullable Object>`. Think
-  more on this.)
+  (TODO: problem: a captured wildcard is a type variable too, and the lower bound matters: Compare `Predicate<? super Object>` and `Predicate<? super @Nullable Object>`. Think more on this.)
 
 [intrinsically]: #intrinsically
 <a name="intrinsically">
 
-  an **intrinsically non-null** type usage: a [type usage] for which a null value
-  is linguistically impossible; [null pollution] cannot happen. In this position,
-  a nullness annotation cannot communicate usable information. [Listed here](type-usages#jspecify).
-  Antonym: a **potentially-nullable** type usage.
+  an **intrinsically non-null** type usage: a [type usage] for which a null value is linguistically impossible; [null pollution] cannot happen. In this position, a nullness annotation cannot communicate usable information. [Listed here](type-usages#jspecify). Antonym: a **potentially-nullable** type usage.
 
 [applicable]: #applicable
 [applicability]: #applicable
 [nullness-applicable]: #applicable
 <a name="applicable">
 
-  a **nullness-applicable** [type usage]: as defined by
+  a **nullness-applicable** [type usage]: as defined at
   [`@Nullable`](http://jspecify.org/docs/api/org/jspecify/annotations/Nullable.html#applicability)
 
 [base type]: #base-type
 [base types]: #base-type
 <a name="base type">
 
-  a **base type**: a compile-time type as seen by the Java compiler, without any
-  additional metadata provided by type-use annotations or otherwise tracked by a
-  [nullness analyzer]. Warning: not to be confused with [root type].
+  a **base type**: a compile-time type as seen by the Java compiler, without any additional metadata provided by type-use annotations or otherwise tracked by a [nullness analyzer]. Warning: not to be confused with [root type].
 
 [augmented type]: #augmented
 [augmented]: #augmented
@@ -170,23 +135,13 @@ These are ordered conceptually rather than lexically.
 [unprojected]: #projection
 <a name="projection">
 
-  a **type projection** or **projected type**: either a nullable projection or
-  non-null projection, explained below. In both cases, projection is idempotent:
-  it does not matter whether the [type argument] to `T` _already_ included `null`.
-  (Currently, these have no precedent in the realm of [base types], because base
-  types are opaque. However, Project Valhalla will likely introduce the concept of
-  a "reference projection".)
+  a **type projection** or **projected type**: either a nullable projection or non-null projection, explained below. In both cases, projection is idempotent: it does not matter whether the [type argument] to `T` _already_ included `null`. These have no precedent in the realm of [base types].
 
-  the **nullable projection** of a [type variable] `T`: a type including all the
-  values of `T` *and* the special value `null` ("T union null"). (For consistency
-  we _can_ equally well view `@Nullable String` as the nullable projection of
-  `String`; it's just less often necessary to think of it as such.)
+  the **nullable projection** of a [type variable] `T`: a type including all the values of `T` *and* the special value `null` ("T union null"). It doesn't matter whether `T` already included `null` or not. (For consistency we _can_ equally well view `@Nullable String` as the nullable projection of `String`; we just usually don't need to.)
 
-  **Non-null projection** of a [type variable] `T`: a type including all the values
-  of type `T` _except_ `null` ("T minus null").
+  **Non-null projection** of a [type variable] `T`: a type including all the values of type `T` _except_ `null` ("T minus null"). It doesn't matter whether `T` already included `null` or not.
 
-  **Null-marked context**: as defined by
-  [`@NullMarked`](http://jspecify.org/docs/api/org/jspecify/annotations/NullMarked.html)
+  **Null-marked context**: as defined at [`@NullMarked`](http://jspecify.org/docs/api/org/jspecify/annotations/NullMarked.html)
 
 *Page content endorsed by: @kevinb9n (author),*
 
