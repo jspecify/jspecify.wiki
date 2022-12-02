@@ -1,6 +1,6 @@
 ## The type system model
 
-For most users we hope that understanding the [basic model](basic-model) will be enough to handle most situations. But at some point it might fall short, or you might crave a deeper understanding of how to "think like an analyzer".
+For most users we hope that understanding the [basic model](nullness-basic-model) will be enough to handle most situations. But at some point it might fall short, or you might crave a deeper understanding of how to "think like an analyzer".
 
 It's now time to understand the Jspecify **type system**...
 
