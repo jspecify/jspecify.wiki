@@ -8,7 +8,7 @@ It's a slight problem that users who click through to our Javadoc will see some 
 
 Here, a "library" means any API with dependents (clients) you can't just fix yourself. This could be an internal API with a few too many users, or a publicly released API with basically any users at all.
 
-**If you support Kotlin callers**, you won't be able to use JSpecify 0.3+ until they can upgrade to Kotlin version **1.8.20** — which as of December 2022 is not out yet! The downside is that later upgrading *past* 0.2 will require changing your imports (to `org.jspecify.annotations`). Kotlin won't de-support the old location any time soon, but overall this might not seem worth it when you can just keep doing what you're doing a little longer.
+**If you support Kotlin callers**, you won't be able to use JSpecify 0.3+ until they can upgrade to Kotlin version **1.8.20** — which as of December 2022 is not out yet! The downside is that later upgrading past 0.2 will require changing your imports (to `org.jspecify.annotations`). Kotlin won't de-support the old location any time soon, but overall this might not seem worth it when you can just keep doing what you're doing a little longer.
 
 Otherwise, there is no reason to use 0.2. Use only **0.3 or later**.
 
@@ -18,7 +18,7 @@ Once you feel you can, then similar considerations as in the preceding section a
 
 ## But is this safe, when your specification will keep shifting from now until 1.0?
 
-The heart of our project has been to nail down the *meanings* of the annotations with great precision, so you can annotate without regard to which tools will be used. It is in *this* sense that the JSpecify standard **will** continue evolving until 1.0.
+The heart of our project has been to nail down the *meanings* of the annotations with great precision, so you can annotate without regard to which tools will be used. It is in this sense that the JSpecify standard **will** continue evolving until 1.0.
 
 And your analysis tools will each be progressing toward JSpecify conformance on widely varying schedules. So if you (or for a library, your clients) use nullness analysis "aggressively", you will periodically find that you need to change how you annotated some of your APIs.
 
