@@ -6,7 +6,7 @@ As of 0.3, it's now *extremely unlikely* we would change any of the four annotat
 
 Here, a "library" means any API with dependents (clients) you can't just fix yourself. This could be an internal API with a few too many users, or a publicly released API with basically any users at all.
 
-**If you support Kotlin callers**, you won't be able to use JSpecify 0.3+ until they can upgrade to Kotlin version **1.8.20** -- which is not quite even out yet! The downside is that later upgrading *past* 0.2 will require changing your imports (to `org.jspecify.annotations`). This might not be worth it when you can just keep doing what you're doing a little longer.
+**If you support Kotlin callers**, you won't be able to use JSpecify 0.3+ until they can upgrade to Kotlin version **1.8.20** — which is not quite even out yet! The downside is that later upgrading *past* 0.2 will require changing your imports (to `org.jspecify.annotations`). This might not be worth it when you can just keep doing what you're doing a little longer.
 
 Otherwise, don't use version 0.2.
 
