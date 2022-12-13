@@ -1,10 +1,8 @@
-## The type system model
-
 For most users we hope that understanding the [basic model](nullness-basic-model) will be enough to handle most situations. But at some point it might fall short, or you might crave a deeper understanding of how to "think like an analyzer".
 
 It's now time to understand the Jspecify **type system**...
 
-### What's a type system?
+## What's a type system?
 
 To really understand a type system probably requires passing at least one graduate-level course in type theory. We don't have time for that! And our goal isn't to jump five levels deeper than the basic model, just one.
 
@@ -15,13 +13,13 @@ Fortunately, there's a simplified understanding that should serve us just fine h
 
 Java's compile-time type system is spelled out in gory detail in [JLS 4](https://docs.oracle.com/javase/specs/jls/se19/html/jls-4.html) and [JLS 5](https://docs.oracle.com/javase/specs/jls/se19/html/jls-5.html).
 
-### Annotations aren't *really* part of the type
+## Annotations aren't *really* part of the type
 
 Java‘s type system ignores our annotations! When you write `@Nullable String`, the only type it recognizes is just `String` (of ambiguous nullness as always). It permits type-use annotations to "ride along with" type usages, in a sidecar, but it in no way treats them as a real part of the type. We call the type as `javac` sees it (without annotations) a **base type**.
 
 Part of the special function of a **nullness analyzer** is to interpret `String` and `@Nullable String` (for example) as *though* they are properly distinct types. We call a base type together with its "nullness" (usually, "nullable" or "non-null") an **augmented type**.
 
-### Java's type system is null-oblivious
+## Java's type system is null-oblivious
 
 Recall that Java defines that `null` is automatically a member of every reference type. This is a lot like a "union type" between your real reference type and the "null type". But unlike most union types, it's treated leniently:
 
@@ -30,7 +28,7 @@ Recall that Java defines that `null` is automatically a member of every referenc
 
 Of course, this compile-time lenience is precisely why we get `NullPointerException` at runtime.
 
-### JSpecify *simulates* a null-aware type system
+## JSpecify *simulates* a null-aware type system
 
 What JSpecify does is to *simulate* a modified type system where *that doesn't happen*. That is, in our type system, "`String` means `String`" and does *not* include `null` (we write it in prose like `String!` to emphasize this fact). When you *want* `null` to be included, you write `@Nullable String`, which forms a **union type** between `String!` and the null type. In prose we write `String?` for this type -- and this time it is a *regular, strict* union type:
 
