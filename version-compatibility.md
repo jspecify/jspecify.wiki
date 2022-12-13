@@ -1,5 +1,3 @@
-# Java version compatibility
-
 JSpecify supports any version of Java from 8 up (when type-use annotations were added).
 
 We don't know of any issues affecting Java 9 or higher. But...
