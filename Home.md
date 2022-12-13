@@ -8,9 +8,9 @@ This wiki contains a miscellaneous hodgepodge of various other **drafts** we're 
 
 ### General project info
 
-[JSpecify FAQ](https://github.com/jspecify/jspecify/wiki/jspecify-faq)
-[Local analysis](https://github.com/jspecify/jspecify/wiki/local-analysis)
-[Two kinds of analysis](https://github.com/jspecify/jspecify/wiki/two-kinds-of-analysis)
+* [JSpecify FAQ](https://github.com/jspecify/jspecify/wiki/jspecify-faq)
+* [Local analysis](https://github.com/jspecify/jspecify/wiki/local-analysis)
+* [Two kinds of analysis](https://github.com/jspecify/jspecify/wiki/two-kinds-of-analysis)
 
 ### Practical stuff
 
