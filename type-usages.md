@@ -150,28 +150,6 @@ Footnote: [JLS](https://docs.oracle.com/javase/specs/jls/se19/html/jls-4.html#jl
 
 Footnote: one more location where type-use annotations have been permitted is [considered a bug](https://bugs.openjdk.org/browse/JDK-8295807).
 
-<a name="jspecify">
-
-## Type usages and JSpecify nullness
-
-Not all type usages are considered applicable to nullness annotation. The following are all excluded.
-
-### Intrinsically non-null type contexts
-
-* a supertype in a class declaration
-* an `enum` constant declaration
-* an exception type listed after `throws`
-* an exception parameter type in `catch (...)` (technically not, but best treated as such)
-* after `new` or before `::new`
-* in `instanceof` or a cast expression
-
-### Intrinsically non-null type components
-
-* any usage of a value type (today, only the 8 primitive types)
-* the outer type of an inner type (e.g., the `Foo<Bar>` in `Foo<Bar>.Baz`)
-
-Footnote: yes, a cast expression does accept and produce nullable expressions at runtime. But that's just its universal behavior; it doesn't depend on the given *type* expressing that nullability.
-
 ---
 
 TODO re "three main kinds" near the top: _type members_ are post-substitution, and the types in their signatures seem like static types too. In `class StringList implements List<String> { @Override public NotAString get(int i) { ... } }`, the `NotAString` is checked against such a computed type (and fails). Does it constitute a type usage?? Other cases too?
