@@ -103,7 +103,14 @@ These are ordered (roughly) conceptually rather than lexically.
 [intrinsically]: #intrinsically
 <a name="intrinsically">
 
-  an **intrinsically non-null** type usage: a [type usage] for which a null value is linguistically impossible; [null pollution] cannot happen. In this position, a nullness annotation cannot communicate usable information. [Listed here](type-usages#jspecify). Antonym: a **potentially-nullable** type usage.
+  an **intrinsically non-null** type context: a [type context] in which a null value is linguistically impossible; [null pollution] cannot happen. In this position, a nullness annotation cannot communicate usable information. 
+
+  * a supertype in a class declaration
+  * an `enum` constant declaration
+  * an exception type listed after `throws`
+  * an exception parameter type in `catch (...)` (technically not, but best treated as such)
+  * after `new` or before `::new`
+  * in `instanceof` or a cast expression
 
 [applicable]: #applicable
 [applicability]: #applicable
@@ -148,6 +155,7 @@ These are ordered (roughly) conceptually rather than lexically.
 [design FAQ]: nullness-design-faq
 [null pollution]: null-pollution
 
+[type context]: type-usages
 [type usage]: type-usages
 [root type]: type-usages#root-type
 [static type]: type-usages#static-type
