@@ -1,4 +1,4 @@
-# Notation for null-augmented types
+This page discusses notations to use for null-augmented types (not in code).
 
 (You might want to skip straight to the description of the [shorthand notation](#shorthand).)
 
