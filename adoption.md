@@ -24,6 +24,6 @@ If you or your library's clients use nullness analysis "aggressively", you will 
 
 ## Why adopt now at all, then?
 
-The main thing standing between us and 1.0 -- by far -- is collecting quality real-world feedback from the community! Feedback of the sort "I thought about this, and here's what I think" is perfectly acceptable, but "I *tried* this, and this is what happened" is far more helpful.
+The main thing standing between us and 1.0 — by far — is collecting quality real-world feedback from the community! Feedback of the sort "I thought about this, and here's what I think" is perfectly acceptable, but "I *tried* this, and this is what happened" is far more helpful.
 
 So, the more of you who are willing to take the small risks described, the sooner 1.0 will be here!
