@@ -2,7 +2,7 @@ This page gives the most basic understanding of JSpecify nullness annotations. Y
 
 We are hopeful that it will be enough for *most* users to understand how to handle *most* situations.
 
-### The basic model
+## The basic model
 
 **What Java does:**
 
@@ -25,7 +25,7 @@ I might:
 * fix this code itself *handle* the null case in some way (such as using `requireNonNull()`)
 * or if it really seems safe, I might just add `@SuppressWarnings`
 
-### Basic process
+## Basic process
 
 To do my part of that, I just think through where I do or don't want `null` to be allowed to flow in my program, then follow some basic recipes:
 
@@ -39,7 +39,7 @@ To do my part of that, I just think through where I do or don't want `null` to b
 
 (TODO: we can fill this out a little bit more.)
 
-### Model, ya basic
+## Model, ya basic
 
 If I hit a case where the Basic Model falls short, or I just crave a deeper understanding of those "various smart things" my tool is doing, it's time to read the [type system model](type-system).
 
