@@ -6,7 +6,7 @@ Most of our attention is going toward trying to help our new nullness annotation
 
 ## Other annotation domains
 
-Candidates:
+Some *candidates* (no particular agreement on their value implied):
 
 1. Must-use-result / May-ignore-result [#200](../issues/200)
 1. Must-close-returned-resource
