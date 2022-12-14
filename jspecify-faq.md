@@ -27,11 +27,11 @@ feature for use-site nullness.
 
 <a name="checker-framework">
 
-### Doesn't checker framework already have the clearly most thorough solution for this problem?
+### Doesn't the Checker Framework already have the clearly most thorough solution for this problem?
 
-Checker Framework is an amazing tool. You should check it out.
+The Checker Framework is an amazing tool. You should check it out.
 
-It design goal is to provide *sound* analysis: to guarantee that no `NullPointerException` can
+Its design goal is to provide *sound* analysis: to guarantee that no `NullPointerException` can
 "possibly" happen at runtime. The cost of such a splendid guarantee is paid in some combination of
 (a) complexity, (b) migration difficulty, and (c) false positive rate.
 
@@ -40,8 +40,8 @@ by all tools, all libraries, all applications, all developers. It would be hard 
 to converge on the CF approach. Most (not all!) users would rather use a tool that risks *some*
 false negatives in order to provide a smoother experience.
 
-EISOP is a fork of checker framework that will support both JSpecify semantics and, by adding
-in CF-specific annotations, the full checker framework feature set as well. Our goal is to make sure
+The EISOP Framework is a fork of the Checker Framework that will support both JSpecify semantics and, by adding
+in CF-specific annotations, the full Checker Framework feature set as well. Our goal is to make sure
 the two layers can work together in harmony.
 
 <a name="why-better">
