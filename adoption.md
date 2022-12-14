@@ -1,4 +1,6 @@
-To be clear, it is early times for JSpecify's overall readiness, so don't feel the urge to rush into anything.
+## Short answer
+
+If a short answer is what you're looking for... it's fine to come back later! One day the short answer will become "yeah, do it," but we're not there yet.
 
 ## Should my *internal* codebase adopt these annotations now?
 
