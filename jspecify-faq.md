@@ -1,16 +1,14 @@
-# JSpecify Overall FAQ
-
 Read the [Start Here](http://jspecify.org/docs/start-here) page first.
 
 <a name="adopt-yet">
 
-### Is now the time to adopt?
+## Is now the time to adopt?
 
 Not necessarily... but [maybe](adoption)!
 
 <a name="yet-another">
 
-### Why are you creating Yet Another jar of static analysis annotations?
+## Why are you creating Yet Another jar of static analysis annotations?
 
 This is the first one being created by consensus of tool and library owners. (You might have heard of JSR 305, but that project was abandoned without ever being released.)
 
@@ -22,7 +20,7 @@ This effort is also a key step on the journey toward an eventual Java language f
 
 <a name="checker-framework">
 
-### Doesn't the Checker Framework already have the clearly most thorough solution for these problems?
+## Doesn't the Checker Framework already have the clearly most thorough solution for these problems?
 
 Checker Framework is an amazing tool. You should check it out.
 
@@ -34,7 +32,7 @@ The [EISOP Framework](https://eisop.github.io/) is a fork of the Checker Framewo
 
 <a name="why-better">
 
-### Why do you think your annotations are better in general?
+## Why do you think your annotations are better in general?
 
 Well, we think it matters that your code will get to depend on something tool-independent, and that is actually released (as we promise ours will be!).
 
@@ -44,7 +42,7 @@ OpenJDK is a member of our group, and if Java ever one day has null-aware types,
 
 <a name="still-yet-another">
 
-### Still, all that will happen is that yours goes onto the long list each tool recognizes.
+## Still, all that will happen is that yours goes onto the long list each tool recognizes.
 
 We're looking at the long arc. Again, our annotations will be the only tool-neutral, library-neutral, everything-neutral set that's been released. And we're putting a lot of work into them and their documentation. We don't think it will be long before most *code* prefers to depend on our annotations -- which can't do them any harm, since at worst they'll just be on every tool's list as the question implies.
 
@@ -56,7 +54,7 @@ None of this is proof that everything will go quickly and smoothly! But there wi
 
 <a name="google">
 
-### Why is Google driving this effort?
+## Why is Google driving this effort?
 
 Hello. Google here.
 
@@ -70,7 +68,7 @@ We've been leading the project, but we serve at the pleasure of the other member
 
 <a name="retention">
 
-### Why do your annotations all have runtime retention?
+## Why do your annotations all have runtime retention?
 
 They can be useful for some runtime use cases, and we have no interest in preventing that.
 
@@ -81,22 +79,22 @@ At the very worst, we could provide a second artifact with class-retention equiv
 
 <a name="just-nullness">
 
-### Is all this just about `null`?
+## Is all this just about `null`?
 
 We have plans to go further; we just picked the hardest thing to do first. (Note: not recommended.) We have jotted some notes in
 [long term roadmap](long-term-roadmap) but have been quite focused on what's in front of us.
 
-### Why isn't Eclipse IDE/JDT a member?
+## Why isn't Eclipse IDE/JDT a member?
 
 They're [invited](https://github.com/eclipse-jdt/eclipse.jdt.core/issues/390)! If you know someone who might want the job, please point them there. If you're a passionate Eclipse user who's interested in nullness analysis, please [chat with us](mailto:jspecify-dev@googlegroups.com).
 
-### Why isn't Xyz a member?
+## Why isn't Xyz a member?
 
 We're open to it. Please ask us by [email](mailto:jspecify-dev@googlegroups.com); we might need to reach out to them, or reach out again.
 
 <a name="nullness">
 
-### I have more questions about the nullness features
+## I have more questions about the nullness features
 
 [Nullness Design FAQ](https://docs.google.com/document/d/1H3TdqjRZQiGEP7ZePLpTnbYxj9s5hJAn9sp6eOiuj_c/preview)
 
