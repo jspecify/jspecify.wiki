@@ -39,7 +39,7 @@ This is where the magic happens.
 
 ### Subtyping
 
-(Note: see [notation](notation#shorthand) for a short overview of the shorthand type notation used here.)
+(Note: see [notation](notation#shorthand) for a short overview of the shorthand type notation used here. In brief, `String?` means `@Nullable String` and `String!` means "either `@NonNull String`, or `String`-in-a-null-marked-context".)
 
 Because `String?` is a union type between `String!` and the null type (which remains, itself, non-denotable), this also means that `String!` is a *subtype* of `String?`. In general, for any scenario where JLS specifies a subtyping check, we apply our extended definition as well. For example, array covariance respects it: because Java says `String[]` is a subtype of `Object[]`, we add that `String![]` is a subtype of `String?[]`.
 
