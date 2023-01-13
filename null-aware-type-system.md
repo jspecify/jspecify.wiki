@@ -1,8 +1,6 @@
 For most users we hope that understanding the [basic model](nullness-basic-model) will be enough to handle most situations. But at some point it might fall short, or you might crave a deeper understanding of how to "think like an analyzer".
 
-It's now time to understand the Jspecify **type system**.
-
-(Of course, we didn't invent the idea!)
+It will help to think of the annotations as creating a null-aware **type system**.
 
 ## What's a type system?
 
