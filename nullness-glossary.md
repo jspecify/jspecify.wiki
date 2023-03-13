@@ -42,7 +42,7 @@ These are ordered (roughly) conceptually rather than lexically.
 <a name="null-producing">
 <a name="null-consuming">
 
-  a **null-producing** augmented type: a type that is treated as including `null` when used as a [from-type]: its nullness is either [parametric] or [nullable](#nullable-type). Antonym: **non-null-producing**.
+  a **null-producing** augmented type: a type that is treated as including `null` when used as a [from-type]: its nullness is either [nullable](#nullable-type), or [parametric] with a null-producing upper bound. Antonym: **non-null-producing**.
 
   a **null-consuming** augmented type: a type that is treated as including `null` *when* used as a [to-type]: its nullness is either [nullable](#nullable-type) or [unspecified]. Antonym: **non-null-consuming** (in the sense of "not null-consuming", not "consumes non-null").
 
