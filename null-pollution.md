@@ -46,6 +46,3 @@ Put another way, these two things are at odds with each other:
 Occasionally a perfect storm will cause a frustrating situation for a user, but this seems like a manageable risk.
 
 TODO: address [comment](../issues/283#issuecomment-1241197124)
-
-
-*Page content endorsed by: @kevinb9n (author),*

@@ -1,4 +1,4 @@
-This page describes various future projects we might take on. It's too soon to know which of them we will tackle.
+This page enumerates some future projects this group could take on. At present, we're committed to none of them.
 
 ## Nullness support
 

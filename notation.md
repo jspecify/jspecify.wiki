@@ -17,7 +17,7 @@ In prose and in other non-code contexts, how can we **identify a specific [augme
 * We'll assume that unqualified type variable names like `T` are used only when the intended type parameter declaration is clear from context.
 * We'll set aside questions of how to identify [non-denotable](glossary) types.
 
-## The simple way doesn't work
+### The simple way doesn't work
 
 Why not just *write the code*?
 
@@ -61,4 +61,3 @@ For a parameterized type, the suffix appears immediately after the class name (`
 
 Array notation follows the same principles, but can be a little surprising since we write array types "little-endian". Compare: the type of a nullable list containing non-null lists, in turn containing strings of unspecified nullness, would be written `List?<List!<String*>>`. But to do the same thing using arrays instead of lists gives us `String*[]![]?`. These look quite different, but in both cases, the component types appear as substrings of the full type (goal #4).
 
-*Page content endorsed by: @kevinb9n (author),*

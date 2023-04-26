@@ -1,14 +1,8 @@
 Welcome to the JSpecify wiki!
 
-If you haven't come here from the [Start Here](http://jspecify.org/docs/start-here) page, you should... start there.
+If you haven't arrived here from the [Start Here](http://jspecify.org/docs/start-here) page, you should... start there.
 
-This wiki contains a miscellaneous hodgepodge of various other **drafts** we're in some process of writing. We write it now and then figure out where the content *really* belongs later. This content is not expected to be polished, but we will do our best to keep it current.
-
-## General project info
-
-* [JSpecify FAQ](https://github.com/jspecify/jspecify/wiki/jspecify-faq)
-* [Local analysis](https://github.com/jspecify/jspecify/wiki/local-analysis)
-* [Two kinds of analysis](https://github.com/jspecify/jspecify/wiki/two-kinds-of-analysis)
+This wiki contains a mishmash of various other drafts we've written, so we can decide where it belongs later. These aren't polished, but we try to keep them current.
 
 ## Practical stuff
 
@@ -16,21 +10,38 @@ This wiki contains a miscellaneous hodgepodge of various other **drafts** we're 
 * [Version compatibility](https://github.com/jspecify/jspecify/wiki/version-compatibility)
 * [For project developers](https://github.com/jspecify/jspecify/wiki/for-developers)
 
-## General background
+## General project stuff
 
-* [Type usages](https://github.com/jspecify/jspecify/wiki/type-usages)
+* [JSpecify overall FAQ](https://github.com/jspecify/jspecify/wiki/jspecify-faq)
+* Thoughts on [Local analysis](https://github.com/jspecify/jspecify/wiki/local-analysis) as a strategy
+* Distinguishing [two kinds of analysis](https://github.com/jspecify/jspecify/wiki/two-kinds-of-analysis)
 
-## JSpecify nullness
+## General Java background stuff
+
+* [Java concepts/glossary](https://github.com/jspecify/jspecify/wiki/glossary)
+* Detail on [type usages](https://github.com/jspecify/jspecify/wiki/type-usages)
+
+## JSpecify nullness stuff
 
 * [Basic model](https://github.com/jspecify/jspecify/wiki/nullness-basic-model)
-* [Nullness glossary](https://github.com/jspecify/jspecify/wiki/nullness-glossary)
 * [Notation](https://github.com/jspecify/jspecify/wiki/notation)
+* [Nullness glossary](https://github.com/jspecify/jspecify/wiki/nullness-glossary)
 * [Null-aware type system](https://github.com/jspecify/jspecify/wiki/null-aware-type-system)
 * [Null pollution](https://github.com/jspecify/jspecify/wiki/null-pollution)
 * [Unspecified nullness](https://github.com/jspecify/jspecify/wiki/nullness-unspecified)
-* [Borderline cases](https://github.com/jspecify/jspecify/wiki/nullness-borderline-cases)
 * [Nullness Design FAQ](https://github.com/jspecify/jspecify/wiki/nullness-design-faq)
+
+## Interesting cases
+
+These are currently in one long page:
+
+* [Borderline cases](https://github.com/jspecify/jspecify/wiki/nullness-borderline-cases)
+
+Except for:
+
+* [PolyNull](https://github.com/jspecify/jspecify/wiki/polynull)
 
 ## Future
 
 [Long-term roadmap](https://github.com/jspecify/jspecify/wiki/long-term-roadmap)
+

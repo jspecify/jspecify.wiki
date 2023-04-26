@@ -1,4 +1,4 @@
-These are ordered (roughly) conceptually rather than lexically.
+These are ordered (roughly) conceptually rather than lexically. You should reasonably be able to read it from top to bottom if that's your thing.
 
 [null]: #null
 <a name="null">
@@ -149,8 +149,6 @@ These are ordered (roughly) conceptually rather than lexically.
   **Non-null projection** of a [type variable] `T`: a type including all the values of type `T` _except_ `null` ("T minus null"). It doesn't matter whether `T` already included `null` or not.
 
   **Null-marked context**: as defined at [`@NullMarked`](http://jspecify.org/docs/api/org/jspecify/annotations/NullMarked.html)
-
-*Page content endorsed by: @kevinb9n (author),*
 
 [design FAQ]: nullness-design-faq
 [null pollution]: null-pollution

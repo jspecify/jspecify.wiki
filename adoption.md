@@ -1,47 +1,48 @@
+Should you adopt JSpecify annotations?
+
 ## Short answer
 
-If a short answer is what you're looking for... it's fine to come back later! One day the short answer will become "yeah, do it," but we're not there yet.
+One day the short answer will be "yes, go for it!" But for now, the short answer is "you have to read the long answer".
 
-## Should my *internal* codebase adopt these annotations now?
+## Should my *internal* (non-public) codebase adopt these annotations now?
 
-(If you have Kotlin clients, see the Kotlin section below.)
+(If your library has Kotlin clients, see the Kotlin section below instead.)
 
-As of 0.3, it's now *extremely unlikely* we would change any of the four annotation interfaces in any incompatible way (that actually breaks your build). So once your tools recognize them at all, then switching to them from your current ones couldn't really hurt much.
+As of JSpecify 0.3, it's now *extremely unlikely* there will be any compilation-breaking change to the four annotation interfaces. We're not moving, renaming, or removing anything anymore. So once your tools recognize them at all, then switching probably couldn't hurt much.
 
-It's a slight problem that users who click through to our Javadoc will see some very specific claims that their tools won't *fully* support yet. But your current annotations don't go into that level of detail in the first place, and the details provided in ours will probably help more than harm, despite being occasionally "incorrect" with respect to the tools.
+True, your developers who click through to our Javadoc will see specific claims that their tools probably don't *fully* support yet. But the previous annotation docs don't go into that much detail at all, and the details in ours might help more than harm anyway.
 
 ## Should my *library* adopt these annotations now?
 
-(If you have Kotlin clients, see the Kotlin section below.)
+(If your library has Kotlin clients, see the Kotlin section below instead.)
 
 Here, a "library" means any API with dependents (clients) you can't just fix yourself. This could be an internal API with a few too many users, or a publicly released API with basically any users at all.
 
-The question is: can you expect your users (those who care about nullness analysis!) to be using only tools that at least *recognize* JSpecify annotations in their long lists of accepted types (or can be configured to do so)? (TODO: list them) If you can't expect that yet, then of course switching now would break them.
+Of course, it matters whether you have users who care a lot about nullness analysis (for example, have set their builds to break upon nullness conflicts). Not everyone does yet. But if so, those users will need to be using tools that at least *recognize* our annotations, or can be configured to do so.
 
-Once you feel you can, then similar considerations as in the preceding section apply.
+The previous section of this page applies as well.
 
 ## What's the Kotlin situation?
 
-Because Kotlin was a founding member of this group, and has been energetically supportive, they have the best support for JSpecify out there. Kotlin code can call Java without getting "platform types" back!
+JetBrains was a founding member of our group, and Kotlin has had some JSpecify support for a while. Kotlin could can call annotated Java code without getting the dreaded "platform types" back.
 
-Unfortunately, that means they're supporting our annotations at their *old* package location... which we have since changed (and finalized) for 0.3.
+Unforunately, we finalized our package name in version 0.3, and you need Kotlin 1.8.20 or higher to recognize the new location. If you need to work with an earlier Kotlin, use our old package location `org.jspecify.nullness`. That won't stop working in the foreseeable future.
 
-**If you interop with Kotlin**, you won't be able to use JSpecify 0.3+ until you (or all your clients) can upgrade to Kotlin version **1.8.20** — which as of December 2022 is not out yet! The downside is that later upgrading past 0.2 will require changing your imports (to `org.jspecify.annotations`). Kotlin won't de-support the old location any time soon, but overall this might not seem worth it when you can just keep doing what you're doing a little longer.
+There are a few incompatibilities to be addressed, but it should work.
 
-## But is this safe, when your specification will keep shifting from now until 1.0?
+## Is this safe, when your specification will keep shifting from now until 1.0?
 
-The heart of our project has been to nail down the *meanings* of the annotations with great precision, so you can annotate without regard to which tools will be used. It is in this sense that the JSpecify standard **will** continue evolving until 1.0.
+The heart of our project has been to nail down the *meanings* of the annotations with great precision, so you can annotate without regard to which tools will be used. In *this* sense the JSpecify standard **will** continue evolving until 1.0, which might concern you.
 
-Plus, your analysis tools will each be progressing toward JSpecify conformance on widely varying schedules. So if you (or for a library, your clients) use nullness analysis "aggressively", you will periodically find that you need to change how you annotated some of your APIs.
+Your analysis tools will also be progressing toward JSpecify conformance on widely varying schedules. So if you or your clients use nullness analysis "aggressively", you might *periodically* have to make some annotation adjustments.
 
-However, this same problem probably exists no matter which actual JAR of annotations you're using.
+However, this same problem probably exists no matter which actual JAR of annotations you're using. So we don't believe it should represent a barrier to adopting the annotations.
 
 ## Why adopt now at all, then?
 
-It's fine not to, but we hope *some* of you will!
+There's no rush, unless you're willing and able to test out our [reference checker](http://github.com/jspecify/nullness-checker-for-checker-framework). If you change to our annotations and semantics on a branch, it should be a relatively easy branch to maintain.
 
 The main thing standing between us and 1.0 — by far — is collecting quality real-world feedback from the community. And while feedback of the sort "I thought about this, and here's what I think" is perfectly acceptable, "I *tried* this, and this is what happened" is far more helpful.
 
 So, the more of you who are willing to take the small risks described, the sooner 1.0 will be here.
 
-Of course, the greatest value in "trying out" our annotations is when you can try out a nullness analyzer that is faithful to our specifications and reasonably easy to use. As 2023 begins, we are still working on getting there. Watch ["trying it out"](https://jspecify.dev/docs/start-here#trying-it-out) for updates.

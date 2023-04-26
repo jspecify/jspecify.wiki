@@ -65,6 +65,3 @@ In short, it should certainly report a finding whenever it can conclude that it 
 And it would certainly not report a finding if there is *no* possible way of annotating the unspec type usages that produces the finding.
 
 In the middle, there is some room for checker-specific interpretation. What if *some* ways the code might get annotated will lead to a finding and some won't? JSpecify doesn't mandate what a checker should do in this case.
-
-
-*Page content endorsed by: @kevinb9n (author),*

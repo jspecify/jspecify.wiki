@@ -32,16 +32,20 @@ Of course, this compile-time leniency is precisely why we get `NullPointerExcept
 
 ## JSpecify *simulates* a null-aware type system
 
-What JSpecify does is to *simulate* a modified type system where *that doesn't happen*. 
+What JSpecify does is to *simulate* a modified type system where *that doesn't happen*.
 
-That is, in our type system, "`String` means `String`" and does *not* include `null` (we write it in prose like `String!` to emphasize this fact). When you *want* `null` to be included, you write `@Nullable String`, which forms a *proper* union type between `String!` and the null type. In prose we write `String?` for this type.
+That is, in our type system, we *don't* automatically graft `null` onto every reference type. `String` means *an actual string* (we notate it in prose like `String!` to emphasize this fact). When you *want* `null` to be included, you write `@Nullable String`, which forms a *proper* union type between `String!` and the null type. In prose we write `String?` for this type.
 
-What does it mean that this union type is "proper"?
+What do you mean this union type is "proper"?
+
+We mean:
 
 * You can only assign `null` to it if it's nullable
 * You can only dereference it if it's non-null
 
 (Or, you *can*, but you'll have to suppress a warning!)
+
+This is how a union type is supposed to work in a strongly-typed language like Java.
 
 ### Subtyping
 
@@ -72,7 +76,3 @@ But to allow nullable types as well,
 
 class MyType<T extends @Nullable Base>
 ```
-
-This page has been a draft and will continue to be improved.
-
-*Page content endorsed by: @kevinb9n (author),*

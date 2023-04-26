@@ -94,6 +94,3 @@ Suppose these three snippets appear in three different artifacts, each dependent
 ```
 
 (TODO) 
-
-
-*Page content endorsed by: @kevinb9n (author),*

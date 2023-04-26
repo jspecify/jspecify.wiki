@@ -62,6 +62,3 @@ It declares that nullness is conserved between inputs and outputs, or in laypers
 
 * Just mark the types nullable, and give this promise in your documentation instead. This tells callers they are safe to assign the result to a non-nullable type and suppress the consequent nullness finding.
 * Use a tool-specific `@PolyNull` annotation... *and* `@Nullable`. Yes, this is sad. It could be resolved by our supporting `@Implies(Nullable.class)` in the future.
-
-
-*Page content endorsed by: @kevinb9n (author),*

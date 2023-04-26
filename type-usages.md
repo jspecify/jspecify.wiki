@@ -2,11 +2,11 @@ This page describes type usages in the manner adopted by the JSpecify project. I
 
 ## The short answer
 
-You never actually see *types* themselves in code, only their usages.
+You never actually see *types* themselves in code, only their usages. (Well,and the *classes* that define those types.)
 
 Informally, a **type usage** is the appearance of a Java type as a variable type, return type, type argument, supertype after `extends`, the type in an `instanceof` or cast expression... *etc.*
 
-As definitions go, this is awfully informal. But the better way to understand type usages is by example, and we'll get to listing all the cases soon. But first:
+As definitions go, this is awfully informal. But type usages are simply *easier* to understand by example. And we'll get to those soon. But first:
 
 <a name="static-type">
 
@@ -34,13 +34,13 @@ All three kinds can be seen (respectively):
 2. the type the `return` statement expects for its argument (`Boolean`)
 3. the return type in the method declaration (`Boolean`)
 
-So... what is kind 3?
+The point of this page is to answer: what is kind 3?
 
 ## Type usages
 
-Since the static type of an expression or expression-context is always implicit, it's tempting to say that a type usage is an _explicit_ appearance of static type in code. That's approximately right, but type usages can still be implicit: in `var s = "";` and in `class Foo {}` we have type usages of `String` and `Object`, even though `String s` and `extends Object` don't appear explicitly.
+Since the static type of an expression or expression-context is always implicit, it's tempting to say that a type usage is any _explicit_ appearance of static type in code. And that's approximately right! However, type usages can still be implicit: in `var s = "";` and in `class Foo {}` we have type usages of `String` and `Object`, even though `String s` and `extends Object` don't appear explicitly.
 
-So a dictionary definition remains elusive. A type usage is by nature explicit, but still can be *elided* in certain cases. So if it's either explicit or it *could've been* explicit, it's probably a type usage. Again, the examples below are what will help most.
+So, alas, a proper "dictionary definition" still eludes us. A type usage is by nature explicit, but still can be *elided* in certain cases. So if either it's explicit, or it *could've been* explicit, it's probably a type usage. Again, the examples below are what will help most.
 
 Type usages are easily confused with *class usages*, such as import statements; discussed later.
 
@@ -65,7 +65,7 @@ The type of a...
 * **supertype** in a class declaration (by default, `Object`)
 * **upper bound** in a type parameter declaration (by default, `Object`)
 * **thrown exception** (i.e., after `throws` in a signature)
-* "receiver parameter" (very rare)
+* "receiver parameter" (vanishingly rare)
 
 #### In implementation code (statements and expressions)
 
@@ -85,7 +85,7 @@ Footnote: Resource variables and pattern variables are considered local variable
 
 ### As type components
 
-Another kind of type usage is as a **type component** within some broader **compound type** (which in turn sits, directly or indirectly, in a type context).
+The other kind of type usage is as a **type component** within some broader **compound type** (which in turn sits, directly or indirectly, in a type context).
 
 | Kind of compound type | Example | Has these direct type components | Example |
 | --- | --- | --- | --- |
@@ -140,19 +140,18 @@ Yet again, this is tough to define precisely! We have only guidelines:
 
 ### Other `TYPE_USE` annotation targets
 
-If an annotation is marked with `@Target(TYPE_USE)`, Java permits attaching it to any kind of type usage listed above. But it also lets it be used on several other kinds of program elements that are *not* type usages:
+An annotation marked with `@Target(TYPE_USE)` can be attached to any kind of explicit type usage listed above. But, confusingly, it *also* automatically lets it be used in a few other places:
 
-* On a **class or type parameter** declaration. But this declaration doesn't use a type; it *defines* one. If JSpecify intends an annotation type to be usable in such locations, it will list them among its targets explicitly.
+* On a **class or type parameter** declaration. But this declaration doesn't use a type; it *defines* one.
 * On a **wildcard**. Not a type usage, however, the *bounds* of the wildcard (if any) are.
-* On a **constructor** declaration. At least this one is a *class usage*. But a constructor doesn't have a "return type"; that type gets assembled using type arguments determined at the caller's side (which, accordingly, *does* constitute a type usage).
+* On a **constructor** declaration. This one is, at least, a *class usage*. But a constructor doesn't have a "return type"; that type gets assembled using type arguments determined at the caller's side (which, accordingly, *does* constitute a type usage).
 
-Footnote: [JLS](https://docs.oracle.com/javase/specs/jls/se19/html/jls-4.html#jls-4.11) describes certain constructs as "denoting the use of a type", but neither explains what the phrase means nor uses it again. These are: unbounded wildcards, constructor declarations, and the `...` in a varargs parameter declaration. The first two are excluded above, and we address the third case differently, by considering *`<type>`* `...` to be an implicit type usage of *`<type>`* `[]`.
+While JSpecify type-use annotations *can* be placed in these locations, they are defined to have no meaning in that case. If an annotation is intended to go on a type parameter, for example, we would list `@Target(TYPE_PARAMETER)` explicitly, even though it is technically redundant.
+
+Footnote: [JLS](https://docs.oracle.com/javase/specs/jls/se19/html/jls-4.html#jls-4.11) describes certain constructs as "denoting the use of a type", but neither explains what the phrase means nor ever uses it again. These are: unbounded wildcards, constructor declarations, and the `...` in a varargs parameter declaration. This is irrelevant for our purposes: the first two are already excluded above, and we address the third case differently, by considering *`<type>`* `...` to be an implicit type usage of *`<type>`* `[]`.
 
 Footnote: one more location where type-use annotations have been permitted is [considered a bug](https://bugs.openjdk.org/browse/JDK-8295807).
 
 ---
 
 TODO re "three main kinds" near the top: _type members_ are post-substitution, and the types in their signatures seem like static types too. In `class StringList implements List<String> { @Override public NotAString get(int i) { ... } }`, the `NotAString` is checked against such a computed type (and fails). Does it constitute a type usage?? Other cases too?
-
-
-*Page content endorsed by: @kevinb9n (author),*
