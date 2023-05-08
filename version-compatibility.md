@@ -4,6 +4,8 @@ We don't know of any issues affecting Java 9 or higher. But...
 
 ## Issues with Java 8
 
+### Compile time
+
 If you compile with `javac` from JDK 8, and use `@NullMarked` on any methods or constructors, you may be affected by [this javac bug](https://bugs.openjdk.org/browse/JDK-8295314). It hasn't been fixed, and our attempts to work around it on our side haven't been fruitful.
 
 Your workarounds:
@@ -14,3 +16,7 @@ Your workarounds:
 * Continue to build with JDK 8 but switching to use the JDK 8-compatible javac9 codebase, as explained here TODO. (and TODO: does the `-Werror problem still apply?)
 
 TODO: Note that JDK 8 is more likely to have problems with type-use annotations in general ([example](https://github.com/google/auto/blob/91d5f32c6a749fde31085b99387028726321c2ee/value/src/test/java/com/google/auto/value/processor/AutoValueCompilationTest.java#L1458))
+
+### Runtime
+
+If you run with JDK 8 and use reflection on types that use type-use annotations like `@Nullable` and `@NonNull`, Java may throw exceptions. This is caused by [JDK-8152174](https://bugs.openjdk.org/browse/JDK-8152174), which is fixed under newer JDKs. (This problem exists with any type-use annotations; it's not specific to JSpecify annotations.)
