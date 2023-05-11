@@ -1,3 +1,5 @@
+This page discusses the differences between two kinds of analysis performed by analysis tools, and some of the consequences for each kind.
+
 ## Background terminology
 
 The code that an analyzer or compiler is looking for findings *in* is called the "code under analysis" ("CUA"). Any other code that is not being analyzed itself, but from which information might be drawn to *aid* in processing the CUA, is called "dependency code".

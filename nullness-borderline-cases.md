@@ -181,5 +181,3 @@ Should you make this accepted type:
 Again, we can't pronounce one answer as always better than the other. But hopefully understanding these consequences will help you make your decision.
 
 ## TODO: the "everything is projected" case
-
-*Page content endorsed by: @kevinb9n (author),*

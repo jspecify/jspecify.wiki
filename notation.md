@@ -60,4 +60,3 @@ Augmented types can instead be indicated in prose using a shorthand, combining a
 For a parameterized type, the suffix appears immediately after the class name (`Foo!<Bar?>`) rather than after the entire type (`Foo<Bar?>!`). (This improves readability, and makes more sense the more you think about it.)
 
 Array notation follows the same principles, but can be a little surprising since we write array types "little-endian". Compare: the type of a nullable list containing non-null lists, in turn containing strings of unspecified nullness, would be written `List?<List!<String*>>`. But to do the same thing using arrays instead of lists gives us `String*[]![]?`. These look quite different, but in both cases, the component types appear as substrings of the full type (goal #4).
-

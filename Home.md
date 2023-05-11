@@ -44,4 +44,3 @@ Except for:
 ## Future
 
 [Long-term roadmap](https://github.com/jspecify/jspecify/wiki/long-term-roadmap)
-

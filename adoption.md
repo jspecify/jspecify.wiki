@@ -45,4 +45,3 @@ There's no rush, unless you're willing and able to test out our [reference check
 The main thing standing between us and 1.0 — by far — is collecting quality real-world feedback from the community. And while feedback of the sort "I thought about this, and here's what I think" is perfectly acceptable, "I *tried* this, and this is what happened" is far more helpful.
 
 So, the more of you who are willing to take the small risks described, the sooner 1.0 will be here.
-

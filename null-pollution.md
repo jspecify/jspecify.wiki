@@ -1,4 +1,4 @@
-## What is null pollution?
+What is null pollution?
 
 When an expression JSpecify defines to have a non-nullable type evaluates to null anyway, **null pollution** has occurred somewhere in the application. This is largely analogous to the [“heap pollution”](https://docs.oracle.com/javase/tutorial/java/generics/nonReifiableVarargsType.html#heap_pollution) risk introduced by generics in Java 5. (Neither actually relates to the heap *per se*.)
 

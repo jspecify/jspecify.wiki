@@ -1,4 +1,4 @@
-## Editing docs / web site content
+Editing docs / web site content:
 
 See [docs/README](../blob/main/docs/README.md).
 

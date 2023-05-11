@@ -1,4 +1,4 @@
-These are ordered (roughly) conceptually rather than lexically. You should reasonably be able to read it from top to bottom if that's your thing.
+The following are ordered (roughly) conceptually rather than lexically. You should reasonably be able to read it from top to bottom if that's your thing.
 
 [null]: #null
 <a name="null">
