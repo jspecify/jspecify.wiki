@@ -40,7 +40,7 @@ However, this same problem probably exists no matter which actual JAR of annotat
 
 ## Why adopt now at all, then?
 
-There's no rush, unless you're willing and able to test out our [reference checker](http://github.com/jspecify/nullness-checker-for-checker-framework). If you change to our annotations and semantics on a branch, it should be a relatively easy branch to maintain.
+There's no rush, unless you're willing and able to test out our [reference checker](http://github.com/jspecify/jspecify-reference-checker). If you change to our annotations and semantics on a branch, it should be a relatively easy branch to maintain.
 
 The main thing standing between us and 1.0 — by far — is collecting quality real-world feedback from the community. And while feedback of the sort "I thought about this, and here's what I think" is perfectly acceptable, "I *tried* this, and this is what happened" is far more helpful.
 
