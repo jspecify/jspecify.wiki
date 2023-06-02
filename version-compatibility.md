@@ -19,4 +19,4 @@ TODO: Note that JDK 8 is more likely to have problems with type-use annotations 
 
 ### Runtime
 
-If you run with JDK 8 and use reflection on types that use type-use annotations like `@Nullable` and `@NonNull`, Java may throw exceptions. This is caused by [JDK-8152174](https://bugs.openjdk.org/browse/JDK-8152174), which is fixed under newer JDKs. (This problem exists with any type-use annotations; it's not specific to JSpecify annotations.)
+If you run with JDK 8, do _not_ put the JSpecify annotations on your classpath, and use reflection on types that use type-use annotations like `@Nullable` and `@NonNull`, Java may throw exceptions. This is caused by [JDK-8152174](https://bugs.openjdk.org/browse/JDK-8152174), which is fixed under newer JDKs. (This problem exists with any type-use annotations; it's not specific to JSpecify annotations.)
