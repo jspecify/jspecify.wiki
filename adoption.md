@@ -37,7 +37,7 @@ The previous section of this page applies as well.
 
 JSpecify 0.3 finalized the package name, `org.jspecify.annotations`. You need to use Kotlin 1.8.20 or later for it to recognize the new location.
 
-When Kotlin detects nullness mismatches as a result of JSpecify annotations, it currently produces only _warnings_. For some other kinds of annotations, it produces _errors_. You might consider warnings to be better than errors or worse than errors. For example, warnings can be good for a library that is just becoming annotated; errors can be good for a library that has already been annotated.
+When Kotlin detects nullness mismatches as a result of JSpecify annotations, it currently produces only _warnings_ by default. For some other kinds of annotations, it produces _errors_. You might consider warnings to be better than errors or worse than errors. For example, warnings can be good for a library that is just becoming annotated; errors can be good for a library that has already been annotated. (Users can always configure Kotlin's behavior through the [`-Xjspecify-annotations=strict`](https://kotlinlang.org/docs/whatsnew1520.html#support-for-jspecify-nullness-annotations) flag.)
 
 Kotlin doesn't recognize `@NonNull` or `@NullUnmarked` yet.
 
