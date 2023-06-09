@@ -2,11 +2,11 @@ Should you adopt JSpecify annotations?
 
 ## Short answer
 
-The risks are small, but depending on your circumstances it might be premature.
+The risks of adopting our annotations JAR are small, but depending on your circumstances it might be premature.
 
 ## How frozen is your JAR?
 
-As of JSpecify 0.3, it's now *extremely unlikely* there will be any compilation-breaking change to the four annotation interfaces. We're not moving, renaming, or removing anything anymore. So once your tools recognize them at all, then switching probably couldn't hurt much.
+As of JSpecify 0.3, it's now *extremely unlikely* there will be any compilation-breaking change to the four annotation interfaces (exception noted next). We're not moving, renaming, or removing anything anymore. So once your tools recognize them at all, then switching probably couldn't hurt much.
 
 There is one very minor exception: it is possible `@Target(METHOD)` could be removed from `@NullMarked` and `@NullUnmarked`. Of course, you would be immune to that change if you simply avoid using them on methods. But even if you do, the trouble this causes should be minimal.
 
@@ -14,7 +14,7 @@ There is one very minor exception: it is possible `@Target(METHOD)` could be rem
 
 The _specification_ is still evolving, at the edge cases. This means that _if_ you used a 100% spec-conformant tool as you annotated your large codebase, then a future spec change might mean that in a few cases you had to go back and remove a `@Nullable` here or add a `@NonNull` there. Any change this would force on you would be unlikely to be both far-reaching and unautomatable. We're not going to suddenly decide that nullable means non-null.
 
-For a while though, your tools are evolving toward greater spec conformance as well, and you'd have to roll with those changes. This part is no different or worse than if you were using other annotations. The fact that the spec will be a slightly-moving-target shouldn't actually make that much difference to you for a while.
+But the 100% conformant tool just surmised doesn't exist yet anyway. Your tools are evolving toward greater spec conformance, and you'd have to roll with those changes. But this part is no different or worse than if you were using other annotations. The spec is a moving target, but probably to a lesser degree than your tools are moving toward that target.
 
 ## Should my *internal* (non-public) codebase adopt these annotations now?
 
