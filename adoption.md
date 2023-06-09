@@ -2,33 +2,42 @@ Should you adopt JSpecify annotations?
 
 ## Short answer
 
-One day the short answer will be "yes, go for it!" But for now, the short answer is "you have to read the long answer".
+The risks are small, but depending on your circumstances it might be premature.
+
+## How frozen is your JAR?
+
+As of JSpecify 0.3, it's now *extremely unlikely* there will be any compilation-breaking change to the four annotation interfaces. We're not moving, renaming, or removing anything anymore. So once your tools recognize them at all, then switching probably couldn't hurt much.
+
+There is one very minor exception: it is possible `@Target(METHOD)` could be removed from `@NullMarked` and `@NullUnmarked`. Of course, you would be immune to that change if you simply avoid using them on methods. But even if you do, the trouble this causes should be minimal.
+
+## Why is it only "0.3"?
+
+The _specification_ is still evolving, at the edge cases. This means that _if_ you used a 100% spec-conformant tool as you annotated your large codebase, then a future spec change might mean that in a few cases you had to go back and remove a `@Nullable` here or add a `@NonNull` there. Any change this would force on you would be unlikely to be both far-reaching and unautomatable. We're not going to suddenly decide that nullable means non-null.
+
+For a while though, your tools are evolving toward greater spec conformance as well, and you'd have to roll with those changes. This part is no different or worse than if you were using other annotations. The fact that the spec will be a slightly-moving-target shouldn't actually make that much difference to you for a while.
 
 ## Should my *internal* (non-public) codebase adopt these annotations now?
 
 (If your library has Kotlin clients, see the Kotlin section below instead.)
 
-As of JSpecify 0.3, it's now *extremely unlikely* there will be any compilation-breaking change to the four annotation interfaces. We're not moving, renaming, or removing anything anymore. So once your tools recognize them at all, then switching probably couldn't hurt much.
-
-True, your developers who click through to our Javadoc will see specific claims that their tools probably don't *fully* support yet. But the previous annotation docs don't go into that much detail at all, and the details in ours might help more than harm anyway.
+I think the worst that can be said about this is that your developers who click through to our Javadoc might see specific claims that their tools probably don't *fully* support yet. But the previous annotation docs don't go into that much detail at all, and the details in ours might help more than harm anyway.
 
 ## Should my *library* adopt these annotations now?
 
 (If your library has Kotlin clients, see the Kotlin section below instead.)
 
-Here, a "library" means any API with dependents (clients) you can't just fix yourself. This could be an internal API with a few too many users, or a publicly released API with basically any users at all.
+Here, a "library" means any API with dependents (clients) you can't just fix yourself. This could be an internal API with a few too many users, or a publicly released API with any nontrivial number of users at all.
 
-Of course, it matters whether you have users who care a lot about nullness analysis (for example, have set their builds to break upon nullness conflicts). Not everyone does yet. But if so, those users will need to be using tools that at least *recognize* our annotations, or can be configured to do so.
+Your users who "care a lot" about nullness already (e.g. have their builds actually break on nullness findings) can be affected.
+If you're already using a different annotations artifact, it would be fine to wait a bit before switching, while those tools catch up. If you're not, it probably doesn't hurt to start with JSpecify from the beginning; some users might just not get the value from it *immediately*.
 
 The previous section of this page applies as well.
 
 ## What's the Kotlin situation?
 
-JetBrains was a founding member of our group, and Kotlin has had some JSpecify support for a while. Kotlin could can call annotated Java code without getting the dreaded "platform types" back.
+JSpecify 0.3 finalized the package name, `org.jspecify.annotations`. You need to use Kotlin 1.8.20 or later for it to recognize the new location.
 
-Unforunately, we finalized our package name in version 0.3, and you need Kotlin 1.8.20 or higher to recognize the new location. If you need to work with an earlier Kotlin, use our old package location `org.jspecify.nullness`. That won't stop working in the foreseeable future.
-
-There are a few incompatibilities to be addressed, but it should work.
+Kotlin doesn't recognize `@NonNull` or `@NullUnmarked` yet.
 
 ## Is this safe, when your specification will keep shifting from now until 1.0?
 
@@ -40,8 +49,8 @@ However, this same problem probably exists no matter which actual JAR of annotat
 
 ## Why adopt now at all, then?
 
-There's no rush, unless you're willing and able to test out our [reference checker](http://github.com/jspecify/jspecify-reference-checker). If you change to our annotations and semantics on a branch, it should be a relatively easy branch to maintain.
+There's no specific rush, of course.
 
-The main thing standing between us and 1.0 — by far — is collecting quality real-world feedback from the community. And while feedback of the sort "I thought about this, and here's what I think" is perfectly acceptable, "I *tried* this, and this is what happened" is far more helpful.
+But the main thing standing between us and 1.0 — by far — is collecting quality real-world feedback from the community. And while feedback of the sort "I thought about this, and here's what I think" is acceptable, "I *tried* this, and this is what happened" is far more helpful. For that purpose please use our [reference checker](http://github.com/jspecify/jspecify-reference-checker) for now.
 
-So, the more of you who are willing to take the small risks described, the sooner 1.0 will be here.
+So, the more of you who are willing to take the small risks described, the sooner 1.0 will be here!
