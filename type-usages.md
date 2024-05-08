@@ -105,7 +105,7 @@ Footnote: we're glossing over intersection types, which are complicated, and non
 
 Every type, thereby, has a built-in tree structure.
 
-<a name="root-type">
+<a name="root-type"></a>
 
 We use the term **root type** to refer to the "entire" type that sits directly in a type context, not serving as a type component of any type other than itself. For example, in `public List<String[]> foo();`, type usages of `String` and `String[]` are present, but only `List<String[]>` itself is the root type.
 
