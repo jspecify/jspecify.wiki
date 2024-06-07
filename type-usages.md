@@ -1,52 +1,16 @@
-This page describes type usages in the manner adopted by the JSpecify project. It's largely based on [Java Language Specification 4.11](https://docs.oracle.com/javase/specs/jls/se19/html/jls-4.html#jls-4.11), but there are a few intentional discrepancies.
+This page describes type usages in the manner adopted by the JSpecify project. It's largely based on [Java Language Specification 4.11](https://docs.oracle.com/javase/specs/jls/se22/html/jls-4.html#jls-4.11), but there are a few intentional discrepancies.
 
 ## The short answer
 
-You never actually see *types* themselves in code, only their usages. (Well,and the *classes* that define those types.)
+In Java code, a **type usage** happens wherever some type is being indicated. Common examples: in a variable declaration, return type, supertype listed in a class signature, cast expression, etc. (A complete list is below.)
 
-Informally, a **type usage** is the appearance of a Java type as a variable type, return type, type argument, supertype after `extends`, the type in an `instanceof` or cast expression... *etc.*
+In `var s = "";` and in `class Foo {}` we have *implicit* type usages of `String` and `Object`. Whether we care about including implicit type usages as "real" type usages depends on the context.
 
-As definitions go, this is awfully informal. But type usages are simply *easier* to understand by example. And we'll get to those soon. But first:
-
-<a name="static-type">
-
-## Static types
-
-Wherever a program uses a **value** (like `42`, or a reference to the object `"foo"`) in some way, there is always a known **static type**. This static type serves to constrain which values are acceptable. It might be **explicit** in the source code, or **implicit** and determined by the compiler, but either way it is deterministic at compile time.
-
-No value will "get through" that point in the code unless it conforms to that static type (setting aside [heap pollution](https://docs.oracle.com/javase/tutorial/java/generics/nonReifiableVarargsType.html#heap_pollution)). In most cases the static type performs this gatekeeping role directly; in other cases (like a class declaration specifying a superclass) it supports the same purpose more indirectly.
-
-Static types come in three main kinds:
-
-1. the *implicit* type of each non-void expression
-2. the *implicit* expected-type of each expression *context* (anything that *contains* an expression)
-3. **type usages** (*usually* explicit)
-
-In this example:
-
-```java
-@Override Boolean test(Collection<?> c) { return c.size() == 0; }
-```
-
-All three kinds can be seen (respectively):
-
-1. the type of the expression `c.size() == 0` (`boolean`)
-2. the type the `return` statement expects for its argument (`Boolean`)
-3. the return type in the method declaration (`Boolean`)
-
-The point of this page is to answer: what is kind 3?
-
-## Type usages
-
-Since the static type of an expression or expression-context is always implicit, it's tempting to say that a type usage is any _explicit_ appearance of static type in code. And that's approximately right! However, type usages can still be implicit: in `var s = "";` and in `class Foo {}` we have type usages of `String` and `Object`, even though `String s` and `extends Object` don't appear explicitly.
-
-So, alas, a proper "dictionary definition" still eludes us. A type usage is by nature explicit, but still can be *elided* in certain cases. So if either it's explicit, or it *could've been* explicit, it's probably a type usage. Again, the examples below are what will help most.
-
-Type usages are easily confused with *class usages*, such as import statements; discussed later.
+Each expression has a static type, computed by the compiler; as does each expression context. In some useful senses these are also "usages" of the type, but they are *not* considered "type usages".
 
 ## Kinds of type usages
 
-A type usage appears either directly in a *type context* (like a particular method's return type), or as a *type component* of some other type (which itself sits at some depth within a type context).
+A type usage always appears in a *type context*, either directly or as a *type component* of some other type expression.
 
 <a name="type-context">
 
@@ -60,16 +24,15 @@ The type of a...
 
 * **field** declaration (for an enum constant, this is implicit)
 * **method return type** (if it has one)
-* **parameter** of a method or constructor (treating `...` as `[]`)
-* **record component** (since it serves as all of the above at once)
+* **parameter** of a method or constructor (treating `...` as `[]`; including a "receiver parameter" (rare))
 * **supertype** in a class declaration (by default, `Object`)
 * **upper bound** in a type parameter declaration (by default, `Object`)
 * **thrown exception** (i.e., after `throws` in a signature)
-* "receiver parameter" (vanishingly rare)
+* **record component** (since it serves as all of the above at once)
 
 #### In implementation code (statements and expressions)
 
-**Implementation code** is the contents of a method body, constructor body, or initializer. Local classes are excluded, except the parts that themselves meet this definition, excluding *their* local classes... you get the idea. Implementation code is made up of statements and expressions, and all statements and expressions appear within implementation code.
+**Implementation code** is the contents of a method body, constructor body, or initializer, excluding local classes *within* them (except the parts that themselves meet this definition!).
 
 The type...
 
@@ -79,7 +42,7 @@ The type...
 * of a **type argument** supplied to a generic method invocation or class instance creation expression (e.g., in `Lists.<String>of()`), including via member reference
 * in an **unbound method reference** to an instance method (e.g. the `String` in `String::toUpperCase`)
 
-Footnote: Resource variables and pattern variables are considered local variables.
+Footnote: Resource variables and pattern variables are considered local variables, here.
 
 <a name="type-component">
 
@@ -128,15 +91,15 @@ These are not type usages, and can't bear type-use annotations. (Just imagine if
 
 #### Distinguishing type usages from class usages
 
-Yet again, this is tough to define precisely! We have only guidelines:
+Guidelines:
 
-| If... | it's probably... | but there are exceptions |
-| --- | --- | --- |
-| a compound type is allowed | a type usage | `String[].class` has only a class usage |
-| a compound type is not allowed | a class usage | a thrown or caught exception type is a type usage |
-| a non-instantiable class would be unexpected | a type usage | a qualified `.this`/`.super` is a class usage |
-| a non-instantiable class makes sense | a class usage | (unknown) |
-| a primitive type is allowed | a type usage | `int.class` is sort of a class usage |
+* If a compound or primitive type might make sense here, it's probably a type usage.
+* If a non-instantiable class might make sense here, it's probably a class usage.
+* If what you're saying implicitly applies to subclasses/subtypes too, it's probably a type usage.
+
+### Note on grammar
+
+Grammatically speaking, we use a "type expression" to indicate a type; the JLS calls this an `UnannType`. When talking about a type usage, we also take into account any type-use annotations which may have preceded that, as well as C-style array syntax which might appear later.
 
 ### Other `TYPE_USE` annotation targets
 
