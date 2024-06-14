@@ -3,9 +3,9 @@ The following are ordered (roughly) conceptually rather than lexically. You shou
 [null]: #null
 <a name="null">
 
-  **`null`**: _(noun)_ the special [value] represented by the `null` literal. Typically called "the null reference", even though it really represents the *lack* of a [reference]. When used as a noun, it conventionally appears in code font.
+  **`null`**: _(noun)_ the special [value] represented by the `null` literal. Sometimes called "the null reference", but truly represents the *lack* of a [reference]. When used as a noun, it conventionally appears in code font.
 
-  a **null** expression: _(adj.)_ one that evaluates to `null`. For this usage, code font is unnecessary. An example containing both forms: "A method that doesn't accept null arguments typically throws an exception if you pass `null` anyway."
+  a **null** expression: _(adj.)_ one that evaluates to `null`. An example containing both forms: "A method that doesn't accept null arguments typically throws an exception if you pass `null` anyway."
 
 [nullness analyzer]: #nullness-analyzer
 [analyzer]: #nullness-analyzer
@@ -42,9 +42,9 @@ The following are ordered (roughly) conceptually rather than lexically. You shou
 <a name="null-producing">
 <a name="null-consuming">
 
-  a **null-producing** augmented type: a type that is treated as including `null` when used as a [from-type]: its nullness is either [nullable](#nullable-type), or [parametric] with a null-producing upper bound. Antonym: **non-null-producing**.
+  a **null-producing** augmented type: a type that is treated as including `null` when used as a [from-type]: its nullness is either [nullable](#nullable-type), or [parametric] with a null-producing upper bound.
 
-  a **null-consuming** augmented type: a type that is treated as including `null` *when* used as a [to-type]: its nullness is either [nullable](#nullable-type) or [unspecified]. Antonym: **non-null-consuming** (in the sense of "not null-consuming", not "consumes non-null").
+  a **null-consuming** augmented type: a type that is treated as including `null` *when* used as a [to-type]: its nullness is either [nullable](#nullable-type) or [unspecified].
 
   Summary:
 
@@ -65,7 +65,7 @@ The following are ordered (roughly) conceptually rather than lexically. You shou
 [non-null expression context]: #nullable-expression-context
 <a name="nullable-expression-context">
 
-  a **nullable** expression context: an [expression context] whose expected type is [null-consuming]. Only a nullable expression context can safely hold a nullable expression. Antonym: **non-null** expression context.
+  a **nullable** expression context: an expression context whose expected type is [null-consuming]. Only a nullable expression context can safely hold a nullable expression.
 
 [more nullable]: #more-nullable
 [less nullable]: #less-nullable
@@ -144,7 +144,7 @@ The following are ordered (roughly) conceptually rather than lexically. You shou
 
   a **type projection** or **projected type**: either a nullable projection or non-null projection, explained below. In both cases, projection is idempotent: it does not matter whether the [type argument] to `T` _already_ included `null`. These have no precedent in the realm of [base types].
 
-  the **nullable projection** of a [type variable] `T`: a type including all the values of `T` *and* the special value `null` ("T union null"). It doesn't matter whether `T` already included `null` or not. (For consistency we _can_ equally well view `@Nullable String` as the nullable projection of `String`; we just usually don't need to.)
+  the **nullable projection** of a [type variable] `T`: a type including all the values of `T` *and* the special value `null` ("T union null"). It doesn't matter whether `T` already included `null` or not. (For consistency we _can_ equally well view `@Nullable String` as the "nullable projection" of `String`; it's just not necessary to.)
 
   **Non-null projection** of a [type variable] `T`: a type including all the values of type `T` _except_ `null` ("T minus null"). It doesn't matter whether `T` already included `null` or not.
 
