@@ -159,14 +159,10 @@ The following are ordered (roughly) conceptually rather than lexically. You shou
 [static type]: type-usages#static-type
 [type components]: type-usages#type-component
 
-[expression]: java-glossary#expression
-[expression context]: java-glossary#expression-context
-[from-type]: java-glossary#from-type
-[to-type]: java-glossary#to-type
-[type parameter]: java-glossary#type-parameter
-[type argument]: java-glossary#type-argument
-[type variable]: java-glossary#type-variable
-[value]: java-glossary#value
-[reference]: java-glossary#reference
-[include]: java-glossary#include
-[exclude]: java-glossary#exclude
+[expression]: https://docs.google.com/document/d/1nbTnJ0-HubLnQPKSjK5CDZyoe6Al64vdlkoJxaYX9XY/preview?resourcekey=0-ADjPZnp8LN3dRX_ptjlagw&tab=t.0#bookmark=kix.2r97mw74ac6r
+[from-type]: https://docs.google.com/document/d/1nbTnJ0-HubLnQPKSjK5CDZyoe6Al64vdlkoJxaYX9XY/preview?resourcekey=0-ADjPZnp8LN3dRX_ptjlagw&tab=t.0#bookmark=id.j0idlshiyerk
+[to-type]: https://docs.google.com/document/d/1nbTnJ0-HubLnQPKSjK5CDZyoe6Al64vdlkoJxaYX9XY/preview?resourcekey=0-ADjPZnp8LN3dRX_ptjlagw&tab=t.0#bookmark=id.j0idlshiyerk
+[type argument]: https://docs.google.com/document/d/1nbTnJ0-HubLnQPKSjK5CDZyoe6Al64vdlkoJxaYX9XY/preview?resourcekey=0-ADjPZnp8LN3dRX_ptjlagw&tab=t.0#bookmark=kix.mx58z73yvlar
+[type variable]: https://docs.google.com/document/d/1nbTnJ0-HubLnQPKSjK5CDZyoe6Al64vdlkoJxaYX9XY/preview?resourcekey=0-ADjPZnp8LN3dRX_ptjlagw&tab=t.0#bookmark=id.uxek2gfsybvo
+[value]: https://docs.google.com/document/d/1nbTnJ0-HubLnQPKSjK5CDZyoe6Al64vdlkoJxaYX9XY/preview?resourcekey=0-ADjPZnp8LN3dRX_ptjlagw&tab=t.0#bookmark=id.cooan0c91qr5
+[reference]: https://docs.google.com/document/d/1nbTnJ0-HubLnQPKSjK5CDZyoe6Al64vdlkoJxaYX9XY/preview?resourcekey=0-ADjPZnp8LN3dRX_ptjlagw&tab=t.0#bookmark=id.ie2i1wb03g8u
