@@ -40,20 +40,24 @@ The questions are as follows:
    * `Optional.ofNullable(nullableString)` accepts `String?` and returns `Optional!<String!>`
 
 1. Does a given expression represent a dereference of a nullable expression in [some or all worlds](https://jspecify.dev/docs/spec#multiple-worlds), as derived from the null-augmented type of its reference, based only on JSpecify annotations on those symbols or surrounding scopes?  
-   * The call to `hashCode()` in `map.get(key).hashCode()`
+   * The call to `hashCode()` in `map.get(key).hashCode()` is a dereference of a nullable expression in all worlds (as `Map.get()` is [annotated to return `@Nullable`](https://github.com/jspecify/jdk/blob/b7435cff373c527aad82a062c5605f6f9c1bb0de/src/java.base/share/classes/java/util/Map.java#L255))
+   * The call to `hashCode()` in `returnsUnspecified().hashCode()` is a dereference of a nullable expression in some world (if `returnsUnspecified()` returns `null`)
 
 1. Is a given expression or type argument not a [nullness subtype](https://jspecify.dev/docs/spec#nullness-subtyping) of its context in some or all worlds, as derived from the null-augmented types of their referenced symbols, based only on JSpecify annotations on those symbols or surrounding scopes?  
-   * `acceptsNonNull(returnsUnspecified())`
+   * `acceptsNonNull(returnsUnspecified())`: the argument `returnsUnspecified` is not a nullness subtype for `acceptsNonNull` in some world (if `returnsUnspecified()` returns `null`)
+   * `acceptsNonNull(returnsNullable())`: the argument `returnsNullable` is not a nullness subtype for `acceptsNonNull` in all worlds
 
 1. Is a given parameter’s type a proper nullness subtype of the corresponding parameter of the overridden method (nullness-covariant) in some or all worlds?  
-   * `foo(@Nullable String)` overrides `foo(@NonNull String)`
+   * `foo(@NonNull String)` overrides `foo(@Nullable String)`: the parameter of `foo` in the overriding method is a nullness subtype in all worlds
 
 1. Is a given parameter’s type a proper nullness supertype of the corresponding parameter of the overridden method (nullness-contravariant) in some or all worlds?  
-   * `bar(@NonNull String)` overrides `bar(@Nullable String)`
+   * `bar(@Nullable String)` overrides `bar(@NonNull String)`: the parameter of `bar` in the overriding method is a nullness supertype in all worlds
 
 1. Is a given method’s return type a proper nullness subtype of the return type of the overridden method (nullness-covariant) in some or all worlds?
+   * `@NonNull String foo()` overrides `@Nullable String foo()`: the return type of `foo` in the overriding method is a nullness subtype in all worlds
 
 1. Is a given method’s return type a proper nullness supertype of the return type of the overridden method (nullness-contravariant) in some or all worlds?
+   * `@Nullable String bar()` overrides `@NonNull String bar()`: the return type of `bar` in the overriding method is a nullness supertype in all worlds
 
 1. \[More questions TBD\]
 
