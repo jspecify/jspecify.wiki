@@ -16,7 +16,7 @@ A type usage always appears in a *type context*, either directly or as a *type c
 
 ### In a type context
 
-Just as an "expression context" is a "slot" that an expression fills in, a **type context** is a place where a type usage can appear. Anything that sits in a type context is a type usage. We'll now list all the kinds of type contexts (as of Java 19).
+Just as an "expression context" is a "slot" that an expression fills in, a **type context** is a place where a type usage can appear. Generally, anything that sits in a type context is a type usage. We'll now list all the kinds of type contexts (as of Java 22).
 
 #### In signatures
 
@@ -25,16 +25,15 @@ The type of a...
 * **field** declaration (for an enum constant, this is implicit)
 * **method return type** (if it has one)
 * **parameter** of a method or constructor (treating `...` the same as `[]`)
-* **supertype** in a class declaration (by default, `Object`)
-* **upper bound** in a type parameter declaration (by default, `Object`)
-* **thrown exception** (i.e., after `throws` in a signature)
-* **record component** (since it serves as all of the above at once)
+* **record component** (since it serves as all three of the above at once)
+* **supertype** in a class or type parameter declaration (by default, `Object`)
+* **thrown exception** (after `throws` in a signature)
 
 #### In statements and expressions
 
 The type...
 
-* of a **variable** declaration (local variable, exception parameter, or lambda expression parameter)
+* of a **variable** declaration (local variable, exception parameter, or lambda expression parameter; if a type is given)
 * in a **cast** or **`instanceof`** expression
 * after **`new`** or before `::new` (class or array type to instantiate, or supertype for an anonymous class)
 * of a **type argument** supplied to a generic method invocation or class instance creation expression (e.g., in `Lists.<String>of()`), including via member reference
@@ -44,7 +43,7 @@ Footnote: Resource variables and pattern variables are considered local variable
 
 <a name="type-component">
 
-### As type components
+### As a type component
 
 The other kind of type usage is as a **type component** within some broader **compound type** (which in turn sits, directly or indirectly, in a type context).
 
@@ -56,7 +55,7 @@ The other kind of type usage is as a **type component** within some broader **co
 
 A type *contains* another type if it has that type as one of its type components.
 
-Every type also contains **itself**. So, technically *every* type usage is of a type component.
+Every type contains **itself**. So, technically *every* type usage is of a type component.
 
 A type component is always a *complete* type: the components of `String[]` are not `String` and `[]`; they are `String` and `String[]`. Likewise, the inner type `Foo<Bar>.Qux` contains `Bar`, `Foo<Bar>`, and `Foo<Bar>.Qux`; `Qux` by itself is not a valid type and so is not among them.
 
@@ -103,10 +102,10 @@ In the language grammar we write a "type expression" to indicate a type; the JLS
 
 An annotation marked with `@Target(TYPE_USE)` can be attached to any kind of explicit type usage listed above. But, confusingly, it *also* automatically lets it be used in a few other places:
 
-* On a **class or type parameter** declaration. But this declaration doesn't use a type; it *defines* one.
+* On a **class or type parameter** declaration. This declaration doesn't use a type; it *defines* one.
 * On a **wildcard**. Not a type usage, however, the *bounds* of the wildcard (if any) are.
 * On a **constructor** declaration. This one is, at least, a *class usage*. But a constructor doesn't have a "return type"; that type gets assembled using type arguments determined at the caller's side (which, accordingly, *does* constitute a type usage).
 
-While JSpecify type-use annotations *can* be placed in these locations, they are defined to have no meaning in that case.
+While Java will permit JSpecify type-use annotations in these locations, they are defined to have no meaning in that case.
 
 Footnote: [JLS](https://docs.oracle.com/javase/specs/jls/se19/html/jls-4.html#jls-4.11) describes certain constructs as "denoting the use of a type", but neither explains what the phrase means nor ever uses it again. These are: unbounded wildcards, constructor declarations, and the `...` in a varargs parameter declaration. This is irrelevant for our purposes: the first two are already excluded above, and we address the third case differently, by considering *`<type>`* `...` to be an implicit type usage of *`<type>`* `[]`.
