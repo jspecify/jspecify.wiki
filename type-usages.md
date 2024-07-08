@@ -18,7 +18,7 @@ A type usage always appears in a *type context*, either directly or as a *type c
 
 Just as an "expression context" is a "slot" that an expression fills in, a **type context** is a place where a type usage can appear. Generally, anything that sits in a type context is a type usage. We'll now list all the kinds of type contexts (as of Java 22).
 
-#### In signatures
+#### In API elements
 
 The type of a...
 
