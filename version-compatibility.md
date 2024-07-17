@@ -33,3 +33,7 @@ You may see "warning: unknown enum constant ElementType.MODULE." This can happen
 If you're using Error Prone, you'll probably want to upgrade.
 
 If you use `@NullMarked` in your own code, we don't know of ways to eliminate the warning until you can upgrade your runtime past Java 8 and thus remove `--release 8`. You can at least avoid setting `-Werror`, which promotes that warning to a build error.
+
+## Issues with javac before version 22
+
+The JSpecify annotations, like some other artifacts of nullness annotations (e.g., the Checker Framework, Eclipse), are _type-use_ annotations. This enables them to be used in more locations, such as on the type argument in `Future<@Nullable String>`. Unfortunately, javac had a bug that prevented type-use annotations from being seen by whole-program annotation processors, such as Dagger. If you use one of these, you'll need to upgrade to JDK 22 in order to use any type-use annotations with it.
