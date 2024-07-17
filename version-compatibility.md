@@ -22,3 +22,14 @@ TODO: Note that JDK 8 is more likely to have problems with type-use annotations 
 ### Runtime
 
 If you run with JDK 8, do _not_ put the JSpecify annotations on your classpath, and use reflection on types that use type-use annotations like `@Nullable` and `@NonNull`, Java may throw exceptions. This is caused by [JDK-8152174](https://bugs.openjdk.org/browse/JDK-8152174), which is fixed under newer JDKs. (This problem exists with any type-use annotations; it's not specific to JSpecify annotations.)
+
+## Issues with newer versions of javac and `--release 8`
+
+You may see "warning: unknown enum constant ElementType.MODULE." This can happen...
+
+- if you use `@NullMarked` in your own code or...
+- if you use some Error Prone releases prior to 2.29.0 and even one of your _dependencies_ uses `@NullMarked`.
+
+If you're using Error Prone, you'll probably want to upgrade.
+
+If you use `@NullMarked` in your own code, we don't know of ways to eliminate the warning until you can upgrade your runtime past Java 8 and thus remove `--release 8`. You can at least avoid setting `-Werror`, which promotes that warning to a build error.
