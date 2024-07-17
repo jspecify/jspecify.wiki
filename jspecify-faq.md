@@ -4,7 +4,7 @@ Read the [Start Here](http://jspecify.org/docs/start-here) page first.
 
 ## Is now the time to adopt?
 
-Not necessarily, but maybe. Read our page on [adoption](adoption).
+See our page of [adoption recommendations](https://jspecify.dev/docs/whether).
 
 <a name="yet-another">
 
