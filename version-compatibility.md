@@ -1,6 +1,8 @@
 JSpecify supports any version of Java from 8 up (which is when type-use annotations made their debut).
 
-We don't know of any issues affecting Java 9 or higher. But...
+However, we recommend _building_ with as new a version of javac as you can. You can still ensure compatibility with versions as old as Java 8 by setting `--release`. (Setting `-target`/`targetCompatibility`, by contrast, does _not_ ensure compatibility.)
+
+We also recommend updating your runtime past Java 8 (not just for better JSpecify support but for performance improvements (e.g., compact strings) and more).
 
 ## Issues with Java 8
 
