@@ -180,4 +180,28 @@ Should you make this accepted type:
 
 Again, we can't pronounce one answer as always better than the other. But hopefully understanding these consequences will help you make your decision.
 
-## TODO: the "everything is projected" case
+## The "everything is projected" case
+
+Sometimes, it turns out that _every_ usage of a given type variable falls into one of two categories:
+
+- The usage is known to be nullable.
+- The usage is known to be non-null.
+
+That is, none of the usages have [parametric nullness](https://github.com/jspecify/jspecify/wiki/nullness-glossary#:~:text=a%20type%20with%20parametric%20nullness).
+
+One example of such a type variable can be found in `Optional`, whose methods could be annotated to use `@Nullable T` or `@NonNull T` in each case. For example:
+
+```java
+@NonNull T get();
+@Nullable T orElse(@Nullable T other);
+```
+
+For such cases, our current advice is to think of them as followed:
+
+There aren't "two different kinds" of Optionals, "those that might contain null" and "those that can't." As a result, we don't want it to be possible to have both an `Optional<String>` and an `Optional<@Nullable String>`: If that were possible, then you might find yourself with one of kind when an API requires the other. This is in contrast to types like `List`, where `List<String>` (can't put nulls in, won't get nulls out) and `List<@Nullable String>` (can put nulls in, might get nulls out) are useful to distinguish.
+
+To accomplish that, we'd annotate `Optional` as having a _non-null_ type parameter: `@NullMarked public class Optional<T>`.
+
+This approach sometimes requires users to write `Optional<@NonNull V>` (a ["non-null projection"](https://jspecify.dev/docs/api/org/jspecify/annotations/NonNull.html#projection)) when using a type parameter `V` that allows nullable types.
+
+Other classes that we'd expect to annotate similarly to `Optional` are `Class` (and similar types like `TypeToken`) and `WeakReference` (and the other `*Reference` classes).
