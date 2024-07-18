@@ -13,7 +13,7 @@ If you compile with `javac` from JDK 8, and use `@NullMarked` on any methods or 
 Your workarounds:
 
 * "Don't do that" (don't apply `@NullMarked` to methods or constructors; on the other hand, we think `@NullUnmarked` should be fine)
-* Of course, if upgrading to JDK 9 is possible, that would fix it. You can still build with `--release 8` so that you can still *run* on Java 8. There are [sometimes issues](https://github.com/google/guava/issues/3990) with doing this.
+* Of course, if upgrading to a newer JDK is possible, that would fix it. You can still build with `--release 8` so that you can still *run* on Java 8. (There are sometimes reasons that getting a build to work with `--release` can be challenging ([example](https://github.com/google/guava/issues/3990)), but it's usually trivial, and if it builds without error, it's safe.)
 * IF the linked bug is ever fixed, upgrade to a new enough `javac` patch release. You still won't be able to use the `-Werror` option.
 * Continue to build with JDK 8 but switching to use the JDK 8-compatible javac9 codebase, as explained here TODO. (and TODO: does the `-Werror problem still apply?)
 
