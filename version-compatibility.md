@@ -43,3 +43,12 @@ If you use `@NullMarked` in your own code, we don't know of ways to eliminate th
 The JSpecify annotations, like some other artifacts of nullness annotations (e.g., the Checker Framework, Eclipse), are _type-use_ annotations. This enables them to be used in more locations, such as on the type argument in `Future<@Nullable String>`. Unfortunately, javac had a bug that prevented type-use annotations from being seen by whole-program annotation processors, such as Dagger. If you use one of these, you'll need to upgrade to JDK 22 in order to use any type-use annotations with it.
 
 For more information, see https://jspecify.dev/docs/whether#annotation-processors.
+
+## Very rough notes on selecting a JDK to build with
+
+In general, prefer to build with the newest version that you can, setting flags to tell it to maintain compatibility with the version you're actually targeting. One approach might be:
+
+- Build with the newest JDK, setting `--release` to the version you're targeting. If this works, you're done.
+- If that doesn't work, it might be because you're using internal JDK APIs from your target JDK version. (`--release` is incompatible with `--add-exports`.) To make your build support them, set `--system` to point to the _target_ JDK, and set `-source` and `-target` to the version of that target JDK.
+- If that doesn't work, it might be because you're using preview features. In that case, you'll probably need to build with the same version of the JDK that you're targeting. If it's possible to restrict your use of preview features to a small number of subprojects, then perhaps you can at least use that version only to build those subprojects.
+- Someday, the JDK will finally drop support for targeting Java 8. If that happens, and if you're still targeting Java 8, then you'll have to stick with whatever the newest version that supports targeting Java 8 is. (As of this writing, a recent preview version of JDK 24 still supports Java 8.)
