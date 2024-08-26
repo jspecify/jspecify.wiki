@@ -111,6 +111,7 @@ The following are ordered (roughly) conceptually rather than lexically. You shou
   * an exception parameter type in `catch (...)` (technically not, but best treated as such)
   * after `new` or before `::new`
   * in `instanceof` or a cast expression
+  * an outer type in an inner type expression
 
 [applicable]: #applicable
 [applicability]: #applicable
