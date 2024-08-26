@@ -19,8 +19,6 @@ Your workarounds:
 
 TODO: Note that JDK 8 is more likely to have problems with type-use annotations in general ([example](https://github.com/google/auto/blob/91d5f32c6a749fde31085b99387028726321c2ee/value/src/test/java/com/google/auto/value/processor/AutoValueCompilationTest.java#L1458))
 
-TODO: Also write about the [_warnings_ with `--release 8`](https://github.com/jspecify/jspecify/issues/302#issuecomment-2225976703).
-
 TODO: And write about [upgrading Error Prone](https://github.com/jspecify/jspecify/issues/302#issuecomment-2225976703) if necessary.
 
 ### Runtime
