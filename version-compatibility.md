@@ -36,7 +36,7 @@ You may see "warning: unknown enum constant ElementType.MODULE." This can happen
 
 If you're using Error Prone, you'll probably want to upgrade.
 
-If you use `@NullMarked` in your own code, we don't know of ways to eliminate the warning until you can upgrade your runtime past Java 8 and thus remove `--release 8`. You can at least avoid setting `-Werror`, which promotes that warning to a build error.
+If you use `@NullMarked` in your own code, we don't know of ways to eliminate the warning until you can upgrade your runtime past Java 8 and thus remove `--release 8`. You can at least avoid setting `-Werror`, which promotes that warning to a build error. (Some people may be interested in [some more complex ideas that we've floated](https://github.com/jspecify/jspecify/issues/302#issuecomment-2310546890).)
 
 ## Issues with javac before version 22
 
