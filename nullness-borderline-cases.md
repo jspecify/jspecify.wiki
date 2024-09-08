@@ -64,7 +64,7 @@ Therefore, the original code should be considered acceptable as it was. Of cours
 
 Sometimes called the `Map.get` case.
 
-TODO; for now see [issue 71](../issues/71).
+TODO; for now see [issue 71](https://github.com/jspecify/jspecify/issues/71).
 
 ## The `parseInt` case
 
