@@ -96,6 +96,7 @@ Guidelines:
 
 * If a compound or primitive type might make sense here, it's probably a type usage.
 * If a non-instantiable class might make sense here, it's probably a class usage.
+* If `List` used here would feel like a "raw type", it's probably a type usage.
 * If what you're saying implicitly applies to subclasses/subtypes too, it's probably a type usage.
 
 ### Note on grammar
