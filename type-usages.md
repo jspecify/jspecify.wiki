@@ -77,12 +77,16 @@ Footnote: Because `Map.Entry` is a *static* nested class, not an "inner class", 
 
 ### Class usages
 
-Declaring a class automatically defines a type. That type can then have type usages of the above kinds (even if, like `System`, it would rather not!). But the class can also have **class usages**, where it is used *as just a class*. The common examples are:
+Declaring a class automatically defines a type. That type can then have type usages of the above kinds (even if, like `System`, it would rather not!). But the class can also have **class usages**, where it is used *as just a class*.
 
-* in an `import` statement
-* qualifying a *static* member access
-* the class name in a constructor declaration
-* after the `@` sign in an annotation
+1. in an import declaration (either as the class to import, or qualifying it)
+2. qualifying a static member access
+3. in a class-typed class literal, before `.class`
+4. in a constructor declaration, before `(`
+5. for disambiguation before `.this` or `.super` 
+6. in an annotation, after `@`
+7. in a sealed class header after `permits`
+8. in a module declaration after `uses`/`provides` 
 
 These are not type usages.
 
