@@ -34,10 +34,11 @@ The type of a...
 The type...
 
 * of a **variable** declaration (local variable, exception parameter, or lambda expression parameter; if a type is given)
-* in a **cast** or **`instanceof`** expression
+* in a **cast**, or **`instanceof`** used as the type comparison operator
 * after **`new`** or before **`::new`** (class or array type to instantiate, or supertype for an anonymous class)
 * of a **type argument** supplied to a generic method invocation or class instance creation expression (e.g., in `Lists.<String>of()`), including via member reference
 * in an **unbound method reference** to an instance method (e.g. the `String` in `String::toUpperCase`)
+* in a **type pattern** that declares a pattern variable
 
 Footnote: Resource variables and pattern variables are considered local variables.
 
@@ -83,12 +84,13 @@ Declaring a class automatically defines a type. That type can then have type usa
 2. as name-qualification of a static member (including a _static_ nested class)
 3. in a _class-typed_ class literal, before `.class`
 4. in a constructor declaration, before `(`
-5. for disambiguation before `.this` or `.super` 
+5. for disambiguation before `.this` or `.super`
 6. in an annotation, after `@`
-7. in a sealed class header, after `permits`
-8. in a module declaration, after `uses`/`provides`/`with`
+7. as the record class name in a record pattern, before `(`
+8. in a sealed class header, after `permits`
+9. in a module declaration, after `uses`/`provides`/`with`
 
-These are not type usages.
+Class usages are not type usages.
 
 #### Recognizing type usages vs. class usages
 
