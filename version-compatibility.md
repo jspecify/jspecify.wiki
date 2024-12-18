@@ -23,7 +23,11 @@ TODO: And write about [upgrading Error Prone](https://github.com/jspecify/jspeci
 
 ### Runtime
 
+There are two kinds of problems, one that can arise if you do _not_ put the JSpecify annotations on your classpath and one that can arise if you do:
+
 If you run with JDK 8, do _not_ put the JSpecify annotations on your classpath, and use reflection on types that use type-use annotations like `@Nullable` and `@NonNull`, Java may throw exceptions. This is caused by [JDK-8152174](https://bugs.openjdk.org/browse/JDK-8152174), which is fixed under newer JDKs. (This problem exists with any type-use annotations; it's not specific to JSpecify annotations.)
+
+If you run with JDK 8, _do_ put the JSpecify annotations on your classpath, and use reflection on _`NullMarked` itself_ (not merely on an API that _uses_ `NullMarked`, Java may throw exceptions. This is caused by our support for putting `@NullMarked` on a module, since modules aren't supported under Java 8. (One possible way to end up performing reflection on `NullMarked` itself is to ask Mockito to mock a class that is annotated with `@NullMarked`. If you want to mock such a class under Java 8, you can try opting out of copying annotations by calling [`MockSettings.withoutAnnotations`](https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/MockSettings.html#withoutAnnotations()).)
 
 ## Issues with newer versions of javac and `--release 8`
 
