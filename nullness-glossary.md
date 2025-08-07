@@ -119,7 +119,7 @@ The following are ordered (roughly) conceptually rather than lexically. You shou
 <a name="applicable">
 
   a **nullness-applicable** [type usage]: as defined at
-  [`@Nullable`](http://jspecify.org/docs/api/org/jspecify/annotations/Nullable.html#applicability)
+  [`@Nullable`](https://jspecify.dev/docs/api/org/jspecify/annotations/Nullable.html#applicability)
 
 [base type]: #base-type
 [base types]: #base-type
@@ -149,7 +149,7 @@ The following are ordered (roughly) conceptually rather than lexically. You shou
 
   **Non-null projection** of a [type variable] `T`: a type including all the values of type `T` _except_ `null` ("T minus null"). It doesn't matter whether `T` already included `null` or not.
 
-  **Null-marked context**: as defined at [`@NullMarked`](http://jspecify.org/docs/api/org/jspecify/annotations/NullMarked.html)
+  **Null-marked context**: as defined at [`@NullMarked`](https://jspecify.dev/docs/api/org/jspecify/annotations/NullMarked.html)
 
 [design FAQ]: nullness-design-faq
 [null pollution]: null-pollution
