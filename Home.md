@@ -1,6 +1,6 @@
 Welcome to the JSpecify wiki!
 
-If you haven't arrived here from the [Start Here](http://jspecify.org/docs/start-here) page, you should... start there.
+If you haven't arrived here from the [Start Here](https://jspecify.dev/docs/start-here) page, you should... start there.
 
 This wiki contains a mishmash of various other drafts we've written, so we can decide where it belongs later. These aren't polished, but we try to keep them current.
 
