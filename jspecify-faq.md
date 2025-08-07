@@ -1,4 +1,4 @@
-Read the [Start Here](http://jspecify.org/docs/start-here) page first.
+Read the [Start Here](https://jspecify.dev/docs/start-here) page first.
 
 <a name="adopt-yet">
 
@@ -12,7 +12,7 @@ See our page of [adoption recommendations](https://jspecify.dev/docs/whether).
 
 This is the *first* one being created by a community consensus of tool and library owners. (JSR 305 was an attempt that was abandoned before completion.)
 
-For the first time, a group of tool and library owners are doing the hard work to agree on a precisely defined set of semantics for Java nullness annotations, explained in our [javadoc](http://jspecify.org/docs/api/org/jspecify/annotations/package-summary.html). Many of the existing JARs are owned by members of our group, who will be glad to (at least soft-)deprecate them.
+For the first time, a group of tool and library owners are doing the hard work to agree on a precisely defined set of semantics for Java nullness annotations, explained in our [javadoc](https://jspecify.dev/docs/api/org/jspecify/annotations/package-summary.html). Many of the existing JARs are owned by members of our group, who will be glad to (at least soft-)deprecate them.
 
 This effort is also a key step on the journey toward an eventual Java language feature for declarative use-site nullness.
 
