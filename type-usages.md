@@ -39,6 +39,7 @@ The type...
 * of a **type argument** supplied to a generic method invocation or class instance creation expression (e.g., in `Lists.<String>of()`), including via member reference
 * in an **unbound method reference** to an instance method (e.g. the `String` in `String::toUpperCase`)
 * in a **type pattern** that declares a pattern variable
+* as the record type in a **record pattern** (though it is not officially classified as such in JLS, which seems like a bug)
 
 Footnote: Resource variables and pattern variables are considered local variables.
 
