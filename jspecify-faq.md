@@ -14,8 +14,6 @@ This is the *first* one being created by a community consensus of tool and libra
 
 For the first time, a group of tool and library owners are doing the hard work to agree on a precisely defined set of semantics for Java nullness annotations, explained in our [javadoc](https://jspecify.dev/docs/api/org/jspecify/annotations/package-summary.html). Many of the existing JARs are owned by members of our group, who will be glad to (at least soft-)deprecate them.
 
-This effort is also a key step on the journey toward an eventual Java language feature for declarative use-site nullness.
-
 <!-- javax etc -->
 
 <a name="checker-framework">
@@ -35,8 +33,6 @@ The [EISOP Framework](https://eisop.github.io/) is a fork of the Checker Framewo
 ## Why do you think your annotations are better in general?
 
 We think that your code should not have to depend on tool-specific annotations. Also, you'll encounter many fine-grained questions over whether to annotate your code this way or that, and we're providing authoritative answers for those questions, many of them directly in the [Javadoc](https://jspecify.dev/docs/api/org/jspecify/annotations/package-summary.html).
-
-OpenJDK is a member of our group, and if Java ever one day has null-aware types, the JSpecify standard will be the only reasonable starting point to base it on.
 
 <a name="still-yet-another">
 
@@ -62,7 +58,7 @@ We use static analysis very aggressively in our internal projects. We also have 
 
 Plus, we have an extremely interdependent codebase, with individual pieces of that puzzle increasingly adopting Kotlin. This means a lot of calls back and forth across that gap, with nullness information being lost in both directions.
 
-We've been leading the project, but we serve at the pleasure of the other members. So far we have had their confidence!
+We've been leading the project, but we serve at the pleasure of the other members.
 
 <a name="retention">
 
