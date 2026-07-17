@@ -1,1 +1,1 @@
-For now, the Nullness Design FAQ is being developed in a [Google Document](https://docs.google.com/document/d/1H3TdqjRZQiGEP7ZePLpTnbYxj9s5hJAn9sp6eOiuj_c/preview).
+[The Nullness Design FAQ is now available on jspecify.dev.](https://jspecify.dev/docs/nullness-design-faq/)
