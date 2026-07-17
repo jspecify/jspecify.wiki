@@ -29,7 +29,7 @@ This wiki contains a mishmash of various other drafts we've written, so we can d
 * [Null-aware type system](https://github.com/jspecify/jspecify/wiki/null-aware-type-system)
 * [Null pollution](https://github.com/jspecify/jspecify/wiki/null-pollution)
 * [Unspecified nullness](https://github.com/jspecify/jspecify/wiki/nullness-unspecified)
-* [Nullness Design FAQ](https://github.com/jspecify/jspecify/wiki/nullness-design-faq)
+* [Nullness Design FAQ](https://jspecify.dev/docs/nullness-design-faq/) (now graduated to a page on jspecify.dev)
 
 ## Interesting cases
 
