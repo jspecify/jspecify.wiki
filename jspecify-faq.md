@@ -88,4 +88,4 @@ We're open to it. Please ask us by [email](mailto:jspecify-dev@googlegroups.com)
 
 ## I have more questions about the nullness features
 
-They might be answered in the [nullness Design FAQ](https://docs.google.com/document/d/1H3TdqjRZQiGEP7ZePLpTnbYxj9s5hJAn9sp6eOiuj_c/preview).
+They might be answered in the [nullness Design FAQ](https://jspecify.dev/docs/nullness-design-faq/).
